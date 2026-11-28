@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="#FFF6F8FA">
+
+    <!-- Top App Bar -->
+    <LinearLayout
+        android:id="@+id/app_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/arrow_left"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:padding="2dp"
+            android:src="@drawable/ic_arrow_left"
+            app:tint="#FF182F38"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="16dp">
+
+            <TextView
+                android:id="@+id/tv_top_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Một ly theo ý bạn"
+                android:textSize="20sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_top_category"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trà sữa • Signature của Trà Chưa"
+                android:textSize="12sp"
+                android:textColor="#FF667B84"
+                android:layout_marginTop="2dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Fixed Bottom Button -->
+    <LinearLayout
+        android:id="@+id/bottom_action_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="12dp"
+        android:background="#FFFFFFFF"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_to_cart"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:text="Thêm vào giỏ • 35.000 ₫"
+            android:textSize="15sp"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            app:backgroundTint="#FF087F90"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/ic_shopping_bag"
+            app:iconTint="#FFFFFFFF"
+            app:iconGravity="textStart"
+            app:elevation="0dp" />
+    </LinearLayout>
+
+    <!-- Scrollable Content -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintTop_toBottomOf="@id/app_bar"
+        app:layout_constraintBottom_toTopOf="@id/bottom_action_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- Drink Image Container -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="230dp"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                android:layout_marginBottom="16dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+
+                    <ImageView
+                        android:id="@+id/img_drink_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:src="@drawable/img_tra_sua_tran_chau"
+                        android:scaleType="centerCrop"
+                        android:contentDescription="Drink Image" />
+
+                    <ImageView
+                        android:id="@+id/btn_favorite_detail"
+                        android:layout_width="42dp"
+                        android:layout_height="42dp"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="12dp"
+                        android:background="@drawable/bg_rounded_circle_white"
+                        android:elevation="4dp"
+                        android:padding="9dp"
+                        android:src="@drawable/ic_heart"
+                        app:tint="#FF087F90"
+                        android:contentDescription="Favorite" />
+
+                    <TextView
+                        android:id="@+id/tv_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="BÁN CHẠY NHẤT"
+                        android:textSize="10sp"
+                        android:textColor="#FF087F90"
+                        android:textStyle="bold"
+                        android:background="@drawable/bg_rounded_card"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="4dp"
+                        android:layout_gravity="bottom|start"
+                        android:layout_margin="12dp" />
+                </FrameLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Title and Price -->
+            <TextView
+                android:id="@+id/tv_drink_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trà sữa trân châu"
+                android:textSize="22sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_drink_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trà đen ủ thơm, sữa béo dịu và chút đường nâu."
+                android:textSize="13sp"
+                android:textColor="#FF667B84"
+                android:layout_marginTop="4dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:id="@+id/tv_base_price"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="35.000 ₫"
+                    android:textSize="20sp"
+                    android:textColor="#FF087F90"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="  Giá gốc • size S • chưa topping"
+                    android:textSize="12sp"
+                    android:textColor="#FF667B84" />
+            </LinearLayout>
+
+            <!-- Size Selection -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Chọn kích cỡ"
+                    android:textSize="15sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chọn 1"
+                    android:textSize="12sp"
+                    android:textColor="#FF087F90"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:id="@+id/btn_size_s"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_size_box"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tv_size_s_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="S"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF182F38" />
+
+                    <TextView
+                        android:id="@+id/tv_size_s_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+0 ₫"
+                        android:textSize="11sp"
+                        android:textColor="#FF667B84"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_size_m"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_size_box_selected"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tv_size_m_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="M"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF087F90" />
+
+                    <TextView
+                        android:id="@+id/tv_size_m_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+6.000 ₫"
+                        android:textSize="11sp"
+                        android:textColor="#FF087F90"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_size_l"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_size_box"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tv_size_l_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="L"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF182F38" />
+
+                    <TextView
+                        android:id="@+id/tv_size_l_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+10.000 ₫"
+                        android:textSize="11sp"
+                        android:textColor="#FF667B84"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Sugar Level Segmented Buttons -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mức đường"
+                android:textSize="15sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_sugar_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:id="@+id/btn_sugar_0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="0%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_sugar_30"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="30%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_sugar_50"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="50%"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFFFF"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_logo_badge"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_sugar_70"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="70%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_sugar_100"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="100%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input" />
+            </LinearLayout>
+
+            <!-- Ice Level Segmented Buttons -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Mức đá"
+                android:textSize="15sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:id="@+id/layout_ice_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="44dp"
+                android:orientation="horizontal"
+                android:layout_marginBottom="20dp">
+
+                <TextView
+                    android:id="@+id/btn_ice_0"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="0%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_ice_30"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="30%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_ice_50"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="50%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_ice_70"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="70%"
+                    android:textSize="13sp"
+                    android:textColor="#FFFFFFFF"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_logo_badge"
+                    android:layout_marginEnd="8dp" />
+
+                <TextView
+                    android:id="@+id/btn_ice_100"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:text="100%"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:background="@drawable/bg_rounded_pill_input" />
+            </LinearLayout>
+
+            <!-- Toppings Section (Combined in single white Card) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_card"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Thêm chút vui"
+                        android:textSize="15sp"
+                        android:textColor="#FF182F38"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Chọn nhiều"
+                        android:textSize="12sp"
+                        android:textColor="#FF087F90"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_toppings"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Quantity Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Số lượng ly"
+                        android:textSize="15sp"
+                        android:textColor="#FF182F38"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Từ 1 đến 20 ly mỗi món"
+                        android:textSize="11sp"
+                        android:textColor="#FF667B84"
+                        android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <!-- +/- controls -->
+                <LinearLayout
+                    android:layout_width="112dp"
+                    android:layout_height="40dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_rounded_pill_input">
+
+                    <ImageView
+                        android:id="@+id/btn_detail_minus"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_minus"
+                        app:tint="#FF182F38"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Minus" />
+
+                    <TextView
+                        android:id="@+id/tv_detail_quantity"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:text="1"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF182F38"
+                        android:gravity="center" />
+
+                    <ImageView
+                        android:id="@+id/btn_detail_plus"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:padding="8dp"
+                        android:scaleType="centerInside"
+                        android:src="@drawable/ic_plus"
+                        app:tint="#FF182F38"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:contentDescription="Plus" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Note Input -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Ghi chú cho quán"
+                android:textSize="15sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp" />
+
+            <EditText
+                android:id="@+id/et_drink_note"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:background="@drawable/bg_rounded_input"
+                android:hint="Ví dụ: Để riêng đá giúp mình..."
+                android:padding="12dp"
+                android:gravity="top|start"
+                android:textSize="14sp"
+                android:textColor="#FF182F38"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Price Breakdown Box -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_card"
+                android:backgroundTint="#FFE5F6F8"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Giá gốc" android:textColor="#FF667B84" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tv_calc_base" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                    <TextView android:id="@+id/tv_calc_size_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Size M" android:textColor="#FF667B84" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tv_calc_size_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+6.000 ₫" android:textColor="#FF182F38" android:textSize="13sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                    <TextView android:id="@+id/tv_calc_topping_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Topping thêm" android:textColor="#FF667B84" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tv_calc_topping_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+0 ₫" android:textColor="#FF182F38" android:textSize="13sp"/>
+                </LinearLayout>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Đơn giá đã tùy chỉnh" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tv_calc_unit_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FFE0E9ED" android:layout_marginVertical="10dp"/>
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/tv_calc_formula" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1 ly × 35.000 ₫" android:textColor="#FF182F38" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tv_calc_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF087F90" android:textSize="22sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

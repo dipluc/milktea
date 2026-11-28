@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="color_8_127_144">#FF087F90</color>
+    <color name="color_20_36_45">#FF14242D</color>
+    <color name="color_22_75_86">#FF164B56</color>
+    <color name="color_24_47_56">#FF182F38</color>
+    <color name="color_32_52_63">#FF20343F</color>
+    <color name="color_38_61_77">#FF263D4D</color>
+    <color name="color_41_54_69">#FF293645</color>
+    <color name="color_48_59_83">#FF303B53</color>
+    <color name="color_51_195_216">#FF33C3D8</color>
+    <color name="color_55_80_93">#FF37505D</color>
+    <color name="color_64_77_92">#FF404D5C</color>
+    <color name="color_102_123_132">#FF667B84</color>
+    <color name="color_172_192_202">#FFACC0CA</color>
+    <color name="color_184_64_83">#FFB84053</color>
+    <color name="color_224_233_237">#FFE0E9ED</color>
+    <color name="color_229_246_248">#FFE5F6F8</color>
+    <color name="color_238_234_249">#FFEEEAF9</color>
+    <color name="color_238_240_247">#FFEEF0F7</color>
+    <color name="color_239_248_252">#FFEFF8FC</color>
+    <color name="color_240_247_250">#FFF0F7FA</color>
+    <color name="color_246_248_250">#FFF6F8FA</color>
+    <color name="color_246_249_251">#FFF6F9FB</color>
+    <color name="color_255_240_242">#FFFFF0F2</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

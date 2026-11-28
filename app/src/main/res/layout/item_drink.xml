@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingVertical="6dp">
+
+    <LinearLayout
+        android:id="@+id/drink_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="112dp"
+        android:orientation="horizontal"
+        android:background="@drawable/bg_rounded_card"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Drink Image with Out of Stock overlay if disabled -->
+        <FrameLayout
+            android:layout_width="80dp"
+            android:layout_height="88dp">
+
+            <ImageView
+                android:id="@+id/img_drink"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_tra_sua_tran_chau"
+                android:background="@drawable/bg_rounded"
+                android:clipToOutline="true"
+                android:contentDescription="Drink Image" />
+
+            <TextView
+                android:id="@+id/tv_out_of_stock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:background="#B3182F38"
+                android:text="Tạm hết"
+                android:textColor="#FFFFFFFF"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingVertical="2dp"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Info Column -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp">
+
+            <TextView
+                android:id="@+id/tv_drink_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trà sữa trân châu"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FF182F38"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tv_drink_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Trà đen thơm • sữa béo dịu"
+                android:textSize="11sp"
+                android:textColor="#FF667B84"
+                android:layout_marginTop="3dp"
+                android:maxLines="2"
+                android:ellipsize="end" />
+
+            <TextView
+                android:id="@+id/tv_drink_price"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="35.000 ₫"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#FF087F90"
+                android:layout_marginTop="6dp" />
+        </LinearLayout>
+
+        <!-- Right Actions -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/btn_favorite"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="4dp"
+                android:src="@drawable/ic_heart"
+                app:tint="#FFACC0CA"
+                android:contentDescription="Favorite Button" />
+
+            <Space
+                android:layout_width="wrap_content"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <ImageView
+                android:id="@+id/btn_quick_add"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_circle_plus"
+                app:tint="#FF087F90"
+                android:contentDescription="Quick Add Button" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

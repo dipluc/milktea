@@ -1,0 +1,154 @@
+package vhu.edu.vn.adapters;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.net.Uri;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import java.io.File;
+import java.util.List;
+
+import vhu.edu.vn.R;
+import vhu.edu.vn.models.Drink;
+import vhu.edu.vn.utils.MoneyFormatter;
+
+public class DrinkAdapter extends BaseAdapter {
+    private final Context context;
+    private final List<Drink> drinks;
+    private OnDrinkActionListener actionListener;
+
+    public interface OnDrinkActionListener {
+        void onFavoriteClick(Drink drink, int position);
+        void onQuickAddClick(Drink drink, int position);
+    }
+
+    public DrinkAdapter(Context context, List<Drink> drinks) {
+        this.context = context;
+        this.drinks = drinks;
+    }
+
+    public void setOnDrinkActionListener(OnDrinkActionListener listener) {
+        this.actionListener = listener;
+    }
+
+    @Override
+    public int getCount() {
+        return drinks.size();
+    }
+
+    @Override
+    public Drink getItem(int position) {
+        return drinks.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return drinks.get(position).getId();
+    }
+
+    private static class ViewHolder {
+        View root;
+        ImageView imgDrink;
+        TextView tvOutOfStock;
+        TextView tvName;
+        TextView tvDesc;
+        TextView tvPrice;
+        ImageView btnFavorite;
+        ImageView btnQuickAdd;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        ViewHolder holder;
+        if (convertView == null) {
+            convertView = LayoutInflater.from(context).inflate(R.layout.item_drink, parent, false);
+            holder = new ViewHolder();
+            holder.root = convertView.findViewById(R.id.drink_root);
+            holder.imgDrink = convertView.findViewById(R.id.img_drink);
+            holder.tvOutOfStock = convertView.findViewById(R.id.tv_out_of_stock);
+            holder.tvName = convertView.findViewById(R.id.tv_drink_name);
+            holder.tvDesc = convertView.findViewById(R.id.tv_drink_desc);
+            holder.tvPrice = convertView.findViewById(R.id.tv_drink_price);
+            holder.btnFavorite = convertView.findViewById(R.id.btn_favorite);
+            holder.btnQuickAdd = convertView.findViewById(R.id.btn_quick_add);
+            convertView.setTag(holder);
+        } else {
+            holder = (ViewHolder) convertView.getTag();
+        }
+
+        Drink drink = getItem(position);
+        holder.tvName.setText(drink.getName());
+        holder.tvDesc.setText(drink.getDescription());
+        holder.tvPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+
+        // Bind Image
+        bindDrinkImage(drink.getImageUri(), holder.imgDrink);
+
+        // Availability state
+        boolean available = drink.isAvailable();
+        if (available) {
+            holder.root.setAlpha(1.0f);
+            holder.tvOutOfStock.setVisibility(View.GONE);
+            holder.btnQuickAdd.setVisibility(View.VISIBLE);
+        } else {
+            holder.root.setAlpha(0.55f);
+            holder.tvOutOfStock.setVisibility(View.VISIBLE);
+            holder.btnQuickAdd.setVisibility(View.GONE);
+        }
+
+        // Favorite icon color
+        if (drink.isFavorite()) {
+            holder.btnFavorite.setColorFilter(Color.parseColor("#FFB84053")); // Red/Pink
+        } else {
+            holder.btnFavorite.setColorFilter(Color.parseColor("#FFACC0CA")); // Grey
+        }
+
+        holder.btnFavorite.setOnClickListener(v -> {
+            if (actionListener != null) {
+                actionListener.onFavoriteClick(drink, position);
+            }
+        });
+
+        holder.btnQuickAdd.setOnClickListener(v -> {
+            if (actionListener != null && drink.isAvailable()) {
+                actionListener.onQuickAddClick(drink, position);
+            }
+        });
+
+        return convertView;
+    }
+
+    public static void bindDrinkImage(String imageUri, ImageView imageView) {
+        if (imageView == null) return;
+        Context context = imageView.getContext();
+
+        if (imageUri == null || imageUri.trim().isEmpty()) {
+            imageView.setImageResource(R.drawable.img_tra_sua_tran_chau);
+            return;
+        }
+
+        if (imageUri.startsWith("content://") || imageUri.startsWith("file://")) {
+            imageView.setImageURI(Uri.parse(imageUri));
+            return;
+        }
+
+        File file = new File(imageUri);
+        if (file.exists()) {
+            imageView.setImageURI(Uri.fromFile(file));
+            return;
+        }
+
+        // Dynamic drawable resource lookup
+        int resId = context.getResources().getIdentifier(imageUri, "drawable", context.getPackageName());
+        if (resId != 0) {
+            imageView.setImageResource(resId);
+        } else {
+            imageView.setImageResource(R.drawable.img_tra_sua_tran_chau);
+        }
+    }
+}

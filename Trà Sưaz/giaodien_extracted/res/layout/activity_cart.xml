@@ -1,0 +1,805 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF6F8FA">
+
+    <!-- Frame: activity_cart (412x920) -->
+
+    <!-- FRAME: Android status bar -->
+    <LinearLayout
+        android:id="@+id/android_status_bar"
+        android:orientation="horizontal"
+        android:layout_width="412dp"
+        android:layout_height="36dp"
+        android:paddingLeft="24dp"
+        android:paddingTop="0dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="0dp">
+
+        <!-- TEXT: Time -->
+        <TextView
+            android:id="@+id/time"
+            android:text="09:41"
+            android:textSize="12sp"
+            android:textColor="#FF182F38"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="32dp"
+        android:layout_height="15dp" />
+
+        <!-- FRAME: Connectivity -->
+        <LinearLayout
+            android:id="@+id/connectivity"
+            android:orientation="horizontal"
+        android:layout_width="57dp"
+        android:layout_height="17dp">
+
+            <!-- FRAME: wifi -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/wifi"
+        android:layout_width="14dp"
+        android:layout_height="14dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- FRAME: signal -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/signal"
+        android:layout_width="14dp"
+        android:layout_height="14dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- FRAME: battery-full -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/battery_full"
+        android:layout_width="17dp"
+        android:layout_height="17dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="14dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Screen identifier -->
+    <LinearLayout
+        android:id="@+id/screen_identifier"
+        android:orientation="horizontal"
+        android:layout_width="412dp"
+        android:layout_height="24dp"
+        android:paddingLeft="24dp"
+        android:paddingTop="6dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="6dp">
+
+        <!-- TEXT: Activity name -->
+        <TextView
+            android:id="@+id/activity_name"
+            android:text="activity_cart"
+            android:textSize="10sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="63dp"
+        android:layout_height="12dp" />
+    </LinearLayout>
+
+    <!-- FRAME: App bar -->
+    <LinearLayout
+        android:id="@+id/app_bar"
+        android:orientation="horizontal"
+        android:layout_width="412dp"
+        android:layout_height="92dp"
+        android:paddingLeft="24dp"
+        android:paddingTop="16dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="20dp">
+
+        <!-- FRAME: arrow-left -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/arrow_left"
+        android:layout_width="22dp"
+        android:layout_height="22dp">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- FRAME: Page heading -->
+        <LinearLayout
+            android:id="@+id/page_heading"
+            android:orientation="vertical"
+        android:layout_width="328dp"
+        android:layout_height="56dp">
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Giỏ của bạn"
+                android:textSize="24sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="328dp"
+        android:layout_height="35dp" />
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="1 món · 2 ly · Đã lưu tùy chỉnh"
+                android:textSize="12sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="328dp"
+        android:layout_height="17dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Content -->
+    <LinearLayout
+        android:id="@+id/content"
+        android:orientation="vertical"
+        android:layout_width="412dp"
+        android:layout_height="668dp"
+        android:paddingLeft="24dp"
+        android:paddingTop="0dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="28dp">
+
+        <!-- FRAME: Status badge -->
+        <LinearLayout
+            android:id="@+id/status_badge"
+            android:orientation="horizontal"
+        android:layout_width="145dp"
+        android:layout_height="23dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="10dp"
+            android:paddingTop="5dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="5dp">
+
+            <!-- TEXT: Status -->
+            <TextView
+                android:id="@+id/status"
+                android:text="ĐÃ CHỌN · 2 LY ÊM DỊU"
+                android:textSize="11sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="125dp"
+        android:layout_height="13dp" />
+        </LinearLayout>
+
+        <!-- FRAME: item_cart -->
+        <LinearLayout
+            android:id="@+id/item_cart"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="228dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- FRAME: Item content -->
+            <LinearLayout
+                android:id="@+id/item_content"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="88dp">
+
+                <!-- RECTANGLE: Drink image -->
+                <LinearLayout
+                    android:id="@+id/drink_image"
+        android:layout_width="72dp"
+        android:layout_height="88dp"
+                    android:background="@drawable/bg_rounded" />
+
+                <!-- FRAME: Information -->
+                <LinearLayout
+                    android:id="@+id/information"
+                    android:orientation="vertical"
+        android:layout_width="248dp"
+        android:layout_height="88dp">
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="Trà sữa trân châu"
+                        android:textSize="14sp"
+                        android:textColor="#FF182F38"
+                        android:gravity="start"
+                        android:textStyle="bold"
+                        android:fontFamily="Inter"
+        android:layout_width="248dp"
+        android:layout_height="20dp" />
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="M · 50% đường · 70% đá"
+                        android:textSize="12sp"
+                        android:textColor="#FF667B84"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="248dp"
+        android:layout_height="17dp" />
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="+ Trân châu đen"
+                        android:textSize="12sp"
+                        android:textColor="#FF667B84"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="248dp"
+        android:layout_height="17dp" />
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="46.000 ₫ / ly"
+                        android:textSize="13sp"
+                        android:textColor="#FF087F90"
+                        android:gravity="start"
+                        android:textStyle="bold"
+                        android:fontFamily="Inter"
+        android:layout_width="248dp"
+        android:layout_height="19dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Ghi chú: Để riêng ống hút giúp mình."
+                android:textSize="12sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="17dp" />
+
+            <!-- FRAME: Item footer -->
+            <LinearLayout
+                android:id="@+id/item_footer"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="34dp">
+
+                <!-- FRAME: Quantity control -->
+                <LinearLayout
+                    android:id="@+id/quantity_control"
+                    android:orientation="horizontal"
+        android:layout_width="98dp"
+        android:layout_height="34dp"
+                    android:background="@drawable/bg_rounded"
+                    android:paddingLeft="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingRight="8dp"
+                    android:paddingBottom="8dp">
+
+                    <!-- FRAME: minus -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/minus"
+        android:layout_width="18dp"
+        android:layout_height="18dp">
+
+                        <!-- VECTOR: Vector -->
+                        <ImageView
+                            android:id="@+id/vector"
+                            android:src="@drawable/ic_vector"
+                            android:scaleType="fitXY"
+        android:layout_width="11dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="9dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <!-- TEXT: Quantity -->
+                    <TextView
+                        android:id="@+id/quantity"
+                        android:text="2"
+                        android:textSize="15sp"
+                        android:textColor="#FF182F38"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="10dp"
+        android:layout_height="18dp" />
+
+                    <!-- FRAME: plus -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/plus"
+        android:layout_width="18dp"
+        android:layout_height="18dp">
+
+                        <!-- VECTOR: Vector -->
+                        <ImageView
+                            android:id="@+id/vector"
+                            android:src="@drawable/ic_vector"
+                            android:scaleType="fitXY"
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+
+                <!-- TEXT: Line total -->
+                <TextView
+                    android:id="@+id/line_total"
+                    android:text="92.000 ₫"
+                    android:textSize="18sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="81dp"
+        android:layout_height="22dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Item actions -->
+            <LinearLayout
+                android:id="@+id/item_actions"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="15dp">
+
+                <!-- TEXT: Edit action -->
+                <TextView
+                    android:id="@+id/edit_action"
+                    android:text="Chỉnh sửa"
+                    android:textSize="12sp"
+                    android:textColor="#FF087F90"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="59dp"
+        android:layout_height="15dp" />
+
+                <!-- TEXT: Delete action -->
+                <TextView
+                    android:id="@+id/delete_action"
+                    android:text="Xóa"
+                    android:textSize="12sp"
+                    android:textColor="#FFB84053"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="22dp"
+        android:layout_height="15dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- FRAME: Action -->
+        <LinearLayout
+            android:id="@+id/action"
+            android:orientation="horizontal"
+        android:layout_width="364dp"
+        android:layout_height="52dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="14dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="14dp">
+
+            <!-- TEXT: Action label -->
+            <TextView
+                android:id="@+id/action_label"
+                android:text="+ Thêm món khác"
+                android:textSize="15sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="130dp"
+        android:layout_height="18dp" />
+        </LinearLayout>
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="131dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Tạm tính"
+                android:textSize="17sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="25dp" />
+
+            <!-- FRAME: Price row -->
+            <LinearLayout
+                android:id="@+id/price_row"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="17dp">
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Tiền món · 2 ly"
+                    android:textSize="13sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="258dp"
+        android:layout_height="16dp" />
+
+                <!-- TEXT: Amount -->
+                <TextView
+                    android:id="@+id/amount"
+                    android:text="92.000 ₫"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="62dp"
+        android:layout_height="17dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Price row -->
+            <LinearLayout
+                android:id="@+id/price_row"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="29dp">
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Tổng cộng"
+                    android:textSize="15sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="212dp"
+        android:layout_height="18dp" />
+
+                <!-- TEXT: Amount -->
+                <TextView
+                    android:id="@+id/amount"
+                    android:text="92.000 ₫"
+                    android:textSize="24sp"
+                    android:textColor="#FF087F90"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="108dp"
+        android:layout_height="29dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- FRAME: Order reminder -->
+        <LinearLayout
+            android:id="@+id/order_reminder"
+            android:orientation="horizontal"
+        android:layout_width="364dp"
+        android:layout_height="34dp">
+
+            <!-- FRAME: clock-3 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/clock_3"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Bạn sẽ chọn cách nhận và giờ hẹn ở bước tiếp theo. Giá và tùy chỉnh được kiểm tra trước khi xác nhận."
+                android:textSize="12sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="334dp"
+        android:layout_height="34dp" />
+        </LinearLayout>
+
+        <!-- FRAME: Action -->
+        <LinearLayout
+            android:id="@+id/action"
+            android:orientation="horizontal"
+        android:layout_width="364dp"
+        android:layout_height="52dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="14dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="14dp">
+
+            <!-- FRAME: arrow-right -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/arrow_right"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Action label -->
+            <TextView
+                android:id="@+id/action_label"
+                android:text="Tiếp tục đặt hàng · 92.000 ₫"
+                android:textSize="15sp"
+                android:textColor="#FFFFFFFF"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="205dp"
+        android:layout_height="18dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Bottom navigation -->
+    <LinearLayout
+        android:id="@+id/bottom_navigation"
+        android:orientation="horizontal"
+        android:layout_width="412dp"
+        android:layout_height="76dp"
+        android:background="#FFFFFFFF"
+        android:paddingLeft="12dp"
+        android:paddingTop="10dp"
+        android:paddingRight="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- FRAME: Navigation item -->
+        <LinearLayout
+            android:id="@+id/navigation_item"
+            android:orientation="vertical"
+        android:layout_width="91dp"
+        android:layout_height="39dp">
+
+            <!-- FRAME: coffee -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/coffee"
+        android:layout_width="22dp"
+        android:layout_height="22dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Thực đơn"
+                android:textSize="10sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="45dp"
+        android:layout_height="12dp" />
+        </LinearLayout>
+
+        <!-- FRAME: Navigation item -->
+        <LinearLayout
+            android:id="@+id/navigation_item"
+            android:orientation="vertical"
+        android:layout_width="91dp"
+        android:layout_height="39dp">
+
+            <!-- FRAME: shopping-bag -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/shopping_bag"
+        android:layout_width="22dp"
+        android:layout_height="22dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Giỏ hàng · 2"
+                android:textSize="10sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="58dp"
+        android:layout_height="12dp" />
+        </LinearLayout>
+
+        <!-- FRAME: Navigation item -->
+        <LinearLayout
+            android:id="@+id/navigation_item"
+            android:orientation="vertical"
+        android:layout_width="91dp"
+        android:layout_height="39dp">
+
+            <!-- FRAME: receipt-text -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/receipt_text"
+        android:layout_width="22dp"
+        android:layout_height="22dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Đơn hàng"
+                android:textSize="10sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="46dp"
+        android:layout_height="12dp" />
+        </LinearLayout>
+
+        <!-- FRAME: Navigation item -->
+        <LinearLayout
+            android:id="@+id/navigation_item"
+            android:orientation="vertical"
+        android:layout_width="91dp"
+        android:layout_height="39dp">
+
+            <!-- FRAME: user-round -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/user_round"
+        android:layout_width="22dp"
+        android:layout_height="22dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Tài khoản"
+                android:textSize="10sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="46dp"
+        android:layout_height="12dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Android gesture area -->
+    <LinearLayout
+        android:id="@+id/android_gesture_area"
+        android:orientation="horizontal"
+        android:layout_width="412dp"
+        android:layout_height="24dp"
+        android:background="#FFF6F8FA">
+
+        <!-- RECTANGLE: Gesture handle -->
+        <LinearLayout
+            android:id="@+id/gesture_handle"
+        android:layout_width="100dp"
+        android:layout_height="4dp"
+            android:background="@drawable/bg_rounded" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

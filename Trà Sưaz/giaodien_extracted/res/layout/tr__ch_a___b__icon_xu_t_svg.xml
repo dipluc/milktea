@@ -1,0 +1,1974 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF6F9FB">
+
+    <!-- Frame: Trà Chưa · Bộ icon xuất SVG (1080x1060) -->
+
+    <!-- TEXT: TRÀ CHƯA / ICON ASSETS -->
+    <TextView
+        android:id="@+id/tr__ch_a___icon_assets"
+        android:text="TRÀ CHƯA / ICON ASSETS"
+        android:textSize="13sp"
+        android:textColor="#FF293645"
+        android:gravity="start"
+        android:textStyle="bold"
+        android:fontFamily="Inter"
+        android:layout_width="168dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="28dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- TEXT: Bộ icon dùng trong thiết kế -->
+    <TextView
+        android:id="@+id/b__icon_d_ng_trong_thi_t_k_"
+        android:text="Bộ icon dùng trong thiết kế"
+        android:textSize="30sp"
+        android:textColor="#FF293645"
+        android:gravity="start"
+        android:textStyle="bold"
+        android:fontFamily="Inter"
+        android:layout_width="391dp"
+        android:layout_height="36dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="55dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- TEXT: 38 icon gốc · Giữ nguyên nét và màu · Mỗi icon đã được thiết lập xuất SVG -->
+    <TextView
+        android:id="@+id/38_icon_g_c___gi__nguy_n_n_t_v__m_u___m_i_icon_______c_thi_t_l_p_xu_t_svg"
+        android:text="38 icon gốc · Giữ nguyên nét và màu · Mỗi icon đã được thiết lập xuất SVG"
+        android:textSize="14sp"
+        android:textColor="#FF293645"
+        android:gravity="start"
+        android:fontFamily="Inter"
+        android:layout_width="491dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="102dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- TEXT: Chọn các icon cần tải → Export SVG ở thanh bên phải. -->
+    <TextView
+        android:id="@+id/ch_n_c_c_icon_c_n_t_i___export_svg___thanh_b_n_ph_i_"
+        android:text="Chọn các icon cần tải → Export SVG ở thanh bên phải."
+        android:textSize="14sp"
+        android:textColor="#FF293645"
+        android:gravity="start"
+        android:fontFamily="Inter"
+        android:layout_width="359dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="128dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- FRAME: Ô xem trước · arrow-left -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___arrow_left"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: arrow-left -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/arrow_left"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: arrow-left -->
+        <TextView
+            android:id="@+id/arrow_left"
+            android:text="arrow-left"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="52dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · arrow-right -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___arrow_right"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: arrow-right -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/arrow_right"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: arrow-right -->
+        <TextView
+            android:id="@+id/arrow_right"
+            android:text="arrow-right"
+            android:textSize="11sp"
+            android:textColor="#FFF0F7FA"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="59dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · battery-full -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___battery_full"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: battery-full -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/battery_full"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="70dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="14dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: battery-full -->
+        <TextView
+            android:id="@+id/battery_full"
+            android:text="battery-full"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="59dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · calendar-days -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___calendar_days"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: calendar-days -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/calendar_days"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: calendar-days -->
+        <TextView
+            android:id="@+id/calendar_days"
+            android:text="calendar-days"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="75dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="41dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · check -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___check"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: check -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/check"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="71dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="9dp"
+        android:layout_height="6dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: check -->
+        <TextView
+            android:id="@+id/check"
+            android:text="check"
+            android:textSize="11sp"
+            android:textColor="#FFF0F7FA"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="32dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="62dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · chevron-down -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___chevron_down"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="180dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: chevron-down -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/chevron_down"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="10dp"
+        android:layout_height="5dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: chevron-down -->
+        <TextView
+            android:id="@+id/chevron_down"
+            android:text="chevron-down"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="76dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · chevron-left -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___chevron_left"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: chevron-left -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/chevron_left"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="5dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: chevron-left -->
+        <TextView
+            android:id="@+id/chevron_left"
+            android:text="chevron-left"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="64dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="46dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · chevron-right -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___chevron_right"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: chevron-right -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/chevron_right"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="5dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: chevron-right -->
+        <TextView
+            android:id="@+id/chevron_right"
+            android:text="chevron-right"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="71dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="43dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · circle -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___circle"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: circle -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/circle"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="71dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="1dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: circle -->
+        <TextView
+            android:id="@+id/circle"
+            android:text="circle"
+            android:textSize="11sp"
+            android:textColor="#FFF0F7FA"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="28dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · circle-plus -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___circle_plus"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: circle-plus -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/circle_plus"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: circle-plus -->
+        <TextView
+            android:id="@+id/circle_plus"
+            android:text="circle-plus"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="55dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="51dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · circle-x -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___circle_x"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: circle-x -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/circle_x"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: circle-x -->
+        <TextView
+            android:id="@+id/circle_x"
+            android:text="circle-x"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="39dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="59dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · citrus -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___citrus"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="300dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: citrus -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/citrus"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: citrus -->
+        <TextView
+            android:id="@+id/citrus"
+            android:text="citrus"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="29dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · clock-3 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___clock_3"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: clock-3 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/clock_3"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: clock-3 -->
+        <TextView
+            android:id="@+id/clock_3"
+            android:text="clock-3"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="39dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="59dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · coffee -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___coffee"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: coffee -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/coffee"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="19dp"
+        android:layout_height="19dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: coffee -->
+        <TextView
+            android:id="@+id/coffee"
+            android:text="coffee"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="34dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="61dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · cookie -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___cookie"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: cookie -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cookie"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: cookie -->
+        <TextView
+            android:id="@+id/cookie"
+            android:text="cookie"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="35dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="61dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · cup-soda -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___cup_soda"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: cup-soda -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/cup_soda"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="14dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: cup-soda -->
+        <TextView
+            android:id="@+id/cup_soda"
+            android:text="cup-soda"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="50dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="53dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · ellipsis-vertical -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___ellipsis_vertical"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: ellipsis-vertical -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/ellipsis_vertical"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="2dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: ellipsis-vertical -->
+        <TextView
+            android:id="@+id/ellipsis_vertical"
+            android:text="ellipsis-vertical"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="79dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="39dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · eye-off -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___eye_off"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="420dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: eye-off -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/eye_off"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: eye-off -->
+        <TextView
+            android:id="@+id/eye_off"
+            android:text="eye-off"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="39dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="59dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · heart -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___heart"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: heart -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/heart"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="71dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: heart -->
+        <TextView
+            android:id="@+id/heart"
+            android:text="heart"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="28dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="64dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · image-plus -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___image_plus"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: image-plus -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/image_plus"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: image-plus -->
+        <TextView
+            android:id="@+id/image_plus"
+            android:text="image-plus"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="58dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · lock-keyhole -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___lock_keyhole"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: lock-keyhole -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/lock_keyhole"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: lock-keyhole -->
+        <TextView
+            android:id="@+id/lock_keyhole"
+            android:text="lock-keyhole"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="67dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="45dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · log-out -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___log_out"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: log-out -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/log_out"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: log-out -->
+        <TextView
+            android:id="@+id/log_out"
+            android:text="log-out"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="38dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="59dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · minus -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___minus"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: minus -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/minus"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="69dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="11dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="9dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: minus -->
+        <TextView
+            android:id="@+id/minus"
+            android:text="minus"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="31dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="63dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · moon -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___moon"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="540dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: moon -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/moon"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: moon -->
+        <TextView
+            android:id="@+id/moon"
+            android:text="moon"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="30dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="63dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · pencil -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___pencil"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: pencil -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/pencil"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: pencil -->
+        <TextView
+            android:id="@+id/pencil"
+            android:text="pencil"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="31dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="63dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · plus -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___plus"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: plus -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/plus"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="69dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: plus -->
+        <TextView
+            android:id="@+id/plus"
+            android:text="plus"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="22dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · receipt-text -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___receipt_text"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: receipt-text -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/receipt_text"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="4dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: receipt-text -->
+        <TextView
+            android:id="@+id/receipt_text"
+            android:text="receipt-text"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="62dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="47dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · search -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___search"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: search -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/search"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: search -->
+        <TextView
+            android:id="@+id/search"
+            android:text="search"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="35dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="61dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · settings-2 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___settings_2"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: settings-2 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/settings_2"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: settings-2 -->
+        <TextView
+            android:id="@+id/settings_2"
+            android:text="settings-2"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="53dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · shopping-bag -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___shopping_bag"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="660dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: shopping-bag -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/shopping_bag"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: shopping-bag -->
+        <TextView
+            android:id="@+id/shopping_bag"
+            android:text="shopping-bag"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="73dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="42dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · signal -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___signal"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: signal -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/signal"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="71dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: signal -->
+        <TextView
+            android:id="@+id/signal"
+            android:text="signal"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="31dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="63dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · sliders-horizontal -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___sliders_horizontal"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: sliders-horizontal -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/sliders_horizontal"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: sliders-horizontal -->
+        <TextView
+            android:id="@+id/sliders_horizontal"
+            android:text="sliders-horizontal"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="91dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="33dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · snowflake -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___snowflake"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="376dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: snowflake -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/snowflake"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginStart="66dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="20dp"
+        android:layout_height="18dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: snowflake -->
+        <TextView
+            android:id="@+id/snowflake"
+            android:text="snowflake"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="53dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="52dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · store -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___store"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="546dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: store -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/store"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="18dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: store -->
+        <TextView
+            android:id="@+id/store"
+            android:text="store"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="27dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="65dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · trash-2 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___trash_2"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="716dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: trash-2 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/trash_2"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: trash-2 -->
+        <TextView
+            android:id="@+id/trash_2"
+            android:text="trash-2"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="38dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="59dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · user-round -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___user_round"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="886dp"
+        android:layout_marginTop="780dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: user-round -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/user_round"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="68dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: user-round -->
+        <TextView
+            android:id="@+id/user_round"
+            android:text="user-round"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="58dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="49dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · wifi -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___wifi"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="36dp"
+        android:layout_marginTop="900dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: wifi -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/wifi"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_marginStart="71dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="12dp"
+        android:layout_height="9dp"
+        android:layout_marginStart="1dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: wifi -->
+        <TextView
+            android:id="@+id/wifi"
+            android:text="wifi"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="19dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="69dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- FRAME: Ô xem trước · x -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/__xem_tr__c___x"
+        android:layout_width="156dp"
+        android:layout_height="108dp"
+        android:layout_marginStart="206dp"
+        android:layout_marginTop="900dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:background="@drawable/bg_rounded">
+
+        <!-- FRAME: x -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/x"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="67dp"
+        android:layout_marginTop="24dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+            <!-- VECTOR: Vector -->
+            <ImageView
+                android:id="@+id/vector"
+                android:src="@drawable/ic_vector"
+                android:scaleType="fitXY"
+        android:layout_width="11dp"
+        android:layout_height="11dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginTop="6dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- TEXT: x -->
+        <TextView
+            android:id="@+id/x"
+            android:text="x"
+            android:textSize="11sp"
+            android:textColor="#FF404D5C"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="6dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="75dp"
+        android:layout_marginTop="72dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

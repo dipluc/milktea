@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Trà Sưaz">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/giaodien.zip!/" />
+      <root url="jar://$PROJECT_DIR$/icon_ adr.zip!/" />
+      <root url="jar://$PROJECT_DIR$/TraChua.zip!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

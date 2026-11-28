@@ -1,0 +1,2038 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFEEF0F7">
+
+    <!-- Frame: UI patterns · Menus & dialogs (412x2250) -->
+
+    <!-- FRAME: Pattern strip heading -->
+    <LinearLayout
+        android:id="@+id/pattern_strip_heading"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="94dp">
+
+        <!-- FRAME: Status badge -->
+        <LinearLayout
+            android:id="@+id/status_badge"
+            android:orientation="horizontal"
+        android:layout_width="125dp"
+        android:layout_height="23dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="10dp"
+            android:paddingTop="5dp"
+            android:paddingRight="10dp"
+            android:paddingBottom="5dp">
+
+            <!-- TEXT: Status -->
+            <TextView
+                android:id="@+id/status"
+                android:text="TRÀ CHƯA · UI NHỎ"
+                android:textSize="11sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="105dp"
+        android:layout_height="13dp" />
+        </LinearLayout>
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="Những chi tiết nhỏ"
+            android:textSize="26sp"
+            android:textColor="#FF182F38"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="38dp" />
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="Menu, hộp thoại &amp; lịch hẹn cùng một nhịp thiết kế."
+            android:textSize="12sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="17dp" />
+    </LinearLayout>
+
+    <!-- FRAME: Main overflow pattern -->
+    <LinearLayout
+        android:id="@+id/main_overflow_pattern"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="284dp">
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="menu_main"
+            android:textSize="11sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="16dp" />
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="258dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: shopping-bag -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/shopping_bag"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Giỏ hàng · 2 ly"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: receipt-text -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/receipt_text"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Đơn hàng của tôi"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: settings-2 -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/settings_2"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="13dp"
+        android:layout_height="13dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Cài đặt"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: log-out -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/log_out"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="3dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Đăng xuất"
+                    android:textSize="14sp"
+                    android:textColor="#FFB84053"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Context menu pattern -->
+    <LinearLayout
+        android:id="@+id/context_menu_pattern"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="164dp">
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="menu_context_item"
+            android:textSize="11sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="16dp" />
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="138dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: pencil -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/pencil"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Chỉnh sửa món"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Menu item -->
+            <LinearLayout
+                android:id="@+id/menu_item"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="46dp">
+
+                <!-- FRAME: trash-2 -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/trash_2"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="15dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Xóa món"
+                    android:textSize="14sp"
+                    android:textColor="#FFB84053"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="298dp"
+        android:layout_height="20dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Deletion confirmation pattern -->
+    <LinearLayout
+        android:id="@+id/deletion_confirmation_pattern"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="331dp">
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="AlertDialog · Xác nhận xóa"
+            android:textSize="11sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="16dp" />
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="305dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- FRAME: trash-2 -->
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/trash_2"
+        android:layout_width="26dp"
+        android:layout_height="26dp">
+
+                <!-- VECTOR: Vector -->
+                <ImageView
+                    android:id="@+id/vector"
+                    android:src="@drawable/ic_vector"
+                    android:scaleType="fitXY"
+        android:layout_width="20dp"
+        android:layout_height="22dp"
+        android:layout_marginStart="3dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Xóa Trà sữa trân châu?"
+                android:textSize="21sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="30dp" />
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Món này đã có trong đơn hàng. Xóa sẽ ẩn món khỏi thực đơn và ngừng bán, không xóa tên hay giá trong lịch sử đơn."
+                android:textSize="13sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="57dp" />
+
+            <!-- FRAME: Action -->
+            <LinearLayout
+                android:id="@+id/action"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                android:background="@drawable/bg_rounded"
+                android:paddingLeft="16dp"
+                android:paddingTop="14dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="14dp">
+
+                <!-- TEXT: Action label -->
+                <TextView
+                    android:id="@+id/action_label"
+                    android:text="Xóa &amp; ngừng bán"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFFFF"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="124dp"
+        android:layout_height="18dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Action -->
+            <LinearLayout
+                android:id="@+id/action"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                android:background="@drawable/bg_rounded"
+                android:paddingLeft="16dp"
+                android:paddingTop="14dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="14dp">
+
+                <!-- TEXT: Action label -->
+                <TextView
+                    android:id="@+id/action_label"
+                    android:text="Giữ lại món"
+                    android:textSize="15sp"
+                    android:textColor="#FF087F90"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="82dp"
+        android:layout_height="18dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Password dialog pattern -->
+    <LinearLayout
+        android:id="@+id/password_dialog_pattern"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="529dp">
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="dialog_change_password"
+            android:textSize="11sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="16dp" />
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="503dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Đổi mật khẩu"
+                android:textSize="22sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="32dp" />
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Nhập mật khẩu hiện tại để xác nhận đây là bạn."
+                android:textSize="12sp"
+                android:textColor="#FF667B84"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="17dp" />
+
+            <!-- FRAME: Input field -->
+            <LinearLayout
+                android:id="@+id/input_field"
+                android:orientation="vertical"
+        android:layout_width="332dp"
+        android:layout_height="78dp">
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Mật khẩu hiện tại"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="19dp" />
+
+                <!-- FRAME: Input -->
+                <LinearLayout
+                    android:id="@+id/input"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                    android:background="@drawable/bg_rounded"
+                    android:paddingLeft="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingBottom="14dp">
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="Nhập mật khẩu hiện tại"
+                        android:textSize="14sp"
+                        android:textColor="#FF667B84"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="274dp"
+        android:layout_height="20dp" />
+
+                    <!-- FRAME: eye-off -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/eye_off"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                        <!-- VECTOR: Vector -->
+                        <ImageView
+                            android:id="@+id/vector"
+                            android:src="@drawable/ic_vector"
+                            android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- FRAME: Input field -->
+            <LinearLayout
+                android:id="@+id/input_field"
+                android:orientation="vertical"
+        android:layout_width="332dp"
+        android:layout_height="78dp">
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Mật khẩu mới"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="19dp" />
+
+                <!-- FRAME: Input -->
+                <LinearLayout
+                    android:id="@+id/input"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                    android:background="@drawable/bg_rounded"
+                    android:paddingLeft="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingBottom="14dp">
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="Tối thiểu 6 ký tự"
+                        android:textSize="14sp"
+                        android:textColor="#FF667B84"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="274dp"
+        android:layout_height="20dp" />
+
+                    <!-- FRAME: eye-off -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/eye_off"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                        <!-- VECTOR: Vector -->
+                        <ImageView
+                            android:id="@+id/vector"
+                            android:src="@drawable/ic_vector"
+                            android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- FRAME: Input field -->
+            <LinearLayout
+                android:id="@+id/input_field"
+                android:orientation="vertical"
+        android:layout_width="332dp"
+        android:layout_height="78dp">
+
+                <!-- TEXT: Label -->
+                <TextView
+                    android:id="@+id/label"
+                    android:text="Xác nhận mật khẩu mới"
+                    android:textSize="13sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="19dp" />
+
+                <!-- FRAME: Input -->
+                <LinearLayout
+                    android:id="@+id/input"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                    android:background="@drawable/bg_rounded"
+                    android:paddingLeft="14dp"
+                    android:paddingTop="14dp"
+                    android:paddingRight="14dp"
+                    android:paddingBottom="14dp">
+
+                    <!-- TEXT: Label -->
+                    <TextView
+                        android:id="@+id/label"
+                        android:text="Nhập lại mật khẩu mới"
+                        android:textSize="14sp"
+                        android:textColor="#FF667B84"
+                        android:gravity="start"
+                        android:fontFamily="Inter"
+        android:layout_width="274dp"
+        android:layout_height="20dp" />
+
+                    <!-- FRAME: eye-off -->
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/eye_off"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                        <!-- VECTOR: Vector -->
+                        <ImageView
+                            android:id="@+id/vector"
+                            android:src="@drawable/ic_vector"
+                            android:scaleType="fitXY"
+        android:layout_width="17dp"
+        android:layout_height="17dp"
+        android:layout_marginStart="2dp"
+        android:layout_marginTop="2dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- FRAME: Action -->
+            <LinearLayout
+                android:id="@+id/action"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                android:background="@drawable/bg_rounded"
+                android:paddingLeft="16dp"
+                android:paddingTop="14dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="14dp">
+
+                <!-- TEXT: Action label -->
+                <TextView
+                    android:id="@+id/action_label"
+                    android:text="Lưu mật khẩu mới"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFFFF"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="129dp"
+        android:layout_height="18dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Action -->
+            <LinearLayout
+                android:id="@+id/action"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                android:background="@drawable/bg_rounded"
+                android:paddingLeft="16dp"
+                android:paddingTop="14dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="14dp">
+
+                <!-- TEXT: Action label -->
+                <TextView
+                    android:id="@+id/action_label"
+                    android:text="Hủy"
+                    android:textSize="15sp"
+                    android:textColor="#FF087F90"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="29dp"
+        android:layout_height="18dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- FRAME: Date time picker pattern -->
+    <LinearLayout
+        android:id="@+id/date_time_picker_pattern"
+        android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="670dp">
+
+        <!-- TEXT: Label -->
+        <TextView
+            android:id="@+id/label"
+            android:text="Hẹn giờ nhận · DatePicker / TimePicker"
+            android:textSize="11sp"
+            android:textColor="#FF667B84"
+            android:gravity="start"
+            android:textStyle="bold"
+            android:fontFamily="Inter"
+        android:layout_width="364dp"
+        android:layout_height="16dp" />
+
+        <!-- FRAME: Card -->
+        <LinearLayout
+            android:id="@+id/card"
+            android:orientation="vertical"
+        android:layout_width="364dp"
+        android:layout_height="644dp"
+            android:background="@drawable/bg_rounded"
+            android:paddingLeft="16dp"
+            android:paddingTop="16dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="CHỌN NGÀY NHẬN"
+                android:textSize="12sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="17dp" />
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="CN, 8 tháng 11"
+                android:textSize="25sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="36dp" />
+
+            <!-- FRAME: Calendar month navigation -->
+            <LinearLayout
+                android:id="@+id/calendar_month_navigation"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="20dp">
+
+                <!-- FRAME: chevron-left -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/chevron_left"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="5dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- TEXT: Month -->
+                <TextView
+                    android:id="@+id/month"
+                    android:text="Tháng 11, 2026"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:gravity="start"
+                    android:fontFamily="Inter"
+        android:layout_width="101dp"
+        android:layout_height="17dp" />
+
+                <!-- FRAME: chevron-right -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/chevron_right"
+        android:layout_width="20dp"
+        android:layout_height="20dp">
+
+                    <!-- VECTOR: Vector -->
+                    <ImageView
+                        android:id="@+id/vector"
+                        android:src="@drawable/ic_vector"
+                        android:scaleType="fitXY"
+        android:layout_width="5dp"
+        android:layout_height="10dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="5dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </LinearLayout>
+
+            <!-- FRAME: Weekday labels -->
+            <LinearLayout
+                android:id="@+id/weekday_labels"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="12dp">
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T2"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T3"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T4"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T5"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T6"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="T7"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+
+                <!-- TEXT: Weekday -->
+                <TextView
+                    android:id="@+id/weekday"
+                    android:text="CN"
+                    android:textSize="10sp"
+                    android:textColor="#FF667B84"
+                    android:gravity="center_horizontal"
+                    android:fontFamily="Inter"
+        android:layout_width="44dp"
+        android:layout_height="12dp" />
+            </LinearLayout>
+
+            <!-- FRAME: Calendar dates -->
+            <LinearLayout
+                android:id="@+id/calendar_dates"
+                android:orientation="vertical"
+        android:layout_width="332dp"
+        android:layout_height="236dp">
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="1"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="6dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="2"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="3"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="4"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="5"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="6"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="7"
+                            android:textSize="12sp"
+                            android:textColor="#FF667B84"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="7dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="8"
+                            android:textSize="12sp"
+                            android:textColor="#FFFFFFFF"
+                            android:gravity="start"
+                            android:textStyle="bold"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="9"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="8dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="10"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="14dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="11"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="12dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="12"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="13dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="13"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="14dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="14"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="14dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="15"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="13dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="16"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="14dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="17"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="13dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="18"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="13dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="19"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="14dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="20"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="21"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="13dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="22"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="23"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="24"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="25"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="26"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="27"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="28"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="29"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="15dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Calendar week -->
+                <LinearLayout
+                    android:id="@+id/calendar_week"
+                    android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="36dp">
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text="30"
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="16dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+
+                    <!-- FRAME: Calendar day -->
+                    <LinearLayout
+                        android:id="@+id/calendar_day"
+                        android:orientation="horizontal"
+        android:layout_width="44dp"
+        android:layout_height="36dp"
+                        android:background="@drawable/bg_rounded">
+
+                        <!-- TEXT: Date -->
+                        <TextView
+                            android:id="@+id/date"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:fontFamily="Inter"
+        android:layout_width="0dp"
+        android:layout_height="15dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Giờ nhận · định dạng 24 giờ"
+                android:textSize="12sp"
+                android:textColor="#FF182F38"
+                android:gravity="start"
+                android:textStyle="bold"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="17dp" />
+
+            <!-- FRAME: Time input -->
+            <LinearLayout
+                android:id="@+id/time_input"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="78dp">
+
+                <!-- FRAME: Hour -->
+                <LinearLayout
+                    android:id="@+id/hour"
+                    android:orientation="vertical"
+        android:layout_width="160dp"
+        android:layout_height="78dp">
+
+                    <!-- FRAME: Input field -->
+                    <LinearLayout
+                        android:id="@+id/input_field"
+                        android:orientation="vertical"
+        android:layout_width="160dp"
+        android:layout_height="78dp">
+
+                        <!-- TEXT: Label -->
+                        <TextView
+                            android:id="@+id/label"
+                            android:text="Giờ"
+                            android:textSize="13sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:textStyle="bold"
+                            android:fontFamily="Inter"
+        android:layout_width="160dp"
+        android:layout_height="19dp" />
+
+                        <!-- FRAME: Input -->
+                        <LinearLayout
+                            android:id="@+id/input"
+                            android:orientation="horizontal"
+        android:layout_width="160dp"
+        android:layout_height="52dp"
+                            android:background="@drawable/bg_rounded"
+                            android:paddingLeft="14dp"
+                            android:paddingTop="14dp"
+                            android:paddingRight="14dp"
+                            android:paddingBottom="14dp">
+
+                            <!-- TEXT: Label -->
+                            <TextView
+                                android:id="@+id/label"
+                                android:text="10"
+                                android:textSize="14sp"
+                                android:textColor="#FF182F38"
+                                android:gravity="start"
+                                android:fontFamily="Inter"
+        android:layout_width="132dp"
+        android:layout_height="20dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- FRAME: Minute -->
+                <LinearLayout
+                    android:id="@+id/minute"
+                    android:orientation="vertical"
+        android:layout_width="160dp"
+        android:layout_height="78dp">
+
+                    <!-- FRAME: Input field -->
+                    <LinearLayout
+                        android:id="@+id/input_field"
+                        android:orientation="vertical"
+        android:layout_width="160dp"
+        android:layout_height="78dp">
+
+                        <!-- TEXT: Label -->
+                        <TextView
+                            android:id="@+id/label"
+                            android:text="Phút"
+                            android:textSize="13sp"
+                            android:textColor="#FF182F38"
+                            android:gravity="start"
+                            android:textStyle="bold"
+                            android:fontFamily="Inter"
+        android:layout_width="160dp"
+        android:layout_height="19dp" />
+
+                        <!-- FRAME: Input -->
+                        <LinearLayout
+                            android:id="@+id/input"
+                            android:orientation="horizontal"
+        android:layout_width="160dp"
+        android:layout_height="52dp"
+                            android:background="@drawable/bg_rounded"
+                            android:paddingLeft="14dp"
+                            android:paddingTop="14dp"
+                            android:paddingRight="14dp"
+                            android:paddingBottom="14dp">
+
+                            <!-- TEXT: Label -->
+                            <TextView
+                                android:id="@+id/label"
+                                android:text="15"
+                                android:textSize="14sp"
+                                android:textColor="#FF182F38"
+                                android:gravity="start"
+                                android:fontFamily="Inter"
+        android:layout_width="132dp"
+        android:layout_height="20dp" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TEXT: Label -->
+            <TextView
+                android:id="@+id/label"
+                android:text="Hiện tại 09:41 · Sớm nhất 09:56 hôm nay.
+Trong giờ mở cửa 08:00–22:00."
+                android:textSize="11sp"
+                android:textColor="#FF087F90"
+                android:gravity="start"
+                android:fontFamily="Inter"
+        android:layout_width="332dp"
+        android:layout_height="32dp" />
+
+            <!-- FRAME: Action -->
+            <LinearLayout
+                android:id="@+id/action"
+                android:orientation="horizontal"
+        android:layout_width="332dp"
+        android:layout_height="52dp"
+                android:background="@drawable/bg_rounded"
+                android:paddingLeft="16dp"
+                android:paddingTop="14dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="14dp">
+
+                <!-- TEXT: Action label -->
+                <TextView
+                    android:id="@+id/action_label"
+                    android:text="Áp dụng · 08/11, 10:15"
+                    android:textSize="15sp"
+                    android:textColor="#FFFFFFFF"
+                    android:gravity="start"
+                    android:textStyle="bold"
+                    android:fontFamily="Inter"
+        android:layout_width="159dp"
+        android:layout_height="18dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

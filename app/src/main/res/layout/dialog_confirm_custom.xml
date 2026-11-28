@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded"
+    android:padding="24dp">
+
+    <!-- Header Row: Icon Badge + Title -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="14dp">
+
+        <FrameLayout
+            android:id="@+id/layout_dialog_icon_badge"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_badge_teal"
+            android:padding="9dp">
+
+            <ImageView
+                android:id="@+id/img_dialog_icon"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_shopping_bag"
+                app:tint="#FF087F90"
+                android:contentDescription="Dialog Icon" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_dialog_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="14dp"
+            android:text="Xác nhận đặt đơn?"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#FF182F38" />
+    </LinearLayout>
+
+    <!-- Message Body -->
+    <TextView
+        android:id="@+id/tv_dialog_message"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tổng thanh toán: 77.000 ₫\nThời gian nhận: 15/11/2026 13:58\nHình thức: Đến lấy tại quán"
+        android:textSize="13sp"
+        android:textColor="#FF667B84"
+        android:lineSpacingExtra="3dp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Action Buttons Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="end">
+
+        <Button
+            android:id="@+id/btn_dialog_cancel"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Xem lại"
+            android:textSize="14sp"
+            android:textColor="#FF667B84"
+            android:textStyle="bold"
+            android:backgroundTint="#FFEFF8FC"
+            app:cornerRadius="12dp"
+            android:layout_marginEnd="10dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_dialog_confirm"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="Đặt ngay"
+            android:textSize="14sp"
+            android:textColor="#FFFFFFFF"
+            android:textStyle="bold"
+            app:backgroundTint="#FF087F90"
+            app:cornerRadius="12dp"
+            app:elevation="0dp" />
+    </LinearLayout>
+</LinearLayout>
