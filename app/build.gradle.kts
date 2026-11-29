@@ -42,6 +42,8 @@ dependencies {
     annotationProcessor("com.google.dagger:hilt-compiler:2.60.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel:2.10.0")
     implementation("androidx.lifecycle:lifecycle-livedata:2.10.0")
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
     testImplementation("org.robolectric:robolectric:4.18.1")
     androidTestImplementation("com.google.dagger:hilt-android-testing:2.60.1")
     androidTestAnnotationProcessor("com.google.dagger:hilt-compiler:2.60.1")

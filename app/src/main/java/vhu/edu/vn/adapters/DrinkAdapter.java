@@ -11,6 +11,8 @@ import android.widget.BaseAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
+
 import java.io.File;
 import java.util.List;
 
@@ -154,29 +156,29 @@ public class DrinkAdapter extends BaseAdapter {
     public static void bindDrinkImage(String imageUri, ImageView imageView) {
         if (imageView == null) return;
         Context context = imageView.getContext();
+        int placeholder = R.drawable.img_tra_sua_tran_chau;
 
+        // Resolve the model to load: a Uri, a File, or a drawable resource id.
+        Object model;
         if (imageUri == null || imageUri.trim().isEmpty()) {
-            imageView.setImageResource(R.drawable.img_tra_sua_tran_chau);
-            return;
-        }
-
-        if (imageUri.startsWith("content://") || imageUri.startsWith("file://")) {
-            imageView.setImageURI(Uri.parse(imageUri));
-            return;
-        }
-
-        File file = new File(imageUri);
-        if (file.exists()) {
-            imageView.setImageURI(Uri.fromFile(file));
-            return;
-        }
-
-        // Dynamic drawable resource lookup
-        int resId = context.getResources().getIdentifier(imageUri, "drawable", context.getPackageName());
-        if (resId != 0) {
-            imageView.setImageResource(resId);
+            model = placeholder;
+        } else if (imageUri.startsWith("content://") || imageUri.startsWith("file://")) {
+            model = Uri.parse(imageUri);
         } else {
-            imageView.setImageResource(R.drawable.img_tra_sua_tran_chau);
+            File file = new File(imageUri);
+            if (file.exists()) {
+                model = file;
+            } else {
+                int resId = context.getResources()
+                        .getIdentifier(imageUri, "drawable", context.getPackageName());
+                model = resId != 0 ? resId : placeholder;
+            }
         }
+
+        Glide.with(context)
+                .load(model)
+                .placeholder(placeholder)
+                .error(placeholder)
+                .into(imageView);
     }
 }

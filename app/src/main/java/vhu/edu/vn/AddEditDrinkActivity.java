@@ -74,7 +74,7 @@ public class AddEditDrinkActivity extends vhu.edu.vn.ui.common.BaseActivity {
                     } catch (SecurityException e) { message(getString(R.string.add_drink_image_perm_err)); return; }
                     selectedImageUri = uri.toString();
                     tvImagePath.setText(R.string.add_drink_image_selected);
-                    imgPreview.setImageURI(uri);
+                    DrinkAdapter.bindDrinkImage(uri.toString(), imgPreview);
                 }
             }
     );
