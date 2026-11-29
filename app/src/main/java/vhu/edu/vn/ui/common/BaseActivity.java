@@ -23,6 +23,9 @@ public abstract class BaseActivity extends AppCompatActivity {
         appliedLanguage = LocaleHelper.getLanguage(this);
         new SessionManager(this).applyTheme();
         super.onCreate(state);
+        // Cho hiệu ứng vào/ra chạy chồng nhau thay vì tuần tự -> bớt khựng khi chuyển màn.
+        getWindow().setAllowEnterTransitionOverlap(true);
+        getWindow().setAllowReturnTransitionOverlap(true);
         tasks=new ViewModelProvider(this).get(TaskViewModel.class);
     }
 

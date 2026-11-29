@@ -78,7 +78,7 @@ public class MainActivity extends vhu.edu.vn.ui.common.BaseActivity {
         super.onCreate(savedInstanceState);
 
         sessionManager = new SessionManager(this);
-        sessionManager.applyTheme();
+        // Theme đã được áp dụng trong BaseActivity.onCreate, không gọi lại ở đây.
 
         if (!sessionManager.isLoggedIn()) {
             startActivity(new Intent(MainActivity.this, LoginActivity.class));
