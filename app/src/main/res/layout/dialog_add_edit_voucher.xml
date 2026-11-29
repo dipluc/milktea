@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog_rounded">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_voucher_dialog_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_dialog_add_title"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_24_47_56"
+            android:layout_marginBottom="10dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_code_label"
+            android:textSize="11.5sp"
+            android:textColor="@color/color_102_123_132"
+            android:layout_marginBottom="3dp" />
+
+        <EditText
+            android:id="@+id/et_voucher_form_code"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_rounded_input"
+            android:hint="@string/voucher_code_hint"
+            android:inputType="textCapCharacters"
+            android:paddingHorizontal="12dp"
+            android:textSize="13sp"
+            android:textColor="@color/color_24_47_56"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_title_label"
+            android:textSize="11.5sp"
+            android:textColor="@color/color_102_123_132"
+            android:layout_marginBottom="3dp" />
+
+        <EditText
+            android:id="@+id/et_voucher_form_title"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_rounded_input"
+            android:hint="@string/voucher_title_hint"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textSize="13sp"
+            android:textColor="@color/color_24_47_56"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_desc_label"
+            android:textSize="11.5sp"
+            android:textColor="@color/color_102_123_132"
+            android:layout_marginBottom="3dp" />
+
+        <EditText
+            android:id="@+id/et_voucher_form_desc"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_rounded_input"
+            android:hint="@string/voucher_desc_hint"
+            android:inputType="text"
+            android:paddingHorizontal="12dp"
+            android:textSize="13sp"
+            android:textColor="@color/color_24_47_56"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voucher_type_label"
+            android:textSize="11.5sp"
+            android:textColor="@color/color_102_123_132"
+            android:layout_marginBottom="3dp" />
+
+        <RadioGroup
+            android:id="@+id/rg_voucher_type"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <RadioButton
+                android:id="@+id/rb_voucher_fixed"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/voucher_type_fixed"
+                android:checked="true"
+                android:textSize="12.5sp"
+                android:textColor="@color/color_24_47_56" />
+
+            <RadioButton
+                android:id="@+id/rb_voucher_percent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/voucher_type_percent"
+                android:textSize="12.5sp"
+                android:textColor="@color/color_24_47_56" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:id="@+id/tv_voucher_value_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voucher_value_fixed_label"
+                    android:textSize="11.5sp"
+                    android:textColor="@color/color_102_123_132"
+                    android:layout_marginBottom="3dp" />
+
+                <EditText
+                    android:id="@+id/et_voucher_form_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_rounded_input"
+                    android:hint="10000"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/color_24_47_56" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/layout_voucher_max_discount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="6dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voucher_max_label"
+                    android:textSize="11.5sp"
+                    android:textColor="@color/color_102_123_132"
+                    android:layout_marginBottom="3dp" />
+
+                <EditText
+                    android:id="@+id/et_voucher_form_max"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_rounded_input"
+                    android:hint="@string/voucher_max_hint"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/color_24_47_56" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="10dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voucher_min_label"
+                    android:textSize="11.5sp"
+                    android:textColor="@color/color_102_123_132"
+                    android:layout_marginBottom="3dp" />
+
+                <EditText
+                    android:id="@+id/et_voucher_form_min_order"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_rounded_input"
+                    android:hint="50000"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/color_24_47_56" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="6dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/voucher_limit_label"
+                    android:textSize="11.5sp"
+                    android:textColor="@color/color_102_123_132"
+                    android:layout_marginBottom="3dp" />
+
+                <EditText
+                    android:id="@+id/et_voucher_form_limit"
+                    android:layout_width="match_parent"
+                    android:layout_height="42dp"
+                    android:background="@drawable/bg_rounded_input"
+                    android:hint="0"
+                    android:inputType="number"
+                    android:paddingHorizontal="10dp"
+                    android:textSize="13sp"
+                    android:textColor="@color/color_24_47_56" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_voucher_form_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#FFB84053"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_voucher_form_cancel"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/common_cancel"
+                android:textSize="13sp"
+                android:textColor="@color/color_102_123_132"
+                android:textStyle="bold"
+                app:backgroundTint="@color/color_246_248_250"
+                app:cornerRadius="10dp"
+                app:elevation="0dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_voucher_form_save"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:text="@string/voucher_save_btn"
+                android:textSize="13sp"
+                android:textColor="#FFFFFFFF"
+                android:textStyle="bold"
+                app:backgroundTint="#FF087F90"
+                app:cornerRadius="10dp"
+                app:elevation="0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

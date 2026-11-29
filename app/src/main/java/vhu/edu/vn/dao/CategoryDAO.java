@@ -13,8 +13,9 @@ import vhu.edu.vn.models.Category;
 public class CategoryDAO {
     private final DatabaseHelper dbHelper;
 
-    public CategoryDAO(Context context) {
-        this.dbHelper = DatabaseHelper.getInstance(context);
+    public CategoryDAO(Context context) { this(DatabaseHelper.getInstance(context)); }
+    public CategoryDAO(DatabaseHelper helper) {
+        this.dbHelper = helper;
     }
 
     public List<Category> getAllCategories() {

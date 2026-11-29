@@ -12,6 +12,7 @@ public class User implements Serializable {
     private String address;
     private String email;
     private int role; // 0 = Customer, 1 = Admin
+    private boolean isActive = true;
 
     public User() {}
 
@@ -20,6 +21,10 @@ public class User implements Serializable {
     }
 
     public User(long id, String username, String passwordHash, String salt, String fullName, String phone, String address, String email, int role) {
+        this(id, username, passwordHash, salt, fullName, phone, address, email, role, true);
+    }
+
+    public User(long id, String username, String passwordHash, String salt, String fullName, String phone, String address, String email, int role, boolean isActive) {
         this.id = id;
         this.username = username;
         this.passwordHash = passwordHash;
@@ -29,6 +34,7 @@ public class User implements Serializable {
         this.address = address;
         this.email = email;
         this.role = role;
+        this.isActive = isActive;
     }
 
     public long getId() { return id; }
@@ -59,4 +65,7 @@ public class User implements Serializable {
     public void setRole(int role) { this.role = role; }
 
     public boolean isAdmin() { return role == 1; }
+
+    public boolean isActive() { return isActive; }
+    public void setActive(boolean active) { isActive = active; }
 }

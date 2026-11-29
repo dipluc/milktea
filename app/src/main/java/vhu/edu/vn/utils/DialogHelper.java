@@ -1,10 +1,13 @@
 package vhu.edu.vn.utils;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -20,6 +23,15 @@ public class DialogHelper {
     public interface OnDialogActionListener {
         void onConfirm();
         default void onCancel() {}
+    }
+
+    public static void applyCompactDialogWidth(Dialog dialog, Activity activity, int maxWidthDp) {
+        if (dialog == null || dialog.getWindow() == null || activity == null) return;
+        DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+        int screenWidthPx = metrics.widthPixels;
+        int maxPx = Math.round(maxWidthDp * metrics.density);
+        int targetWidth = Math.min((int) (screenWidthPx * 0.80f), maxPx);
+        dialog.getWindow().setLayout(targetWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
     }
 
     public static void showConfirmDialog(
@@ -73,6 +85,7 @@ public class DialogHelper {
         }
 
         dialog.show();
+        applyCompactDialogWidth(dialog, activity, 296);
 
         if (btnCancel != null) {
             btnCancel.setOnClickListener(v -> {

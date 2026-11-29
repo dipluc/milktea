@@ -1,0 +1,28 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Top toggle pill (teal, knob right) -->
+    <path
+        android:pathData="M22,28 H64 A10,10 0 0,1 74,38 A10,10 0 0,1 64,48 H22 A10,10 0 0,1 12,38 A10,10 0 0,1 22,28 Z"
+        android:fillColor="#FF13C2B5" />
+    <path
+        android:pathData="M64,26 A12,12 0 1,1 63.99,26 Z"
+        android:fillColor="#FFF6EFDD" />
+    <path
+        android:pathData="M80,33 A3,3 0 1,1 79.99,33 Z"
+        android:fillColor="#FFFFD86B" />
+
+    <!-- Bottom toggle pill (teal, knob left) -->
+    <path
+        android:pathData="M36,54 H78 A10,10 0 0,1 88,64 A10,10 0 0,1 78,74 H36 A10,10 0 0,1 26,64 A10,10 0 0,1 36,54 Z"
+        android:fillColor="#FF13C2B5" />
+    <path
+        android:pathData="M36,52 A12,12 0 1,1 35.99,52 Z"
+        android:fillColor="#FFF6EFDD" />
+    <path
+        android:pathData="M20,63 A3,3 0 1,1 19.99,63 Z"
+        android:fillColor="#FFFFD86B" />
+</vector>

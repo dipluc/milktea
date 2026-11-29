@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_dialog_rounded"
+    android:padding="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="12dp">
+
+        <FrameLayout
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/bg_badge_teal"
+            android:padding="7dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/ic_language"
+                app:tint="#FF087F90"
+                android:contentDescription="@string/cd_language" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tv_language_dialog_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="10dp"
+            android:text="@string/language_dialog_title"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_24_47_56" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/option_lang_vi"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_rounded_input"
+        android:paddingHorizontal="14dp"
+        android:layout_marginBottom="8dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/tv_lang_vi_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/language_vietnamese"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_24_47_56" />
+
+        <ImageView
+            android:id="@+id/iv_lang_vi_check"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_check"
+            app:tint="#FF087F90"
+            android:visibility="gone"
+            android:contentDescription="@null" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/option_lang_en"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_rounded_input"
+        android:paddingHorizontal="14dp"
+        android:layout_marginBottom="8dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/tv_lang_en_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/language_english"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_24_47_56" />
+
+        <ImageView
+            android:id="@+id/iv_lang_en_check"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_check"
+            app:tint="#FF087F90"
+            android:visibility="gone"
+            android:contentDescription="@null" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/option_lang_ja"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/bg_rounded_input"
+        android:paddingHorizontal="14dp"
+        android:layout_marginBottom="12dp"
+        android:clickable="true"
+        android:focusable="true">
+
+        <TextView
+            android:id="@+id/tv_lang_ja_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/language_japanese"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_24_47_56" />
+
+        <ImageView
+            android:id="@+id/iv_lang_ja_check"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:src="@drawable/ic_check"
+            app:tint="#FF087F90"
+            android:visibility="gone"
+            android:contentDescription="@null" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btn_language_close"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="@string/common_close"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:textColor="@color/color_102_123_132"
+        android:backgroundTint="#FFEFF8FC"
+        app:cornerRadius="10dp" />
+</LinearLayout>

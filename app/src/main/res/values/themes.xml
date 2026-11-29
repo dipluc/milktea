@@ -5,6 +5,10 @@
         <item name="colorOnPrimary">#FFFFFFFF</item>
         <item name="popupMenuStyle">@style/CustomPopupMenu</item>
         <item name="actionOverflowMenuStyle">@style/CustomPopupMenu</item>
+        <item name="android:windowActivityTransitions">true</item>
+        <item name="android:windowContentTransitions">true</item>
+        <item name="android:windowSharedElementEnterTransition">@transition/nav_glow_transition</item>
+        <item name="android:windowSharedElementExitTransition">@transition/nav_glow_transition</item>
     </style>
 
     <style name="CustomPopupMenuTheme" parent="ThemeOverlay.Material3.Light">

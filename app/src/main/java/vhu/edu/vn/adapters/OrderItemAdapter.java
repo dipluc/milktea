@@ -11,20 +11,17 @@ import android.widget.TextView;
 import java.util.List;
 
 import vhu.edu.vn.R;
-import vhu.edu.vn.dao.DrinkDAO;
-import vhu.edu.vn.models.Drink;
 import vhu.edu.vn.models.OrderItem;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 
 public class OrderItemAdapter extends BaseAdapter {
     private final Context context;
     private final List<OrderItem> items;
-    private final DrinkDAO drinkDAO;
 
     public OrderItemAdapter(Context context, List<OrderItem> items) {
         this.context = context;
         this.items = items;
-        this.drinkDAO = new DrinkDAO(context);
     }
 
     @Override
@@ -71,25 +68,24 @@ public class OrderItemAdapter extends BaseAdapter {
         }
 
         OrderItem item = getItem(position);
-        holder.tvDrinkName.setText(item.getDrinkName());
-        holder.tvOptions.setText(item.getOptionsSummary());
+        holder.tvDrinkName.setText(LocaleHelper.translateDrinkName(context, item.getDrinkName()));
+        holder.tvOptions.setText(item.getOptionsSummary(context));
 
         if (holder.tvUnitPrice != null) {
-            holder.tvUnitPrice.setText(MoneyFormatter.format(item.getUnitPrice()) + " / ly");
+            holder.tvUnitPrice.setText(context.getString(R.string.cart_price_per_cup_fmt, MoneyFormatter.format(item.getUnitPrice())));
         }
 
         if (holder.tvQty != null) {
-            holder.tvQty.setText("Số lượng × " + item.getQuantity());
+            holder.tvQty.setText(context.getString(R.string.order_detail_qty_fmt, item.getQuantity()));
         }
 
         holder.tvTotal.setText(MoneyFormatter.format(item.getLineTotal()));
 
         if (holder.imgDrink != null) {
-            Drink drink = drinkDAO.getDrinkById(item.getDrinkId(), 0);
-            String imageUri = (drink != null) ? drink.getImageUri() : "";
-            DrinkAdapter.bindDrinkImage(imageUri, holder.imgDrink);
+            DrinkAdapter.bindDrinkImage(item.getImageUri(), holder.imgDrink);
         }
 
+        if(holder.tvNote!=null) holder.tvNote.setVisibility(View.GONE);
         return convertView;
     }
 }

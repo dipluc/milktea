@@ -4,11 +4,11 @@ import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import vhu.edu.vn.database.DatabaseHelper;
+import vhu.edu.vn.domain.CartRules;
+import vhu.edu.vn.domain.Pricing;
 import vhu.edu.vn.models.CartItem;
 import vhu.edu.vn.models.Drink;
 
@@ -16,138 +16,114 @@ public class CartDAO {
     private final DatabaseHelper dbHelper;
     private final DrinkDAO drinkDAO;
     private final ToppingDAO toppingDAO;
-
-    public CartDAO(Context context) {
-        this.dbHelper = DatabaseHelper.getInstance(context);
-        this.drinkDAO = new DrinkDAO(context);
-        this.toppingDAO = new ToppingDAO(context);
+    public CartDAO(Context context) { this(DatabaseHelper.getInstance(context)); }
+    public CartDAO(DatabaseHelper helper) {
+        dbHelper = helper;
+        drinkDAO = new DrinkDAO(helper);
+        toppingDAO = new ToppingDAO(helper);
     }
+    public static int getSizeExtraPrice(String size) { return Pricing.sizeExtra(size); }
+    public long addToCart(CartItem item) { return save(item, false); }
+    public long updateItem(CartItem item) { return save(item, true); }
 
-    public static int getSizeExtraPrice(String size) {
-        if ("M".equalsIgnoreCase(size)) return 6000;
-        if ("L".equalsIgnoreCase(size)) return 10000;
-        return 0; // S
-    }
-
-    public long addToCart(CartItem item) {
+    private long save(CartItem item, boolean editing) {
+        CartRules.validate(item);
         SQLiteDatabase db = dbHelper.getWritableDatabase();
-
-        // Kiểm tra xem đã có món cùng tùy chọn chưa
-        Cursor cursor = db.rawQuery(
-                "SELECT id, quantity FROM CartItems WHERE user_id = ? AND drink_id = ? AND size = ? AND sugar = ? AND ice = ? AND COALESCE(topping_ids, '') = COALESCE(?, '')",
-                new String[]{
-                        String.valueOf(item.getUserId()),
-                        String.valueOf(item.getDrinkId()),
-                        item.getSize(),
-                        String.valueOf(item.getSugar()),
-                        String.valueOf(item.getIce()),
-                        item.getToppingIds() != null ? item.getToppingIds() : ""
+        db.beginTransaction();
+        try {
+            Drink drink = drinkDAO.getDrinkById(item.getDrinkId(), item.getUserId());
+            if (drink == null || !drink.isAvailable()) throw new IllegalStateException("Món đã hết hoặc ngừng bán");
+            validateToppings(item.getToppingIds());
+            if (editing && getCartItem(item.getId(), item.getUserId()) == null)
+                throw new IllegalStateException("Món trong giỏ không còn tồn tại");
+            long matching = -1;
+            int quantity = item.getQuantity();
+            for (CartItem existing : getCartItems(item.getUserId())) {
+                if (existing.getId() == item.getId() && editing) continue;
+                if (existing.getDrinkId() == item.getDrinkId()
+                        && existing.getSize().equals(item.getSize())
+                        && existing.getSugar() == item.getSugar()
+                        && existing.getIce() == item.getIce()
+                        && CartRules.normalizeToppings(existing.getToppingIds()).equals(item.getToppingIds())
+                        && CartRules.note(existing.getNote()).equals(item.getNote())) {
+                    matching = existing.getId();
+                    quantity += existing.getQuantity();
+                    break;
                 }
-        );
-
-        if (cursor.moveToFirst()) {
-            long existingId = cursor.getLong(0);
-            int existingQty = cursor.getInt(1);
-            int newQty = Math.min(20, existingQty + item.getQuantity());
-            cursor.close();
-
-            ContentValues cv = new ContentValues();
-            cv.put("quantity", newQty);
-            db.update("CartItems", cv, "id = ?", new String[]{String.valueOf(existingId)});
-            return existingId;
+            }
+            Pricing.requireQuantity(quantity);
+            ContentValues values = new ContentValues();
+            values.put("user_id", item.getUserId());
+            values.put("drink_id", item.getDrinkId());
+            values.put("size", item.getSize());
+            values.put("sugar", item.getSugar());
+            values.put("ice", item.getIce());
+            values.put("topping_ids", item.getToppingIds());
+            values.put("quantity", quantity);
+            values.put("note", item.getNote());
+            long result;
+            if (matching > 0) {
+                db.update("CartItems", values, "id = ? AND user_id = ?", args(matching, item.getUserId()));
+                if (editing) db.delete("CartItems", "id = ? AND user_id = ?", args(item.getId(), item.getUserId()));
+                result = matching;
+            } else if (editing) {
+                if (db.update("CartItems", values, "id = ? AND user_id = ?", args(item.getId(), item.getUserId())) != 1)
+                    throw new IllegalStateException("Không thể cập nhật giỏ hàng");
+                result = item.getId();
+            } else result = db.insertOrThrow("CartItems", null, values);
+            db.setTransactionSuccessful();
+            return result;
+        } finally { db.endTransaction(); }
+    }
+    private void validateToppings(String ids) {
+        if (ids.isEmpty()) return;
+        for (String id : ids.split(",")) {
+            try (Cursor c = dbHelper.getReadableDatabase().rawQuery("SELECT 1 FROM Toppings WHERE id = ?", new String[]{id})) {
+                if (!c.moveToFirst()) throw new IllegalArgumentException("Topping không còn tồn tại");
+            }
         }
-        cursor.close();
-
-        ContentValues cv = new ContentValues();
-        cv.put("user_id", item.getUserId());
-        cv.put("drink_id", item.getDrinkId());
-        cv.put("size", item.getSize());
-        cv.put("sugar", item.getSugar());
-        cv.put("ice", item.getIce());
-        cv.put("topping_ids", item.getToppingIds() != null ? item.getToppingIds() : "");
-        cv.put("quantity", item.getQuantity());
-        cv.put("note", item.getNote() != null ? item.getNote() : "");
-
-        return db.insert("CartItems", null, cv);
     }
-
-    public boolean updateQuantity(long cartItemId, int quantity) {
-        if (quantity <= 0) {
-            return deleteCartItem(cartItemId);
-        }
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        ContentValues cv = new ContentValues();
-        cv.put("quantity", Math.min(20, quantity));
-        return db.update("CartItems", cv, "id = ?", new String[]{String.valueOf(cartItemId)}) > 0;
+    public boolean updateQuantity(long id, long userId, int quantity) {
+        Pricing.requireQuantity(quantity);
+        ContentValues values = new ContentValues();
+        values.put("quantity", quantity);
+        return dbHelper.getWritableDatabase().update("CartItems", values, "id = ? AND user_id = ?", args(id, userId)) == 1;
     }
-
-    public boolean deleteCartItem(long cartItemId) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        return db.delete("CartItems", "id = ?", new String[]{String.valueOf(cartItemId)}) > 0;
+    public boolean deleteCartItem(long id, long userId) {
+        return dbHelper.getWritableDatabase().delete("CartItems", "id = ? AND user_id = ?", args(id, userId)) == 1;
     }
-
     public void clearCart(long userId) {
-        SQLiteDatabase db = dbHelper.getWritableDatabase();
-        db.delete("CartItems", "user_id = ?", new String[]{String.valueOf(userId)});
+        dbHelper.getWritableDatabase().delete("CartItems", "user_id = ?", new String[]{String.valueOf(userId)});
     }
-
+    public CartItem getCartItem(long id, long userId) {
+        for (CartItem item : getCartItems(userId)) if (item.getId() == id) return item;
+        return null;
+    }
     public List<CartItem> getCartItems(long userId) {
-        List<CartItem> list = new ArrayList<>();
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery(
-                "SELECT id, user_id, drink_id, size, sugar, ice, topping_ids, quantity, note FROM CartItems WHERE user_id = ? ORDER BY id DESC",
-                new String[]{String.valueOf(userId)}
-        );
-
-        if (cursor.moveToFirst()) {
-            do {
-                CartItem item = new CartItem(
-                        cursor.getLong(0),
-                        cursor.getLong(1),
-                        cursor.getLong(2),
-                        cursor.getString(3),
-                        cursor.getInt(4),
-                        cursor.getInt(5),
-                        cursor.getString(6),
-                        cursor.getInt(7),
-                        cursor.getString(8)
-                );
-
+        List<CartItem> items = new ArrayList<>();
+        try (Cursor c = dbHelper.getReadableDatabase().rawQuery(
+                "SELECT id,user_id,drink_id,size,sugar,ice,topping_ids,quantity,note FROM CartItems WHERE user_id = ? ORDER BY id DESC",
+                new String[]{String.valueOf(userId)})) {
+            while (c.moveToNext()) {
+                CartItem item = new CartItem(c.getLong(0),c.getLong(1),c.getLong(2),c.getString(3),c.getInt(4),c.getInt(5),c.getString(6),c.getInt(7),c.getString(8));
                 Drink drink = drinkDAO.getDrinkById(item.getDrinkId(), userId);
                 item.setDrink(drink);
-
-                int sizeExtra = getSizeExtraPrice(item.getSize());
-                int toppingTotal = toppingDAO.calculateToppingsTotal(item.getToppingIds());
-                int basePrice = (drink != null) ? drink.getBasePrice() : 0;
-                item.setUnitPrice(basePrice + sizeExtra + toppingTotal);
-
+                item.setUnitPrice(drink == null ? 0 : Pricing.unitPrice(drink.getDiscountedBasePrice(), item.getSize(), toppingDAO.calculateToppingsTotal(item.getToppingIds())));
                 item.setToppingSummary(toppingDAO.getToppingSummaryFromIds(item.getToppingIds()));
-
-                list.add(item);
-            } while (cursor.moveToNext());
+                items.add(item);
+            }
         }
-        cursor.close();
-        return list;
+        return items;
     }
-
     public int getCartTotal(long userId) {
-        List<CartItem> items = getCartItems(userId);
         int total = 0;
-        for (CartItem item : items) {
-            total += item.getLineTotal();
-        }
+        for (CartItem item : getCartItems(userId)) total = Math.addExact(total, item.getLineTotal());
         return total;
     }
-
     public int getCartItemCount(long userId) {
-        SQLiteDatabase db = dbHelper.getReadableDatabase();
-        Cursor cursor = db.rawQuery("SELECT COALESCE(SUM(quantity), 0) FROM CartItems WHERE user_id = ?",
-                new String[]{String.valueOf(userId)});
-        int count = 0;
-        if (cursor.moveToFirst()) {
-            count = cursor.getInt(0);
+        try (Cursor c = dbHelper.getReadableDatabase().rawQuery("SELECT COALESCE(SUM(quantity),0) FROM CartItems WHERE user_id = ?", new String[]{String.valueOf(userId)})) {
+            return c.moveToFirst() ? c.getInt(0) : 0;
         }
-        cursor.close();
-        return count;
     }
+    private String[] args(long id, long userId) { return new String[]{String.valueOf(id),String.valueOf(userId)}; }
 }

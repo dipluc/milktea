@@ -12,6 +12,7 @@ import java.util.List;
 
 import vhu.edu.vn.R;
 import vhu.edu.vn.models.CartItem;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 
 public class CartAdapter extends BaseAdapter {
@@ -55,6 +56,7 @@ public class CartAdapter extends BaseAdapter {
         TextView tvDrinkName;
         TextView tvOptions;
         TextView tvUnitPrice;
+        TextView tvDealHot;
         TextView tvNote;
         TextView tvLineTotal;
         ImageView btnMinus;
@@ -75,6 +77,7 @@ public class CartAdapter extends BaseAdapter {
             holder.tvDrinkName = convertView.findViewById(R.id.tv_cart_drink_name);
             holder.tvOptions = convertView.findViewById(R.id.tv_cart_options);
             holder.tvUnitPrice = convertView.findViewById(R.id.tv_cart_unit_price);
+            holder.tvDealHot = convertView.findViewById(R.id.tv_cart_deal_hot);
             holder.tvNote = convertView.findViewById(R.id.tv_cart_note);
             holder.tvLineTotal = convertView.findViewById(R.id.tv_cart_line_total);
             holder.btnMinus = convertView.findViewById(R.id.btn_qty_minus);
@@ -88,21 +91,28 @@ public class CartAdapter extends BaseAdapter {
         }
 
         CartItem item = getItem(position);
-        String drinkName = item.getDrink() != null ? item.getDrink().getName() : "Đồ uống";
+        String drinkName = item.getDrink() != null
+                ? LocaleHelper.translateDrinkName(context, item.getDrink().getName())
+                : context.getString(R.string.cart_default_drink_name);
         holder.tvDrinkName.setText(drinkName);
 
         String imageUri = item.getDrink() != null ? item.getDrink().getImageUri() : "";
         DrinkAdapter.bindDrinkImage(imageUri, holder.imgDrink);
 
-        holder.tvOptions.setText(item.getOptionsSummary());
-        holder.tvUnitPrice.setText(MoneyFormatter.format(item.getUnitPrice()) + " / ly");
+        holder.tvOptions.setText(item.getOptionsSummary(context));
+        holder.tvUnitPrice.setText(context.getString(R.string.cart_price_per_cup_fmt, MoneyFormatter.format(item.getUnitPrice())));
+        if (holder.tvDealHot != null) {
+            if (item.getDrink() != null && item.getDrink().hasDiscount()) {
+                holder.tvDealHot.setText(context.getString(R.string.drink_deal_badge_fmt, item.getDrink().getDiscountPercent()));
+                holder.tvDealHot.setVisibility(View.VISIBLE);
+            } else {
+                holder.tvDealHot.setVisibility(View.GONE);
+            }
+        }
         holder.tvQuantity.setText(String.valueOf(item.getQuantity()));
         holder.tvLineTotal.setText(MoneyFormatter.format(item.getLineTotal()));
 
-        if (item.getNote() != null && !item.getNote().trim().isEmpty()) {
-            holder.tvNote.setVisibility(View.VISIBLE);
-            holder.tvNote.setText("Ghi chú: " + item.getNote().trim());
-        } else {
+        if (holder.tvNote != null) {
             holder.tvNote.setVisibility(View.GONE);
         }
 

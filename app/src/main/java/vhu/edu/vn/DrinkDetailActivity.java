@@ -1,7 +1,8 @@
 package vhu.edu.vn;
 
-import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -29,10 +30,11 @@ import vhu.edu.vn.dao.ToppingDAO;
 import vhu.edu.vn.models.CartItem;
 import vhu.edu.vn.models.Drink;
 import vhu.edu.vn.models.Topping;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 import vhu.edu.vn.utils.SessionManager;
 
-public class DrinkDetailActivity extends AppCompatActivity {
+public class DrinkDetailActivity extends vhu.edu.vn.ui.common.BaseActivity {
 
     private ImageView btnBack;
     private TextView tvTopTitle;
@@ -43,6 +45,8 @@ public class DrinkDetailActivity extends AppCompatActivity {
     private TextView tvDrinkName;
     private TextView tvDrinkDesc;
     private TextView tvBasePrice;
+    private TextView tvOriginalPriceDetail;
+    private TextView tvBasePriceSuffix;
 
     private View btnSizeS;
     private View btnSizeM;
@@ -61,6 +65,9 @@ public class DrinkDetailActivity extends AppCompatActivity {
     private EditText etNote;
 
     private TextView tvCalcBase;
+    private View layoutCalcDealDiscount;
+    private TextView tvCalcDealLabel;
+    private TextView tvCalcDealAmount;
     private TextView tvCalcSizeLabel;
     private TextView tvCalcSizePrice;
     private TextView tvCalcToppingLabel;
@@ -70,12 +77,10 @@ public class DrinkDetailActivity extends AppCompatActivity {
     private TextView tvCalcTotal;
     private Button btnAddToCart;
 
-    private DrinkDAO drinkDAO;
-    private FavoriteDAO favoriteDAO;
-    private ToppingDAO toppingDAO;
-    private CartDAO cartDAO;
     private SessionManager sessionManager;
 
+    private Bundle restored;
+    private long editingCartId = -1;
     private Drink currentDrink;
     private List<Topping> toppingList = new ArrayList<>();
     private final Set<Long> selectedToppingIds = new HashSet<>();
@@ -92,19 +97,24 @@ public class DrinkDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_drink_detail);
+        if (!requireLogin()) return;
+        restored = savedInstanceState;
+        if (restored != null) {
+            currentSize=restored.getString("size","S"); currentSugar=restored.getInt("sugar",50);
+            currentIce=restored.getInt("ice",70); currentQuantity=restored.getInt("quantity",1);
+            for (long id : restored.getLongArray("toppings")) selectedToppingIds.add(id);
+        }
+        vhu.edu.vn.databinding.ActivityDrinkDetailBinding binding = vhu.edu.vn.databinding.ActivityDrinkDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         sessionManager = new SessionManager(this);
         sessionManager.applyTheme();
 
-        drinkDAO = new DrinkDAO(this);
-        favoriteDAO = new FavoriteDAO(this);
-        toppingDAO = new ToppingDAO(this);
-        cartDAO = new CartDAO(this);
 
         initViews();
         loadDrinkData();
         setupListeners();
+        watch("saveCart",true,(Long id) -> finish());
     }
 
     private void initViews() {
@@ -117,6 +127,8 @@ public class DrinkDetailActivity extends AppCompatActivity {
         tvDrinkName = findViewById(R.id.tv_drink_name);
         tvDrinkDesc = findViewById(R.id.tv_drink_desc);
         tvBasePrice = findViewById(R.id.tv_base_price);
+        tvOriginalPriceDetail = findViewById(R.id.tv_original_price_detail);
+        tvBasePriceSuffix = findViewById(R.id.tv_base_price_suffix);
 
         btnSizeS = findViewById(R.id.btn_size_s);
         btnSizeM = findViewById(R.id.btn_size_m);
@@ -138,6 +150,9 @@ public class DrinkDetailActivity extends AppCompatActivity {
         etNote = findViewById(R.id.et_drink_note);
 
         tvCalcBase = findViewById(R.id.tv_calc_base);
+        layoutCalcDealDiscount = findViewById(R.id.layout_calc_deal_discount);
+        tvCalcDealLabel = findViewById(R.id.tv_calc_deal_label);
+        tvCalcDealAmount = findViewById(R.id.tv_calc_deal_amount);
         tvCalcSizeLabel = findViewById(R.id.tv_calc_size_label);
         tvCalcSizePrice = findViewById(R.id.tv_calc_size_price);
         tvCalcToppingLabel = findViewById(R.id.tv_calc_topping_label);
@@ -234,26 +249,94 @@ public class DrinkDetailActivity extends AppCompatActivity {
         }
     }
 
+    private static final class DetailData {
+        Drink drink; List<Topping> toppings; CartItem cartItem;
+    }
     private void loadDrinkData() {
-        long drinkId = getIntent().getLongExtra("drink_id", 1L);
-        long userId = sessionManager.getUserId();
-        currentDrink = drinkDAO.getDrinkById(drinkId, userId);
+        long drinkId=getIntent().getLongExtra("drink_id",-1);
+        long userId=sessionManager.getUserId();
+        editingCartId=getIntent().getLongExtra("cart_item_id",-1);
+        long cartId=editingCartId;
+        btnAddToCart.setEnabled(false);
+        load("detail", repo -> {
+            DetailData result=new DetailData();
+            result.drink=repo.drinks.getDrinkById(drinkId,userId);
+            result.toppings=repo.toppings.getAllToppings();
+            result.cartItem=cartId>0?repo.cart.getCartItem(cartId,userId):null;
+            return result;
+        }, data -> {
+            if(data.drink==null || (editingCartId>0 && data.cartItem==null)) {
+                message(getString(R.string.detail_not_found)); finish(); return;
+            }
+            currentDrink=data.drink; toppingList=data.toppings;
+            if(restored==null && data.cartItem!=null) {
+                CartItem item=data.cartItem;
+                currentSize=item.getSize(); currentSugar=item.getSugar(); currentIce=item.getIce(); currentQuantity=item.getQuantity();
+                selectedToppingIds.clear();
+                String ids=vhu.edu.vn.domain.CartRules.normalizeToppings(item.getToppingIds());
+                if(!ids.isEmpty()) for(String id:ids.split(",")) selectedToppingIds.add(Long.parseLong(id));
+                etNote.setText(item.getNote());
+            } else if(restored!=null) etNote.setText(restored.getString("note",""));
+            tvQuantity.setText(String.valueOf(currentQuantity));
+            String localizedName = LocaleHelper.translateDrinkName(this, currentDrink.getName());
+            tvDrinkName.setText(localizedName); tvTopTitle.setText(localizedName);
+            if (tvTopCategory != null) {
+                tvTopCategory.setText(getString(R.string.detail_subtitle_fmt,
+                        LocaleHelper.translateCategory(this, categoryNameForId(currentDrink.getCategoryId()))));
+            }
+            tvDrinkDesc.setText(LocaleHelper.translateDrinkDesc(this, currentDrink.getDescription()));
+            if (currentDrink.hasDiscount()) {
+                tvBasePrice.setText(MoneyFormatter.format(currentDrink.getDiscountedBasePrice()));
+                tvBasePrice.setTextColor(Color.parseColor("#FFB84053"));
+                if (tvOriginalPriceDetail != null) {
+                    tvOriginalPriceDetail.setText(MoneyFormatter.format(currentDrink.getBasePrice()));
+                    tvOriginalPriceDetail.setPaintFlags(tvOriginalPriceDetail.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                    tvOriginalPriceDetail.setVisibility(View.VISIBLE);
+                }
+                if (tvBasePriceSuffix != null) {
+                    tvBasePriceSuffix.setText(R.string.detail_deal_suffix);
+                }
+                if (tvBadge != null) {
+                    tvBadge.setText(getString(R.string.detail_deal_hot_badge_fmt, currentDrink.getDiscountPercent()));
+                    tvBadge.setTextColor(Color.WHITE);
+                    androidx.core.view.ViewCompat.setBackgroundTintList(
+                            tvBadge, ColorStateList.valueOf(Color.parseColor("#FFB84053"))
+                    );
+                }
+            } else {
+                tvBasePrice.setText(MoneyFormatter.format(currentDrink.getBasePrice()));
+                tvBasePrice.setTextColor(Color.parseColor("#FF087F90"));
+                if (tvOriginalPriceDetail != null) {
+                    tvOriginalPriceDetail.setPaintFlags(tvOriginalPriceDetail.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+                    tvOriginalPriceDetail.setVisibility(View.GONE);
+                }
+                if (tvBasePriceSuffix != null) {
+                    tvBasePriceSuffix.setText(R.string.detail_base_suffix);
+                }
+                if (tvBadge != null) {
+                    tvBadge.setText(R.string.detail_bestseller_badge);
+                    tvBadge.setTextColor(Color.parseColor("#FF087F90"));
+                    androidx.core.view.ViewCompat.setBackgroundTintList(tvBadge, null);
+                }
+            }
+            DrinkAdapter.bindDrinkImage(currentDrink.getImageUri(),imgDrink);
+            updateFavoriteIcon(); setupToppings(); updateSizeBoxStyles();
+            for(int i=0;i<PERCENT_LEVELS.length;i++) {
+                if(PERCENT_LEVELS[i]==currentSugar) updateSegmentedStyle(sugarButtons,i);
+                if(PERCENT_LEVELS[i]==currentIce) updateSegmentedStyle(iceButtons,i);
+            }
+            calculatePrice();
+            btnAddToCart.setEnabled(currentDrink.isAvailable());
+            if(!currentDrink.isAvailable()) btnAddToCart.setText(R.string.detail_out_of_stock);
+        });
+    }
 
-        if (currentDrink == null) {
-            currentDrink = new Drink(1, 1, "Trà sữa trân châu", "Trà đen thơm • sữa béo dịu", 35000, "img_tra_sua_tran_chau", 1);
-        }
-
-        tvDrinkName.setText(currentDrink.getName());
-        tvDrinkDesc.setText(currentDrink.getDescription());
-        tvBasePrice.setText(MoneyFormatter.format(currentDrink.getBasePrice()));
-        tvTopTitle.setText(currentDrink.getName());
-
-        DrinkAdapter.bindDrinkImage(currentDrink.getImageUri(), imgDrink);
-        updateFavoriteIcon();
-
-        setupToppings();
-        updateSizeBoxStyles();
-        calculatePrice();
+    private String categoryNameForId(long catId) {
+        if (catId == 2) return "Trà trái cây";
+        if (catId == 3) return "Cà phê";
+        if (catId == 4) return "Đá xay";
+        if (catId == 5) return "Topping & Ăn vặt";
+        return "Trà sữa";
     }
 
     private void updateFavoriteIcon() {
@@ -303,7 +386,6 @@ public class DrinkDetailActivity extends AppCompatActivity {
     }
 
     private void setupToppings() {
-        toppingList = toppingDAO.getAllToppings();
         layoutToppings.removeAllViews();
 
         for (int i = 0; i < toppingList.size(); i++) {
@@ -316,7 +398,7 @@ public class DrinkDetailActivity extends AppCompatActivity {
             row.setFocusable(true);
 
             CheckBox cb = new CheckBox(this);
-            cb.setText(topping.getName());
+            cb.setText(LocaleHelper.translateTopping(this, topping.getName()));
             cb.setTextSize(14);
             cb.setTextColor(Color.parseColor("#FF182F38"));
             cb.setButtonTintList(android.content.res.ColorStateList.valueOf(Color.parseColor("#FF087F90")));
@@ -330,6 +412,7 @@ public class DrinkDetailActivity extends AppCompatActivity {
             tvPrice.setTextColor(Color.parseColor("#FF667B84"));
             row.addView(tvPrice);
 
+            cb.setChecked(selectedToppingIds.contains(topping.getId()));
             cb.setOnCheckedChangeListener((buttonView, isChecked) -> {
                 if (isChecked) {
                     selectedToppingIds.add(topping.getId());
@@ -362,18 +445,15 @@ public class DrinkDetailActivity extends AppCompatActivity {
             btnFavoriteDetail.setOnClickListener(v -> {
                 long userId = sessionManager.getUserId();
                 if (userId <= 0) {
-                    Toast.makeText(this, "Vui lòng đăng nhập để yêu thích món", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, R.string.detail_login_to_fav, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                boolean isFavNow = favoriteDAO.toggleFavorite(userId, currentDrink.getId());
-                currentDrink.setFavorite(isFavNow);
-                if (isFavNow) {
-                    Toast.makeText(this, "Đã thêm vào món yêu thích!", Toast.LENGTH_SHORT).show();
-                } else {
-                    Toast.makeText(this, "Đã bỏ khỏi món yêu thích!", Toast.LENGTH_SHORT).show();
-                }
-                updateFavoriteIcon();
+                if(currentDrink==null) return;
+                long id=currentDrink.getId();
+                action("favorite",btnFavoriteDetail,repo -> repo.favorites.toggleFavorite(userId,id), favorite -> {
+                    currentDrink.setFavorite(favorite); updateFavoriteIcon();
+                });
             });
         }
 
@@ -416,7 +496,7 @@ public class DrinkDetailActivity extends AppCompatActivity {
                 tvQuantity.setText(String.valueOf(currentQuantity));
                 calculatePrice();
             } else {
-                Toast.makeText(this, "Số lượng tối đa mỗi lần là 20 ly", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.detail_max_qty_toast, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -425,7 +505,9 @@ public class DrinkDetailActivity extends AppCompatActivity {
     }
 
     private void calculatePrice() {
-        int base = currentDrink != null ? currentDrink.getBasePrice() : 35000;
+        int originalBase = currentDrink != null ? currentDrink.getBasePrice() : 35000;
+        int base = currentDrink != null ? currentDrink.getDiscountedBasePrice() : 35000;
+        int dealSaved = Math.max(0, originalBase - base);
         int sizeExtra = CartDAO.getSizeExtraPrice(currentSize);
 
         int toppingTotal = 0;
@@ -433,21 +515,34 @@ public class DrinkDetailActivity extends AppCompatActivity {
         for (Topping t : toppingList) {
             if (selectedToppingIds.contains(t.getId())) {
                 toppingTotal += t.getPrice();
-                toppingNames.add(t.getName());
+                toppingNames.add(LocaleHelper.translateTopping(this, t.getName()));
             }
         }
 
-        int unitPrice = base + sizeExtra + toppingTotal;
-        int lineTotal = unitPrice * currentQuantity;
+        int unitPrice = vhu.edu.vn.domain.Pricing.unitPrice(base, currentSize, toppingTotal);
+        int lineTotal = vhu.edu.vn.domain.Pricing.lineTotal(unitPrice, currentQuantity);
 
-        tvCalcBase.setText(MoneyFormatter.format(base));
-        tvCalcSizeLabel.setText("Size " + currentSize);
+        tvCalcBase.setText(MoneyFormatter.format(originalBase));
+        if (layoutCalcDealDiscount != null) {
+            if (currentDrink != null && currentDrink.hasDiscount()) {
+                layoutCalcDealDiscount.setVisibility(View.VISIBLE);
+                if (tvCalcDealLabel != null) {
+                    tvCalcDealLabel.setText(getString(R.string.detail_calc_deal_fmt, currentDrink.getDiscountPercent()));
+                }
+                if (tvCalcDealAmount != null) {
+                    tvCalcDealAmount.setText("-" + MoneyFormatter.format(dealSaved));
+                }
+            } else {
+                layoutCalcDealDiscount.setVisibility(View.GONE);
+            }
+        }
+        tvCalcSizeLabel.setText(getString(R.string.detail_calc_size_fmt, currentSize));
         tvCalcSizePrice.setText(MoneyFormatter.formatWithSign(sizeExtra));
 
         if (!toppingNames.isEmpty()) {
             tvCalcToppingLabel.setText(String.join(", ", toppingNames));
         } else {
-            tvCalcToppingLabel.setText("Topping thêm");
+            tvCalcToppingLabel.setText(R.string.detail_calc_topping_label);
         }
         tvCalcToppingPrice.setText(MoneyFormatter.formatWithSign(toppingTotal));
 
@@ -455,36 +550,29 @@ public class DrinkDetailActivity extends AppCompatActivity {
             tvCalcUnitTotal.setText(MoneyFormatter.format(unitPrice));
         }
 
-        tvCalcFormula.setText(currentQuantity + " ly × " + MoneyFormatter.format(unitPrice));
+        tvCalcFormula.setText(getString(R.string.detail_calc_formula_fmt, MoneyFormatter.format(unitPrice), currentQuantity));
         tvCalcTotal.setText(MoneyFormatter.format(lineTotal));
 
-        btnAddToCart.setText("Thêm vào giỏ • " + MoneyFormatter.format(lineTotal));
+        btnAddToCart.setText(getString(
+                editingCartId > 0 ? R.string.detail_save_changes_fmt : R.string.detail_add_to_cart_fmt,
+                MoneyFormatter.format(lineTotal)
+        ));
     }
 
     private void handleAddToCart() {
-        long userId = sessionManager.getUserId();
-        if (userId <= 0) {
-            Toast.makeText(this, "Vui lòng đăng nhập để thêm món vào giỏ", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        List<String> idStrs = new ArrayList<>();
-        for (Long id : selectedToppingIds) {
-            idStrs.add(String.valueOf(id));
-        }
-        String toppingIdsJoined = String.join(",", idStrs);
-        String note = etNote.getText().toString().trim();
-
-        CartItem item = new CartItem(
-                0, userId, currentDrink.getId(), currentSize, currentSugar, currentIce, toppingIdsJoined, currentQuantity, note
-        );
-
-        long result = cartDAO.addToCart(item);
-        if (result > 0) {
-            Toast.makeText(this, "Đã thêm " + currentQuantity + " ly " + currentDrink.getName() + " vào giỏ!", Toast.LENGTH_SHORT).show();
-            finish();
-        } else {
-            Toast.makeText(this, "Không thể thêm vào giỏ, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
-        }
+        if(currentDrink==null || !currentDrink.isAvailable()) { message(getString(R.string.detail_out_of_stock)); return; }
+        long userId=sessionManager.getUserId();
+        String ids=selectedToppingIds.stream().sorted().map(String::valueOf).collect(java.util.stream.Collectors.joining(","));
+        CartItem item=new CartItem(editingCartId,userId,currentDrink.getId(),currentSize,currentSugar,currentIce,ids,currentQuantity,etNote.getText().toString().trim());
+        boolean editing=editingCartId>0;
+        action("saveCart",btnAddToCart,repo -> editing?repo.cart.updateItem(item):repo.cart.addToCart(item), id -> {
+            message(getString(editing?R.string.detail_updated_cart:R.string.detail_added_cart)); finish();
+        });
+    }
+    @Override protected void onSaveInstanceState(Bundle out) {
+        out.putString("size",currentSize); out.putInt("sugar",currentSugar); out.putInt("ice",currentIce);
+        out.putInt("quantity",currentQuantity); out.putString("note",etNote.getText().toString());
+        out.putLongArray("toppings",selectedToppingIds.stream().mapToLong(Long::longValue).toArray());
+        super.onSaveInstanceState(out);
     }
 }

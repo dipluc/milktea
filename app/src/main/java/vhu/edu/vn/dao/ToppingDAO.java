@@ -14,8 +14,9 @@ import vhu.edu.vn.utils.MoneyFormatter;
 public class ToppingDAO {
     private final DatabaseHelper dbHelper;
 
-    public ToppingDAO(Context context) {
-        this.dbHelper = DatabaseHelper.getInstance(context);
+    public ToppingDAO(Context context) { this(DatabaseHelper.getInstance(context)); }
+    public ToppingDAO(DatabaseHelper helper) {
+        this.dbHelper = helper;
     }
 
     public List<Topping> getAllToppings() {
@@ -37,7 +38,7 @@ public class ToppingDAO {
 
     public String getToppingSummaryFromIds(String ids) {
         if (ids == null || ids.trim().isEmpty()) return "";
-        String[] parts = ids.split(",");
+        String[] parts = vhu.edu.vn.domain.CartRules.normalizeToppings(ids).split(",");
         List<String> namesWithPrice = new ArrayList<>();
         SQLiteDatabase db = dbHelper.getReadableDatabase();
 
@@ -67,7 +68,7 @@ public class ToppingDAO {
             if (trimmed.isEmpty()) continue;
             Cursor cursor = db.rawQuery("SELECT price FROM Toppings WHERE id = ?", new String[]{trimmed});
             if (cursor.moveToFirst()) {
-                total += cursor.getInt(0);
+                total = Math.addExact(total, cursor.getInt(0));
             }
             cursor.close();
         }

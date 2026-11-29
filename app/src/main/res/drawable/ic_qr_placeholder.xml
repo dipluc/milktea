@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Góc trên trái -->
+    <path
+        android:fillColor="#FF182F38"
+        android:fillType="evenOdd"
+        android:pathData="M6,6 H26 V26 H6 Z M11,11 V21 H21 V11 Z" />
+    <path android:pathData="M14,14 H18 V18 H14 Z" android:fillColor="#FF182F38" />
+
+    <!-- Góc trên phải -->
+    <path
+        android:fillColor="#FF182F38"
+        android:fillType="evenOdd"
+        android:pathData="M74,6 H94 V26 H74 Z M79,11 V21 H89 V11 Z" />
+    <path android:pathData="M82,14 H86 V18 H82 Z" android:fillColor="#FF182F38" />
+
+    <!-- Góc dưới trái -->
+    <path
+        android:fillColor="#FF182F38"
+        android:fillType="evenOdd"
+        android:pathData="M6,74 H26 V94 H6 Z M11,79 V89 H21 V79 Z" />
+    <path android:pathData="M14,82 H18 V86 H14 Z" android:fillColor="#FF182F38" />
+
+    <!-- Các ô dữ liệu mô phỏng -->
+    <path android:pathData="M34,8 H40 V14 H34 Z M44,8 H50 V14 H44 Z M54,20 H60 V26 H54 Z M34,20 H40 V26 H34 Z
+        M64,34 H70 V40 H64 Z M74,34 H80 V40 H74 Z M84,44 H90 V50 H84 Z M34,44 H40 V50 H34 Z
+        M44,54 H50 V60 H44 Z M64,54 H70 V60 H64 Z M34,64 H40 V70 H34 Z M44,64 H50 V70 H44 Z
+        M54,64 H60 V70 H54 Z M64,74 H70 V80 H64 Z M74,74 H80 V80 H74 Z M84,74 H90 V80 H84 Z
+        M44,84 H50 V90 H44 Z M54,84 H60 V90 H54 Z M64,84 H70 V90 H64 Z"
+        android:fillColor="#FF182F38" />
+</vector>

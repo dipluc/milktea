@@ -22,27 +22,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
-            android:id="@+id/arrow_left"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:padding="2dp"
-            android:src="@drawable/ic_arrow_left"
-            app:tint="#FF182F38"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="16dp">
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Quản lý đồ uống"
+                android:text="@string/admin_drink_title"
                 android:textSize="20sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -51,7 +40,7 @@
                 android:id="@+id/tv_admin_drink_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="4 món · 3 đang bán · 1 tạm hết"
+                android:text="0"
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -60,7 +49,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="QUẢN TRỊ"
+            android:text="@string/common_admin_badge"
             android:textSize="10sp"
             android:textColor="#FF087F90"
             android:textStyle="bold"
@@ -85,15 +74,12 @@
             android:id="@+id/btn_add_drink"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="Thêm đồ uống mới"
+            android:text="@string/admin_drink_add_btn"
             android:textSize="14sp"
             android:textColor="#FFFFFFFF"
             android:textStyle="bold"
             app:backgroundTint="#FF087F90"
             app:cornerRadius="14dp"
-            app:icon="@drawable/ic_plus"
-            app:iconTint="#FFFFFFFF"
-            app:iconGravity="textStart"
             app:elevation="0dp" />
     </LinearLayout>
 
@@ -103,7 +89,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/layout_add_action"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -112,17 +98,391 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="96dp">
+
+            <!-- Thống kê đồ uống (Admin KPI Grid) -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/admin_stats_title"
+                android:textSize="13sp"
+                android:textColor="@color/color_24_47_56"
+                android:textStyle="bold"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:strokeWidth="1.2dp"
+                    app:strokeColor="@color/color_224_233_237">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_stats_cups_title"
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132" />
+
+                        <TextView
+                            android:id="@+id/tv_stat_cups_sold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="0"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_8_127_144"
+                            android:layout_marginTop="3dp" />
+
+                        <TextView
+                            android:id="@+id/tv_stat_menu_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="6dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:strokeWidth="1.2dp"
+                    app:strokeColor="@color/color_224_233_237">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_stats_order_value_title"
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132" />
+
+                        <TextView
+                            android:id="@+id/tv_stat_revenue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="0 ₫"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_24_47_56"
+                            android:layout_marginTop="3dp"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+
+                        <TextView
+                            android:id="@+id/tv_stat_paid_revenue"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeWidth="1.2dp"
+                app:strokeColor="@color/color_224_233_237">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="11dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_stats_bestseller_badge"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/color_8_127_144"
+                        android:background="@drawable/bg_badge_teal"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="4dp" />
+
+                    <TextView
+                        android:id="@+id/tv_stat_top_drink"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="10dp"
+                        android:text="@string/admin_stats_no_orders"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/color_24_47_56"
+                        android:maxLines="1"
+                        android:ellipsize="end" />
+
+                    <TextView
+                        android:id="@+id/tv_stat_top_drink_sold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/color_8_127_144" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Biểu đồ doanh thu theo Ngày / Tuần / Tháng / Năm & Xuất báo cáo thuế -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="@color/white"
+                app:strokeWidth="1.2dp"
+                app:strokeColor="@color/color_224_233_237">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/admin_chart_title"
+                                android:textSize="15sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/color_24_47_56" />
+
+                            <TextView
+                                android:id="@+id/tv_chart_range_subtitle"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text=""
+                                android:textSize="11sp"
+                                android:textColor="@color/color_102_123_132"
+                                android:layout_marginTop="2dp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_export_tax_report"
+                            android:layout_width="wrap_content"
+                            android:layout_height="36dp"
+                            android:minWidth="0dp"
+                            android:paddingHorizontal="12dp"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:text="@string/admin_chart_export_tax"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_8_127_144"
+                            app:backgroundTint="@color/color_229_246_248"
+                            app:cornerRadius="100dp"
+                            app:elevation="0dp" />
+                    </LinearLayout>
+
+                    <!-- 4 kỳ thống kê: Ngày / Tuần / Tháng / Năm -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="10dp">
+
+                        <TextView
+                            android:id="@+id/chip_period_day"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:gravity="center"
+                            android:text="@string/admin_chart_period_day"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/white"
+                            android:background="@drawable/bg_customer_filter_chip_selected" />
+
+                        <TextView
+                            android:id="@+id/chip_period_week"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:gravity="center"
+                            android:text="@string/admin_chart_period_week"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_102_123_132"
+                            android:background="@drawable/bg_customer_filter_chip_unselected" />
+
+                        <TextView
+                            android:id="@+id/chip_period_month"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:gravity="center"
+                            android:text="@string/admin_chart_period_month"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_102_123_132"
+                            android:background="@drawable/bg_customer_filter_chip_unselected" />
+
+                        <TextView
+                            android:id="@+id/chip_period_year"
+                            android:layout_width="0dp"
+                            android:layout_height="34dp"
+                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:text="@string/admin_chart_period_year"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_102_123_132"
+                            android:background="@drawable/bg_customer_filter_chip_unselected" />
+                    </LinearLayout>
+
+                    <!-- Tổng hợp nhanh của kỳ đang chọn -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_customer_metric_pill"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="8dp"
+                        android:layout_marginBottom="8dp">
+
+                        <TextView
+                            android:id="@+id/tv_chart_period_paid"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text=""
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/color_8_127_144" />
+
+                        <TextView
+                            android:id="@+id/tv_chart_period_pending"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text=""
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132" />
+                    </LinearLayout>
+
+                    <!-- Biểu đồ cột -->
+                    <vhu.edu.vn.ui.common.RevenueBarChartView
+                        android:id="@+id/revenue_bar_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="182dp" />
+
+                    <!-- Chú thích & Chi tiết cột đang chọn -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="6dp">
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/bg_customer_filter_chip_selected" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_chart_legend_paid"
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginEnd="14dp" />
+
+                        <View
+                            android:layout_width="8dp"
+                            android:layout_height="8dp"
+                            android:background="@drawable/bg_chart_pending_dot" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/admin_chart_legend_pending"
+                            android:textSize="11sp"
+                            android:textColor="@color/color_102_123_132"
+                            android:layout_marginStart="5dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_chart_selected_detail"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/admin_chart_hint"
+                        android:textSize="11sp"
+                        android:textColor="@color/color_24_47_56"
+                        android:layout_marginTop="6dp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
             <!-- Search Section: Tìm trong thực đơn -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tìm trong thực đơn"
+                android:text="@string/admin_search_title"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:layout_marginBottom="6dp" />
 
             <RelativeLayout
@@ -137,7 +497,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/iv_admin_search_icon"
                     android:background="@null"
-                    android:hint="Tên món hoặc danh mục"
+                    android:hint="@string/admin_search_hint"
                     android:paddingHorizontal="14dp"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
@@ -153,7 +513,7 @@
                     android:layout_marginEnd="14dp"
                     android:src="@drawable/ic_search"
                     app:tint="#FF667B84"
-                    android:contentDescription="Search" />
+                    android:contentDescription="@string/common_search" />
             </RelativeLayout>
 
             <!-- Info tip -->
@@ -169,14 +529,14 @@
                     android:layout_height="18dp"
                     android:src="@drawable/ic_sliders_horizontal"
                     app:tint="#FF087F90"
-                    android:contentDescription="Tip icon" />
+                    android:contentDescription="@string/admin_search_title" />
 
                 <TextView
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    android:text="Bật / tắt bán nhanh. Chạm : để chỉnh sửa hoặc xóa món."
+                    android:text="@string/admin_tip_text"
                     android:textSize="12sp"
                     android:textColor="#FF667B84" />
             </LinearLayout>
@@ -195,7 +555,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tạm hết hàng sẽ khóa thao tác đặt món. Các món đã nằm trong lịch sử đơn vẫn giữ nguyên tên và giá đã lưu."
+                android:text="@string/admin_footer_note"
                 android:textSize="11sp"
                 android:textColor="#FF667B84"
                 android:gravity="center"
@@ -203,5 +563,18 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottom_navigation"
+        layout="@layout/layout_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintWidth_max="400dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -20,6 +20,37 @@ public class Order implements Serializable {
     private String paymentMethod;
     private int status;
     private int totalAmount;
+    public static final String PICKUP = "PICKUP", DELIVERY = "DELIVERY";
+    public static final String CASH = "CASH", TRANSFER = "TRANSFER";
+    public static final String UNPAID = "UNPAID", REPORTED = "REPORTED", PAID = "PAID", REFUNDED = "REFUNDED";
+    private String deliveryMethod = PICKUP;
+    private String paymentStatus = UNPAID;
+    private String requestKey;
+    private String voucherCode = "";
+    private int discountAmount = 0;
+    private java.util.Map<Integer, Long> statusTimes = new java.util.LinkedHashMap<>();
+    public String getDeliveryMethod() { return deliveryMethod; }
+    public void setDeliveryMethod(String value) { deliveryMethod = value; }
+    public String getPaymentStatus() { return paymentStatus; }
+    public void setPaymentStatus(String value) { paymentStatus = value; }
+    public String getRequestKey() { return requestKey; }
+    public void setRequestKey(String value) { requestKey = value; }
+    public String getVoucherCode() { return voucherCode == null ? "" : voucherCode; }
+    public void setVoucherCode(String value) { voucherCode = value == null ? "" : value; }
+    public int getDiscountAmount() { return discountAmount; }
+    public void setDiscountAmount(int value) { discountAmount = Math.max(0, value); }
+    public java.util.Map<Integer, Long> getStatusTimes() { return statusTimes; }
+    public String getPaymentStatusText() {
+        switch (paymentStatus) {
+            case REPORTED: return "Đã báo chuyển khoản · chờ quán xác nhận";
+            case PAID: return TRANSFER.equals(paymentMethod) ? "Đã xác nhận chuyển khoản" : "Đã thanh toán tiền mặt";
+            case REFUNDED: return "Đã hoàn tiền";
+            default: return "Chưa thanh toán";
+        }
+    }
+    public String getPaymentMethodText() {
+        return TRANSFER.equals(paymentMethod) ? "Chuyển khoản ngân hàng" : "Tiền mặt khi nhận món";
+    }
 
     private List<OrderItem> orderItems;
 
@@ -79,7 +110,7 @@ public class Order implements Serializable {
         switch (status) {
             case STATUS_PENDING: return "Chờ xác nhận";
             case STATUS_PREPARING: return "Đang pha chế";
-            case STATUS_DELIVERING: return "Đang giao hàng";
+            case STATUS_DELIVERING: return DELIVERY.equals(deliveryMethod) ? "Đang giao hàng" : "Sẵn sàng nhận tại quầy";
             case STATUS_COMPLETED: return "Hoàn thành";
             case STATUS_CANCELLED: return "Đã hủy";
             default: return "Không xác định";

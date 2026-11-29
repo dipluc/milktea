@@ -30,7 +30,7 @@
             android:src="@drawable/ic_arrow_left"
             app:tint="#FF182F38"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
+            android:contentDescription="@string/common_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -43,7 +43,7 @@
                 android:id="@+id/tv_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chỉnh sửa đồ uống"
+                android:text="@string/add_drink_title_add"
                 android:textSize="20sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -52,7 +52,7 @@
                 android:id="@+id/tv_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà sữa trân châu · Thông tin thực đơn"
+                android:text="@string/add_drink_subtitle_add"
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -61,7 +61,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="QUẢN TRỊ"
+            android:text="@string/common_admin_badge"
             android:textSize="10sp"
             android:textColor="#FF087F90"
             android:textStyle="bold"
@@ -88,22 +88,19 @@
             android:id="@+id/btn_save_drink"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Lưu thay đổi"
+            android:text="@string/add_drink_save_add"
             android:textSize="15sp"
             android:textColor="#FFFFFFFF"
             android:textStyle="bold"
             app:backgroundTint="#FF087F90"
             app:cornerRadius="14dp"
-            app:icon="@drawable/ic_check"
-            app:iconTint="#FFFFFFFF"
-            app:iconGravity="textStart"
             app:elevation="0dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_delete_drink"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:text="Hủy chỉnh sửa"
+            android:text="@string/add_drink_delete_btn"
             android:textSize="14sp"
             android:textColor="#FF087F90"
             app:backgroundTint="#FFE5F6F8"
@@ -135,7 +132,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Hình ảnh món"
+                android:text="@string/add_drink_image_title"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#FF182F38"
@@ -158,7 +155,7 @@
                     android:scaleType="centerCrop"
                     android:background="@drawable/bg_rounded"
                     android:clipToOutline="true"
-                    android:contentDescription="Drink preview" />
+                    android:contentDescription="@string/cd_drink_image" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -171,7 +168,7 @@
                         android:id="@+id/btn_choose_image"
                         android:layout_width="wrap_content"
                         android:layout_height="40dp"
-                        android:text="Chọn ảnh từ máy"
+                        android:text="@string/add_drink_pick_image"
                         android:textSize="12sp"
                         android:textColor="#FF087F90"
                         android:backgroundTint="#FFE5F6F8"
@@ -194,7 +191,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tên đồ uống *"
+                android:text="@string/add_drink_name_label"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#FF182F38"
@@ -205,7 +202,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Ví dụ: Trà sữa hạt dẻ nướng"
+                android:hint="@string/add_drink_name_hint"
                 android:paddingHorizontal="14dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -216,7 +213,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Danh mục *"
+                android:text="@string/add_drink_category_label"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#FF182F38"
@@ -234,7 +231,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Giá gốc (VNĐ) *"
+                android:text="@string/add_drink_price_label"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#FF182F38"
@@ -252,11 +249,175 @@
                 android:inputType="number"
                 android:layout_marginBottom="16dp" />
 
+            <!-- Deal Hot Discount Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_card"
+                android:padding="14dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/add_drink_discount_label"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF182F38" />
+
+                    <TextView
+                        android:id="@+id/tv_deal_hot_tag_preview"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/add_drink_discount_badge"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFB84053"
+                        android:background="@drawable/bg_badge_pink"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:scrollbars="none"
+                    android:layout_marginBottom="10dp">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/chip_discount_0"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_selected"
+                            android:textColor="#FFFFFFFF"
+                            android:layout_marginEnd="8dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/chip_discount_10"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-10%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_unselected"
+                            android:textColor="#FF667B84"
+                            android:layout_marginEnd="8dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/chip_discount_20"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-20%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_unselected"
+                            android:textColor="#FF667B84"
+                            android:layout_marginEnd="8dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/chip_discount_30"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-30%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_unselected"
+                            android:textColor="#FF667B84"
+                            android:layout_marginEnd="8dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/chip_discount_50"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-50%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_unselected"
+                            android:textColor="#FF667B84"
+                            android:layout_marginEnd="8dp"
+                            android:clickable="true"
+                            android:focusable="true" />
+
+                        <TextView
+                            android:id="@+id/chip_discount_100"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="-100%"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:background="@drawable/bg_customer_filter_chip_unselected"
+                            android:textColor="#FF667B84"
+                            android:clickable="true"
+                            android:focusable="true" />
+                    </LinearLayout>
+                </HorizontalScrollView>
+
+                <EditText
+                    android:id="@+id/et_discount_percent"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:background="@drawable/bg_rounded_input"
+                    android:hint="@string/add_drink_discount_hint"
+                    android:paddingHorizontal="14dp"
+                    android:textSize="14sp"
+                    android:textColor="#FF182F38"
+                    android:inputType="number"
+                    android:maxLength="3"
+                    android:text="0" />
+
+                <TextView
+                    android:id="@+id/tv_discount_price_preview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_drink_discount_none"
+                    android:textSize="12sp"
+                    android:textColor="#FF667B84"
+                    android:layout_marginTop="8dp" />
+            </LinearLayout>
+
             <!-- Description -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mô tả hương vị"
+                android:text="@string/add_drink_desc_label"
                 android:textSize="13sp"
                 android:textStyle="bold"
                 android:textColor="#FF182F38"
@@ -267,7 +428,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="72dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Mô tả nguyên liệu, hương vị đặc trưng..."
+                android:hint="@string/add_drink_desc_hint"
                 android:padding="12dp"
                 android:gravity="top|start"
                 android:textSize="14sp"
@@ -293,7 +454,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Trạng thái kinh doanh"
+                        android:text="@string/add_drink_status_title"
                         android:textSize="14sp"
                         android:textStyle="bold"
                         android:textColor="#FF182F38" />
@@ -301,7 +462,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bật để cho phép khách hàng đặt món"
+                        android:text="@string/add_drink_status_sub"
                         android:textSize="11sp"
                         android:textColor="#FF667B84"
                         android:layout_marginTop="2dp" />
@@ -311,7 +472,7 @@
                     android:id="@+id/cb_is_available"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Còn hàng"
+                    android:text="@string/add_drink_available_switch"
                     android:checked="true"
                     android:textSize="13sp"
                     android:textColor="#FF087F90"

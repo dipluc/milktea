@@ -30,7 +30,7 @@
             android:src="@drawable/ic_arrow_left"
             app:tint="#FF182F38"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
+            android:contentDescription="@string/common_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -42,7 +42,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chào người bạn mới"
+                android:text="@string/register_title"
                 android:textSize="24sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -50,7 +50,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tạo tài khoản để lưu những ly yêu thích."
+                android:text="@string/register_subtitle"
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -79,7 +79,7 @@
                 android:id="@+id/tv_status_badge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="BẮT ĐẦU MỘT NGÀY DỊU ÊM"
+                android:text="@string/register_badge"
                 android:textSize="11sp"
                 android:textColor="#FF087F90"
                 android:textStyle="bold"
@@ -92,7 +92,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tên đăng nhập *"
+                android:text="@string/register_username_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -103,7 +103,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="linhnguyen"
+                android:hint="@string/register_username_hint"
                 android:paddingHorizontal="16dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -114,7 +114,7 @@
                 android:id="@+id/tv_username_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="4–20 ký tự không dấu, không khoảng trắng; chưa được dùng."
+                android:text="@string/register_username_help"
                 android:textSize="11sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="4dp"
@@ -124,7 +124,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Họ và tên *"
+                android:text="@string/register_fullname_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -135,7 +135,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Nguyễn Khánh Linh"
+                android:hint="@string/register_fullname_hint"
                 android:paddingHorizontal="16dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -146,7 +146,7 @@
                 android:id="@+id/tv_full_name_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Vui lòng nhập họ và tên."
+                android:text="@string/register_fullname_error"
                 android:textSize="11sp"
                 android:textColor="#FFB84053"
                 android:visibility="gone"
@@ -162,7 +162,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Số điện thoại *"
+                android:text="@string/register_phone_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -173,7 +173,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="0912345678"
+                android:hint="@string/register_phone_hint"
                 android:paddingHorizontal="16dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -184,7 +184,39 @@
                 android:id="@+id/tv_phone_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="10 chữ số, bắt đầu bằng 0."
+                android:text="@string/register_phone_help"
+                android:textSize="11sp"
+                android:textColor="#FF667B84"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="16dp" />
+
+            <!-- Input Email -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/register_email_label"
+                android:textSize="13sp"
+                android:textColor="#FF182F38"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <EditText
+                android:id="@+id/et_register_email"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_rounded_input"
+                android:hint="@string/register_email_hint"
+                android:paddingHorizontal="16dp"
+                android:textSize="14sp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                android:id="@+id/tv_email_error"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/register_email_help"
                 android:textSize="11sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="4dp"
@@ -194,7 +226,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mật khẩu *"
+                android:text="@string/register_password_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -212,7 +244,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/iv_toggle_register_password"
                     android:background="@null"
-                    android:hint="Tối thiểu 6 ký tự"
+                    android:hint="@string/register_password_hint"
                     android:paddingHorizontal="16dp"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
@@ -229,14 +261,14 @@
                     android:src="@drawable/ic_eye_off"
                     app:tint="#FFACC0CA"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Toggle Password" />
+                    android:contentDescription="@string/cd_toggle_password" />
             </RelativeLayout>
 
             <TextView
                 android:id="@+id/tv_password_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mật khẩu tối thiểu 6 ký tự."
+                android:text="@string/register_password_help"
                 android:textSize="11sp"
                 android:textColor="#FFB84053"
                 android:visibility="gone"
@@ -251,7 +283,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Xác nhận mật khẩu *"
+                android:text="@string/register_confirm_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -269,7 +301,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/iv_toggle_register_confirm_password"
                     android:background="@null"
-                    android:hint="Nhập lại mật khẩu"
+                    android:hint="@string/register_confirm_hint"
                     android:paddingHorizontal="16dp"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
@@ -286,14 +318,14 @@
                     android:src="@drawable/ic_eye_off"
                     app:tint="#FFACC0CA"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Toggle Confirm Password" />
+                    android:contentDescription="@string/cd_toggle_confirm_password" />
             </RelativeLayout>
 
             <TextView
                 android:id="@+id/tv_confirm_password_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mật khẩu xác nhận không khớp."
+                android:text="@string/register_confirm_error"
                 android:textSize="11sp"
                 android:textColor="#FFB84053"
                 android:visibility="gone"
@@ -309,29 +341,20 @@
                 android:id="@+id/btn_register"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="Tạo tài khoản"
+                android:text="@string/register_submit"
                 android:textSize="15sp"
                 android:textColor="#FFFFFFFF"
                 android:textStyle="bold"
                 android:backgroundTint="#FF087F90"
                 app:cornerRadius="14dp"
-                android:layout_marginBottom="16dp" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Tài khoản chỉ sử dụng tại cửa hàng Trà Chưa và được lưu trên thiết bị."
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:gravity="center"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginBottom="12dp" />
 
             <!-- Secondary Button to Login -->
             <Button
                 android:id="@+id/btn_to_login"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="Đã có tài khoản? Đăng nhập"
+                android:text="@string/register_has_account"
                 android:textSize="14sp"
                 android:textColor="#FF087F90"
                 android:backgroundTint="#FFEFF8FC"

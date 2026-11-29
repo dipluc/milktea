@@ -13,6 +13,7 @@ import java.util.List;
 import vhu.edu.vn.R;
 import vhu.edu.vn.models.Order;
 import vhu.edu.vn.models.OrderItem;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 
 public class OrderAdapter extends BaseAdapter {
@@ -65,7 +66,7 @@ public class OrderAdapter extends BaseAdapter {
 
         Order order = getItem(position);
         holder.tvCode.setText(order.getOrderCode());
-        holder.tvStatus.setText(order.getStatusText());
+        holder.tvStatus.setText(LocaleHelper.orderStatusText(context, order));
 
         // Status badge color
         switch (order.getStatus()) {
@@ -87,22 +88,22 @@ public class OrderAdapter extends BaseAdapter {
         }
 
         String pickup = (order.getPickupTime() != null && !order.getPickupTime().isEmpty())
-                ? " • Nhận lúc: " + order.getPickupTime() : "";
-        holder.tvDate.setText("Đặt lúc: " + order.getCreatedAt() + pickup);
+                ? context.getString(R.string.order_card_pickup_fmt, order.getPickupTime()) : "";
+        holder.tvDate.setText(context.getString(R.string.order_card_placed_fmt, order.getCreatedAt()) + pickup);
 
         // Build items summary
         StringBuilder sb = new StringBuilder();
         if (order.getOrderItems() != null && !order.getOrderItems().isEmpty()) {
-            sb.append(order.getOrderItems().size()).append(" món • ");
+            sb.append(context.getString(R.string.order_card_items_fmt, order.getOrderItems().size()));
             for (int i = 0; i < order.getOrderItems().size(); i++) {
                 OrderItem oi = order.getOrderItems().get(i);
-                sb.append(oi.getDrinkName());
+                sb.append(LocaleHelper.translateDrinkName(context, oi.getDrinkName()));
                 if (i < order.getOrderItems().size() - 1) {
                     sb.append(", ");
                 }
             }
         } else {
-            sb.append("Đơn hàng trà sữa");
+            sb.append(context.getString(R.string.order_card_default_summary));
         }
         holder.tvSummary.setText(sb.toString());
 

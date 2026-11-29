@@ -69,7 +69,7 @@ public class CartItem implements Serializable {
     public void setUnitPrice(int unitPrice) { this.unitPrice = unitPrice; }
 
     public int getLineTotal() {
-        return unitPrice * quantity;
+        return Math.multiplyExact(unitPrice, quantity);
     }
 
     public String getOptionsSummary() {
@@ -79,6 +79,20 @@ public class CartItem implements Serializable {
           .append(" · ").append(ice).append("% đá");
         if (toppingSummary != null && !toppingSummary.trim().isEmpty()) {
             sb.append("\n+ ").append(toppingSummary);
+        }
+        if (note != null && !note.isEmpty()) sb.append("\nGhi chú: ").append(note);
+        return sb.toString();
+    }
+
+    public String getOptionsSummary(android.content.Context context) {
+        if (context == null) return getOptionsSummary();
+        StringBuilder sb = new StringBuilder();
+        sb.append(context.getString(vhu.edu.vn.R.string.fmt_options_summary, size, sugar, ice));
+        if (toppingSummary != null && !toppingSummary.trim().isEmpty()) {
+            sb.append("\n+ ").append(vhu.edu.vn.utils.LocaleHelper.translateToppingSummary(context, toppingSummary));
+        }
+        if (note != null && !note.isEmpty()) {
+            sb.append(context.getString(vhu.edu.vn.R.string.fmt_options_note, note));
         }
         return sb.toString();
     }

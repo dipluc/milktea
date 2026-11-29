@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import vhu.edu.vn.dao.UserDAO;
 import vhu.edu.vn.utils.Validator;
 
-public class RegisterActivity extends AppCompatActivity {
+public class RegisterActivity extends vhu.edu.vn.ui.common.BaseActivity {
 
     private TextView tvStatusBadge;
     private EditText etUsername;
@@ -36,17 +36,21 @@ public class RegisterActivity extends AppCompatActivity {
     private Button btnToLogin;
     private View btnBack;
 
-    private UserDAO userDAO;
+    private EditText etEmail;
+    private TextView tvEmailError;
     private boolean isPasswordVisible = false;
     private boolean isConfirmPasswordVisible = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_register);
+        vhu.edu.vn.databinding.ActivityRegisterBinding binding = vhu.edu.vn.databinding.ActivityRegisterBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        userDAO = new UserDAO(this);
+        etEmail = findViewById(R.id.et_register_email);
+        tvEmailError = findViewById(R.id.tv_email_error);
 
+        watch("register",true,(Long id) -> { message(getString(R.string.register_success)); finish(); });
         btnBack = findViewById(R.id.arrow_left);
         tvStatusBadge = findViewById(R.id.tv_status_badge);
         etUsername = findViewById(R.id.et_register_username);
@@ -114,20 +118,27 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private void resetErrors() {
-        tvStatusBadge.setText("BẮT ĐẦU MỘT NGÀY DỊU ÊM");
+        tvStatusBadge.setText(R.string.register_badge);
         tvStatusBadge.setTextColor(Color.parseColor("#087F90"));
         tvStatusBadge.setBackgroundResource(R.drawable.bg_badge_teal);
 
         etUsername.setBackgroundResource(R.drawable.bg_rounded_input);
-        tvUsernameError.setText("4–20 ký tự không dấu, không khoảng trắng; chưa được dùng.");
+        tvUsernameError.setText(R.string.register_username_help);
         tvUsernameError.setTextColor(Color.parseColor("#667B84"));
 
         etFullName.setBackgroundResource(R.drawable.bg_rounded_input);
         tvFullNameError.setVisibility(View.GONE);
 
         etPhone.setBackgroundResource(R.drawable.bg_rounded_input);
-        tvPhoneError.setText("10 chữ số, bắt đầu bằng 0.");
+        tvPhoneError.setText(R.string.register_phone_help);
         tvPhoneError.setTextColor(Color.parseColor("#667B84"));
+
+        etEmail.setBackgroundResource(R.drawable.bg_rounded_input);
+        etEmail.setError(null);
+        if (tvEmailError != null) {
+            tvEmailError.setText(R.string.register_email_help);
+            tvEmailError.setTextColor(Color.parseColor("#667B84"));
+        }
 
         layoutPassword.setBackgroundResource(R.drawable.bg_rounded_input);
         tvPasswordError.setVisibility(View.GONE);
@@ -135,14 +146,14 @@ public class RegisterActivity extends AppCompatActivity {
         layoutConfirmPassword.setBackgroundResource(R.drawable.bg_rounded_input);
         tvConfirmPasswordError.setVisibility(View.GONE);
 
-        btnRegister.setText("Tạo tài khoản");
+        btnRegister.setText(R.string.register_submit);
     }
 
     private void setErrorState() {
-        tvStatusBadge.setText("KIỂM TRA LẠI THÔNG TIN");
+        tvStatusBadge.setText(R.string.register_badge_check);
         tvStatusBadge.setTextColor(Color.parseColor("#B84053"));
         tvStatusBadge.setBackgroundResource(R.drawable.bg_badge_pink);
-        btnRegister.setText("Kiểm tra & tạo tài khoản");
+        btnRegister.setText(R.string.register_submit_check);
     }
 
     private void handleRegister() {
@@ -151,6 +162,7 @@ public class RegisterActivity extends AppCompatActivity {
         String username = etUsername.getText().toString().trim();
         String fullName = etFullName.getText().toString().trim();
         String phone = etPhone.getText().toString().trim();
+        String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString();
         String confirmPassword = etConfirmPassword.getText().toString();
 
@@ -159,14 +171,7 @@ public class RegisterActivity extends AppCompatActivity {
         if (!Validator.isValidUsername(username)) {
             setErrorState();
             etUsername.setBackgroundResource(R.drawable.bg_rounded_input_error);
-            tvUsernameError.setText("Dùng 4–20 ký tự không dấu, không có khoảng trắng.");
-            tvUsernameError.setTextColor(Color.parseColor("#B84053"));
-            if (!hasError) etUsername.requestFocus();
-            hasError = true;
-        } else if (userDAO.isUsernameExists(username)) {
-            setErrorState();
-            etUsername.setBackgroundResource(R.drawable.bg_rounded_input_error);
-            tvUsernameError.setText("Tên đăng nhập này đã có người sử dụng.");
+            tvUsernameError.setText(R.string.register_username_error);
             tvUsernameError.setTextColor(Color.parseColor("#B84053"));
             if (!hasError) etUsername.requestFocus();
             hasError = true;
@@ -176,7 +181,7 @@ public class RegisterActivity extends AppCompatActivity {
             setErrorState();
             etFullName.setBackgroundResource(R.drawable.bg_rounded_input_error);
             tvFullNameError.setVisibility(View.VISIBLE);
-            tvFullNameError.setText("Vui lòng nhập họ và tên của bạn.");
+            tvFullNameError.setText(R.string.register_fullname_error);
             if (!hasError) etFullName.requestFocus();
             hasError = true;
         }
@@ -184,9 +189,20 @@ public class RegisterActivity extends AppCompatActivity {
         if (!Validator.isValidPhone(phone)) {
             setErrorState();
             etPhone.setBackgroundResource(R.drawable.bg_rounded_input_error);
-            tvPhoneError.setText("Số điện thoại cần đủ 10 chữ số và bắt đầu bằng 0.");
+            tvPhoneError.setText(R.string.register_phone_error);
             tvPhoneError.setTextColor(Color.parseColor("#B84053"));
             if (!hasError) etPhone.requestFocus();
+            hasError = true;
+        }
+
+        if (!Validator.isValidEmail(email)) {
+            setErrorState();
+            etEmail.setBackgroundResource(R.drawable.bg_rounded_input_error);
+            if (tvEmailError != null) {
+                tvEmailError.setText(R.string.register_email_error);
+                tvEmailError.setTextColor(Color.parseColor("#B84053"));
+            }
+            if (!hasError) etEmail.requestFocus();
             hasError = true;
         }
 
@@ -194,7 +210,7 @@ public class RegisterActivity extends AppCompatActivity {
             setErrorState();
             layoutPassword.setBackgroundResource(R.drawable.bg_rounded_input_error);
             tvPasswordError.setVisibility(View.VISIBLE);
-            tvPasswordError.setText("Mật khẩu cần tối thiểu 6 ký tự.");
+            tvPasswordError.setText(R.string.register_password_error);
             if (!hasError) etPassword.requestFocus();
             hasError = true;
         }
@@ -203,22 +219,25 @@ public class RegisterActivity extends AppCompatActivity {
             setErrorState();
             layoutConfirmPassword.setBackgroundResource(R.drawable.bg_rounded_input_error);
             tvConfirmPasswordError.setVisibility(View.VISIBLE);
-            tvConfirmPasswordError.setText("Mật khẩu xác nhận không trùng khớp.");
+            tvConfirmPasswordError.setText(R.string.register_confirm_error);
             if (!hasError) etConfirmPassword.requestFocus();
             hasError = true;
         }
 
         if (hasError) {
-            Toast.makeText(this, "Vui lòng kiểm tra lại các trường có thông báo đỏ", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.register_fix_fields, Toast.LENGTH_SHORT).show();
             return;
         }
 
-        long newId = userDAO.register(username, password, fullName, phone, "");
-        if (newId > 0) {
-            Toast.makeText(this, "Đăng ký thành công! Vui lòng đăng nhập.", Toast.LENGTH_LONG).show();
-            finish();
-        } else {
-            Toast.makeText(this, "Đăng ký thất bại, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
-        }
+        String errUserTaken = getString(R.string.register_error_username_taken);
+        String errEmailTaken = getString(R.string.register_error_email_taken);
+        String errFailed = getString(R.string.register_error_failed);
+        action("register",btnRegister,repo -> {
+            if(repo.users.isUsernameExists(username)) throw new IllegalArgumentException(errUserTaken);
+            if(repo.users.isEmailExists(email, -1)) throw new IllegalArgumentException(errEmailTaken);
+            long id=repo.users.registerWithEmail(username,password,fullName,phone,"",email);
+            if(id<=0) throw new IllegalStateException(errFailed);
+            return id;
+        },id -> { message(getString(R.string.register_success)); finish(); });
     }
 }

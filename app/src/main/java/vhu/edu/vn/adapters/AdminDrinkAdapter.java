@@ -2,6 +2,7 @@ package vhu.edu.vn.adapters;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,12 +15,26 @@ import java.util.List;
 
 import vhu.edu.vn.R;
 import vhu.edu.vn.models.Drink;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 
 public class AdminDrinkAdapter extends BaseAdapter {
     private final Context context;
     private final List<Drink> drinks;
+    private java.util.Map<Long, Integer> soldCounts = java.util.Collections.emptyMap();
     private OnAdminDrinkActionListener actionListener;
+
+    public void setSoldCounts(vhu.edu.vn.models.DrinkStats stats) {
+        if (stats == null) {
+            this.soldCounts = java.util.Collections.emptyMap();
+            return;
+        }
+        java.util.Map<Long, Integer> map = new java.util.HashMap<>();
+        for (Drink d : drinks) {
+            map.put(d.getId(), stats.getSoldCount(d.getId()));
+        }
+        this.soldCounts = map;
+    }
 
     public interface OnAdminDrinkActionListener {
         void onItemClick(Drink drink, int position);
@@ -55,8 +70,11 @@ public class AdminDrinkAdapter extends BaseAdapter {
         View root;
         ImageView imgDrink;
         TextView tvName;
+        TextView tvDealHotBadge;
         TextView tvCategory;
         TextView tvPrice;
+        TextView tvOriginalPrice;
+        TextView tvSold;
         ImageView btnMenu;
         TextView tvStatusLabel;
         SwitchCompat swAvailability;
@@ -71,8 +89,11 @@ public class AdminDrinkAdapter extends BaseAdapter {
             holder.root = convertView.findViewById(R.id.admin_drink_root);
             holder.imgDrink = convertView.findViewById(R.id.img_admin_drink);
             holder.tvName = convertView.findViewById(R.id.tv_admin_drink_name);
+            holder.tvDealHotBadge = convertView.findViewById(R.id.tv_admin_deal_hot_badge);
             holder.tvCategory = convertView.findViewById(R.id.tv_admin_drink_category);
             holder.tvPrice = convertView.findViewById(R.id.tv_admin_drink_price);
+            holder.tvOriginalPrice = convertView.findViewById(R.id.tv_admin_drink_original_price);
+            holder.tvSold = convertView.findViewById(R.id.tv_admin_drink_sold);
             holder.btnMenu = convertView.findViewById(R.id.btn_admin_item_menu);
             holder.tvStatusLabel = convertView.findViewById(R.id.tv_admin_status_label);
             holder.swAvailability = convertView.findViewById(R.id.sw_admin_availability);
@@ -82,8 +103,37 @@ public class AdminDrinkAdapter extends BaseAdapter {
         }
 
         Drink drink = getItem(position);
-        holder.tvName.setText(drink.getName());
-        holder.tvPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+        holder.tvName.setText(LocaleHelper.translateDrinkName(context, drink.getName()));
+        if (drink.hasDiscount()) {
+            if (holder.tvDealHotBadge != null) {
+                holder.tvDealHotBadge.setText(context.getString(R.string.drink_deal_badge_fmt, drink.getDiscountPercent()));
+                holder.tvDealHotBadge.setVisibility(View.VISIBLE);
+            }
+            holder.tvPrice.setText(MoneyFormatter.format(drink.getDiscountedBasePrice()));
+            holder.tvPrice.setTextColor(Color.parseColor("#FFB84053"));
+            if (holder.tvOriginalPrice != null) {
+                holder.tvOriginalPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+                holder.tvOriginalPrice.setPaintFlags(holder.tvOriginalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                holder.tvOriginalPrice.setVisibility(View.VISIBLE);
+            }
+        } else {
+            if (holder.tvDealHotBadge != null) {
+                holder.tvDealHotBadge.setVisibility(View.GONE);
+            }
+            holder.tvPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+            holder.tvPrice.setTextColor(Color.parseColor("#FF087F90"));
+            if (holder.tvOriginalPrice != null) {
+                holder.tvOriginalPrice.setPaintFlags(holder.tvOriginalPrice.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+                holder.tvOriginalPrice.setVisibility(View.GONE);
+            }
+        }
+        if (holder.tvSold != null) {
+            Integer sold = soldCounts.get(drink.getId());
+            int count = sold == null ? 0 : sold;
+            holder.tvSold.setText(count > 0
+                    ? context.getString(R.string.admin_drink_sold_fmt, count)
+                    : context.getString(R.string.admin_drink_no_order));
+        }
 
         String catName = getCategoryName(drink.getCategoryId());
         holder.tvCategory.setText(catName);
@@ -95,11 +145,11 @@ public class AdminDrinkAdapter extends BaseAdapter {
         holder.swAvailability.setChecked(available);
 
         if (available) {
-            holder.tvStatusLabel.setText("Đang bán");
+            holder.tvStatusLabel.setText(R.string.admin_drink_selling);
             holder.tvStatusLabel.setTextColor(Color.parseColor("#FF087F90"));
             holder.root.setAlpha(1.0f);
         } else {
-            holder.tvStatusLabel.setText("Tạm hết hàng");
+            holder.tvStatusLabel.setText(R.string.admin_drink_out_of_stock);
             holder.tvStatusLabel.setTextColor(Color.parseColor("#FF667B84"));
             holder.root.setAlpha(0.65f);
         }
@@ -126,11 +176,11 @@ public class AdminDrinkAdapter extends BaseAdapter {
     }
 
     private String getCategoryName(long catId) {
-        if (catId == 1) return "Trà sữa";
-        if (catId == 2) return "Trà trái cây";
-        if (catId == 3) return "Cà phê";
-        if (catId == 4) return "Đá xay";
-        if (catId == 5) return "Topping & Ăn vặt";
-        return "Danh mục khác";
+        if (catId == 1) return LocaleHelper.translateCategory(context, "Trà sữa");
+        if (catId == 2) return LocaleHelper.translateCategory(context, "Trà trái cây");
+        if (catId == 3) return LocaleHelper.translateCategory(context, "Cà phê");
+        if (catId == 4) return LocaleHelper.translateCategory(context, "Đá xay");
+        if (catId == 5) return LocaleHelper.translateCategory(context, "Topping & Ăn vặt");
+        return context.getString(R.string.admin_drink_other_cat);
     }
 }

@@ -1,6 +1,10 @@
 package vhu.edu.vn.utils;
 
 public class Validator {
+    public static boolean isValidEmail(String email) {
+        return email != null && email.length() <= 254 && email.matches("^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Za-z0-9-]+(?:\\.[A-Za-z0-9-]+)+$");
+    }
+
 
     // Tên đăng nhập: 4-20 ký tự, không dấu, không khoảng trắng
     public static boolean isValidUsername(String username) {
@@ -21,7 +25,12 @@ public class Validator {
 
     // Giá món: Số nguyên > 0
     public static boolean isValidPrice(int price) {
-        return price > 0;
+        return price > 0 && price <= 10_000_000;
+    }
+
+    // Phần trăm giảm giá: 0 - 100
+    public static boolean isValidDiscountPercent(int discountPercent) {
+        return discountPercent >= 0 && discountPercent <= 100;
     }
 
     // Số lượng: 1–20 mỗi dòng

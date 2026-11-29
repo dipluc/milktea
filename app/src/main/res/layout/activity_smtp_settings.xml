@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/page_background" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/screen_padding">
+        <com.google.android.material.button.MaterialButton android:id="@+id/back" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_back" />
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/smtp_title" android:textColor="@color/text_primary" android:textSize="24sp" android:textStyle="bold" android:layout_marginTop="16dp" android:layout_marginBottom="8dp"/>
+        <EditText android:id="@+id/smtp_user" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:layout_marginTop="12dp" android:hint="@string/smtp_email_hint" android:inputType="textEmailAddress" android:padding="16dp" android:background="@drawable/bg_rounded_input" />
+        <EditText android:id="@+id/smtp_password" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="56dp" android:layout_marginTop="16dp" android:hint="@string/smtp_pass_hint_new" android:inputType="textPassword" android:saveEnabled="false" android:padding="16dp" android:background="@drawable/bg_rounded_input" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/save_smtp" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/smtp_save" android:minHeight="48dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/clear_smtp" style="@style/Widget.MaterialComponents.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/smtp_clear" android:minHeight="48dp"/>
+    </LinearLayout>
+</ScrollView>

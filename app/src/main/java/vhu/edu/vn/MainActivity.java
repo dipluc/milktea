@@ -37,9 +37,10 @@ import vhu.edu.vn.models.CartItem;
 import vhu.edu.vn.models.Category;
 import vhu.edu.vn.models.Drink;
 import vhu.edu.vn.utils.SessionManager;
+import vhu.edu.vn.utils.StoreHoursManager;
 import vhu.edu.vn.utils.UIUtils;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends vhu.edu.vn.ui.common.BaseActivity {
 
     private TextView tvGreeting;
     private ImageView btnMenu;
@@ -49,23 +50,17 @@ public class MainActivity extends AppCompatActivity {
     private GridView gridCategories;
     private TextView tvDrinksHeader;
     private TextView tvDrinksSubheader;
+    private LinearLayout btnFilterDealHot;
+    private TextView tvFilterDealLabel;
     private LinearLayout btnFilterFavorite;
     private ImageView imgFilterHeart;
     private TextView tvFilterLabel;
     private View layoutEmptyDrinks;
     private ListView lvDrinks;
 
-    private View navMenu;
-    private View navCart;
-    private TextView tvNavCart;
-    private View navOrders;
-    private View navAccount;
+    private vhu.edu.vn.ui.common.BottomNavController bottomNav;
 
     private SessionManager sessionManager;
-    private DrinkDAO drinkDAO;
-    private CategoryDAO categoryDAO;
-    private CartDAO cartDAO;
-    private FavoriteDAO favoriteDAO;
 
     private CategoryAdapter categoryAdapter;
     private DrinkAdapter drinkAdapter;
@@ -75,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
 
     private long selectedCategoryId = -1;
     private boolean onlyFavorites = false;
+    private boolean onlyDealHot = false;
     private String currentSearchQuery = "";
 
     @Override
@@ -90,21 +86,19 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
-
-        View mainView = findViewById(R.id.main);
-        if (mainView != null) {
-            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
-                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-                return insets;
-            });
+        if (sessionManager.isAdmin()) {
+            startActivity(new Intent(MainActivity.this, ManageDrinkActivity.class));
+            finish();
+            return;
         }
+
+        vhu.edu.vn.databinding.ActivityMainBinding binding = vhu.edu.vn.databinding.ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         initDAOs();
         initViews();
         setupGreeting();
+        setupStoreHoursBanner();
         setupCategories();
         setupDrinksList();
         setupSearch();
@@ -113,12 +107,7 @@ public class MainActivity extends AppCompatActivity {
         setupTopMenu();
     }
 
-    private void initDAOs() {
-        drinkDAO = new DrinkDAO(this);
-        categoryDAO = new CategoryDAO(this);
-        cartDAO = new CartDAO(this);
-        favoriteDAO = new FavoriteDAO(this);
-    }
+    private void initDAOs() {}
 
     private void initViews() {
         tvGreeting = findViewById(R.id.tv_greeting);
@@ -129,6 +118,8 @@ public class MainActivity extends AppCompatActivity {
         gridCategories = findViewById(R.id.grid_categories);
         tvDrinksHeader = findViewById(R.id.tv_drinks_header);
         tvDrinksSubheader = findViewById(R.id.tv_drinks_subheader);
+        btnFilterDealHot = findViewById(R.id.btn_filter_deal_hot);
+        tvFilterDealLabel = findViewById(R.id.tv_filter_deal_label);
         btnFilterFavorite = findViewById(R.id.btn_filter_favorite);
         imgFilterHeart = findViewById(R.id.img_filter_heart);
         tvFilterLabel = findViewById(R.id.tv_filter_label);
@@ -142,20 +133,15 @@ public class MainActivity extends AppCompatActivity {
                 currentSearchQuery = "";
                 selectedCategoryId = -1;
                 onlyFavorites = false;
+                onlyDealHot = false;
                 if (categoryAdapter != null) {
                     categoryAdapter.setSelectedCategoryId(-1);
                 }
-                imgFilterHeart.setColorFilter(Color.parseColor("#FFACC0CA"));
-                tvFilterLabel.setTextColor(Color.parseColor("#FF667B84"));
+                updateFilterChipStyles();
                 loadDrinks();
             });
         }
 
-        navMenu = findViewById(R.id.nav_menu);
-        navCart = findViewById(R.id.nav_cart);
-        tvNavCart = findViewById(R.id.tv_nav_cart);
-        navOrders = findViewById(R.id.nav_orders);
-        navAccount = findViewById(R.id.nav_account);
     }
 
     private void setupGreeting() {
@@ -165,13 +151,32 @@ public class MainActivity extends AppCompatActivity {
             String[] parts = fullName.split(" ");
             firstName = parts[parts.length - 1];
         }
-        tvGreeting.setText("Chào " + firstName + ", hôm nay mình uống gì?");
+        tvGreeting.setText(getString(R.string.main_greeting_fmt, firstName));
+    }
+
+    private void setupStoreHoursBanner() {
+        TextView tvStoreHours = findViewById(R.id.tv_store_hours_subtitle);
+        if (tvStoreHours == null) return;
+        StoreHoursManager storeHoursManager = new StoreHoursManager(this);
+        boolean open = storeHoursManager.isOpenNow();
+        String range = storeHoursManager.getOpenTimeLabel() + "–" + storeHoursManager.getCloseTimeLabel();
+        if (open) {
+            tvStoreHours.setText(getString(R.string.main_store_hours_open_fmt, range));
+            tvStoreHours.setTextColor(Color.parseColor("#FF667B84"));
+        } else {
+            tvStoreHours.setText(getString(R.string.store_closed_schedule_short_fmt, storeHoursManager.getOpenTimeLabel()));
+            tvStoreHours.setTextColor(Color.parseColor("#FFB84053"));
+        }
     }
 
     private void setupCategories() {
-        categoryList = categoryDAO.getAllCategories();
+        categoryList = new ArrayList<>();
         categoryAdapter = new CategoryAdapter(this, categoryList);
         gridCategories.setAdapter(categoryAdapter);
+        load("categories", repo -> repo.categories.getAllCategories(), categories -> {
+            categoryList.clear(); categoryList.addAll(categories); categoryAdapter.notifyDataSetChanged();
+            UIUtils.setGridViewHeightBasedOnChildren(gridCategories, 3);
+        });
         UIUtils.setGridViewHeightBasedOnChildren(gridCategories, 3);
 
         gridCategories.setOnItemClickListener((parent, view, position, id) -> {
@@ -192,27 +197,33 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onFavoriteClick(Drink drink, int position) {
                 long userId = sessionManager.getUserId();
-                boolean isFav = favoriteDAO.toggleFavorite(userId, drink.getId());
+                action("favorite", btnFilterFavorite, repo -> repo.favorites.toggleFavorite(userId, drink.getId()), isFav -> {
                 drink.setFavorite(isFav);
                 drinkAdapter.notifyDataSetChanged();
 
-                String msg = isFav ? "Đã thêm vào yêu thích ❤️" : "Đã bỏ khỏi yêu thích";
+                String msg = getString(isFav ? R.string.main_fav_added : R.string.main_fav_removed);
                 Toast.makeText(MainActivity.this, msg, Toast.LENGTH_SHORT).show();
 
-                if (onlyFavorites) {
-                    loadDrinks();
-                }
+                loadDrinks();
+                });
             }
 
             @Override
             public void onQuickAddClick(Drink drink, int position) {
                 long userId = sessionManager.getUserId();
                 CartItem item = new CartItem(
-                        0, userId, drink.getId(), "S", 70, 70, "", 1, ""
+                        0, userId, drink.getId(), "S", 50, 70, "", 1, ""
                 );
-                cartDAO.addToCart(item);
-                updateCartBadge();
-                Toast.makeText(MainActivity.this, "Đã thêm " + drink.getName() + " vào giỏ!", Toast.LENGTH_SHORT).show();
+                StoreHoursManager hours = new StoreHoursManager(MainActivity.this);
+                String localizedDrink = vhu.edu.vn.utils.LocaleHelper.translateDrinkName(MainActivity.this, drink.getName());
+                action("quickAdd", null, repo -> repo.cart.addToCart(item), id -> {
+                    updateCartBadge();
+                    if (hours.isOpenNow()) {
+                        message(getString(R.string.main_added_to_cart_fmt, localizedDrink));
+                    } else {
+                        message(getString(R.string.main_saved_to_cart_closed_fmt, localizedDrink, hours.getClosedShortLabel(MainActivity.this)));
+                    }
+                });
             }
         });
 
@@ -268,45 +279,90 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupFilterFavorites() {
+        if (btnFilterDealHot != null) {
+            btnFilterDealHot.setOnClickListener(v -> {
+                onlyDealHot = !onlyDealHot;
+                updateFilterChipStyles();
+                loadDrinks();
+            });
+        }
         btnFilterFavorite.setOnClickListener(v -> {
             onlyFavorites = !onlyFavorites;
-            if (onlyFavorites) {
-                imgFilterHeart.setColorFilter(Color.parseColor("#FFB84053"));
-                tvFilterLabel.setTextColor(Color.parseColor("#FFB84053"));
-                btnFilterFavorite.setBackgroundResource(R.drawable.bg_rounded_action);
-            } else {
-                imgFilterHeart.setColorFilter(Color.parseColor("#FFACC0CA"));
-                tvFilterLabel.setTextColor(Color.parseColor("#FF667B84"));
-                btnFilterFavorite.setBackgroundResource(R.drawable.bg_rounded_card);
-            }
+            updateFilterChipStyles();
             loadDrinks();
         });
+        updateFilterChipStyles();
+    }
+
+    private void updateFilterChipStyles() {
+        if (onlyFavorites) {
+            imgFilterHeart.setColorFilter(Color.parseColor("#FFB84053"));
+            tvFilterLabel.setTextColor(Color.parseColor("#FFB84053"));
+            btnFilterFavorite.setBackgroundResource(R.drawable.bg_rounded_action);
+        } else {
+            imgFilterHeart.setColorFilter(Color.parseColor("#FFACC0CA"));
+            tvFilterLabel.setTextColor(Color.parseColor("#FF667B84"));
+            btnFilterFavorite.setBackgroundResource(R.drawable.bg_rounded_card);
+        }
+        if (btnFilterDealHot != null && tvFilterDealLabel != null) {
+            if (onlyDealHot) {
+                btnFilterDealHot.setBackgroundResource(R.drawable.bg_badge_pink);
+                tvFilterDealLabel.setTextColor(Color.parseColor("#FFB84053"));
+            } else {
+                btnFilterDealHot.setBackgroundResource(R.drawable.bg_rounded_card);
+                tvFilterDealLabel.setTextColor(Color.parseColor("#FF667B84"));
+            }
+        }
     }
 
     private void loadDrinks() {
         long userId = sessionManager.getUserId();
-        drinkList.clear();
 
-        if (currentSearchQuery.isEmpty() && selectedCategoryId == -1 && !onlyFavorites) {
-            tvDrinksHeader.setText("Được yêu thích nhất");
-            if (tvDrinksSubheader != null) tvDrinksSubheader.setText("BÁN CHẠY · CHỌN MÓN ĐỂ TÙY CHỈNH");
+        if (currentSearchQuery.isEmpty() && selectedCategoryId == -1 && !onlyFavorites && !onlyDealHot) {
+            tvDrinksHeader.setText(R.string.main_section_popular);
+            if (tvDrinksSubheader != null) tvDrinksSubheader.setText(R.string.main_section_popular_sub);
             if (bannerSignature != null) bannerSignature.setVisibility(View.VISIBLE);
-            drinkList.addAll(drinkDAO.getAllDrinks(userId, true));
+
         } else {
             if (bannerSignature != null) bannerSignature.setVisibility(View.GONE);
-            if (!currentSearchQuery.isEmpty()) {
-                tvDrinksHeader.setText("Kết quả tìm kiếm");
-                if (tvDrinksSubheader != null) tvDrinksSubheader.setText("KẾT QUẢ CHO \"" + currentSearchQuery.toUpperCase() + "\"");
+            if (onlyDealHot) {
+                tvDrinksHeader.setText(R.string.main_section_deal);
+                if (tvDrinksSubheader != null) tvDrinksSubheader.setText(R.string.main_section_deal_sub);
+            } else if (!currentSearchQuery.isEmpty()) {
+                tvDrinksHeader.setText(R.string.main_section_search);
+                if (tvDrinksSubheader != null) tvDrinksSubheader.setText(getString(R.string.main_section_search_sub_fmt, currentSearchQuery.toUpperCase()));
             } else if (onlyFavorites) {
-                tvDrinksHeader.setText("Món yêu thích của bạn");
-                if (tvDrinksSubheader != null) tvDrinksSubheader.setText("DANH SÁCH MÓN BẠN ĐÃ LƯU YÊU THÍCH");
+                tvDrinksHeader.setText(R.string.main_section_favorites);
+                if (tvDrinksSubheader != null) tvDrinksSubheader.setText(R.string.main_section_favorites_sub);
             } else {
-                tvDrinksHeader.setText("Danh mục món");
-                if (tvDrinksSubheader != null) tvDrinksSubheader.setText("THỰC ĐƠN THEO VỊ BẠN CHỌN");
+                String catTitle = getString(R.string.main_categories_title);
+                for (Category c : categoryList) {
+                    if (c.getId() == selectedCategoryId) {
+                        catTitle = vhu.edu.vn.utils.LocaleHelper.translateCategory(this, c.getName());
+                        break;
+                    }
+                }
+                tvDrinksHeader.setText(catTitle);
+                if (tvDrinksSubheader != null) tvDrinksSubheader.setText(R.string.main_section_category_sub);
             }
-            drinkList.addAll(drinkDAO.searchDrinks(currentSearchQuery, selectedCategoryId, userId, onlyFavorites));
+
         }
 
+        String query=currentSearchQuery; long category=selectedCategoryId; boolean favorites=onlyFavorites;
+        boolean dealOnly=onlyDealHot;
+        load("drinks", repo -> {
+            List<Drink> results = repo.drinks.searchDrinks(query,category,userId,favorites);
+            if (!dealOnly) return results;
+            List<Drink> deals = new ArrayList<>();
+            for (Drink d : results) {
+                if (d.hasDiscount()) deals.add(d);
+            }
+            return deals;
+        }, this::renderDrinks);
+    }
+
+    private void renderDrinks(List<Drink> items) {
+        drinkList.clear(); drinkList.addAll(items);
         drinkAdapter.notifyDataSetChanged();
         UIUtils.setListViewHeightBasedOnChildren(lvDrinks);
 
@@ -320,30 +376,35 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupBottomNav() {
-        navMenu.setOnClickListener(v -> {
-            selectedCategoryId = -1;
-            onlyFavorites = false;
-            etSearch.setText("");
-            categoryAdapter.setSelectedCategoryId(-1);
-            imgFilterHeart.setColorFilter(Color.parseColor("#FFACC0CA"));
-            tvFilterLabel.setTextColor(Color.parseColor("#FF667B84"));
-            loadDrinks();
-        });
+        boolean isAdmin = sessionManager.isAdmin();
+        bottomNav = new vhu.edu.vn.ui.common.BottomNavController(this)
+                .setup(isAdmin, vhu.edu.vn.ui.common.BottomNavController.Tab.MENU);
 
-        navCart.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, CartActivity.class));
-            overridePendingTransition(0, 0);
-        });
+        if (isAdmin) {
+            bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.MENU)
+                    .setOnClickListener(v -> navigateWithGlowTransition(ManageDrinkActivity.class, bottomNav.getGlowBubble()));
+            bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.CART)
+                    .setOnClickListener(v -> navigateWithGlowTransition(CustomerManageActivity.class, bottomNav.getGlowBubble()));
+        } else {
+            bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.MENU).setOnClickListener(v -> {
+                selectedCategoryId = -1;
+                onlyFavorites = false;
+                onlyDealHot = false;
+                etSearch.setText("");
+                categoryAdapter.setSelectedCategoryId(-1);
+                updateFilterChipStyles();
+                loadDrinks();
+            });
+            bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.CART)
+                    .setOnClickListener(v -> navigateWithGlowTransition(CartActivity.class, bottomNav.getGlowBubble()));
+        }
 
-        navOrders.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, OrderHistoryActivity.class));
-            overridePendingTransition(0, 0);
-        });
-
-        navAccount.setOnClickListener(v -> {
-            startActivity(new Intent(MainActivity.this, SettingsActivity.class));
-            overridePendingTransition(0, 0);
-        });
+        bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.VOUCHERS)
+                .setOnClickListener(v -> navigateWithGlowTransition(VoucherManageActivity.class, bottomNav.getGlowBubble()));
+        bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.ORDERS)
+                .setOnClickListener(v -> navigateWithGlowTransition(OrderHistoryActivity.class, bottomNav.getGlowBubble()));
+        bottomNav.getItemView(vhu.edu.vn.ui.common.BottomNavController.Tab.ACCOUNT)
+                .setOnClickListener(v -> navigateWithGlowTransition(SettingsActivity.class, bottomNav.getGlowBubble()));
     }
 
     private void setupTopMenu() {
@@ -363,12 +424,16 @@ public class MainActivity extends AppCompatActivity {
                     overridePendingTransition(0, 0);
                 } else if (optionId == MenuDialogHelper.OPTION_ADMIN_MANAGE) {
                     startActivity(new Intent(MainActivity.this, ManageDrinkActivity.class));
+                } else if (optionId == MenuDialogHelper.OPTION_ADMIN_CUSTOMERS) {
+                    startActivity(new Intent(MainActivity.this, CustomerManageActivity.class));
                 } else if (optionId == MenuDialogHelper.OPTION_SETTINGS) {
                     startActivity(new Intent(MainActivity.this, SettingsActivity.class));
                     overridePendingTransition(0, 0);
+                } else if (optionId == MenuDialogHelper.OPTION_LANGUAGE) {
+                    vhu.edu.vn.utils.LocaleHelper.showLanguageDialog(MainActivity.this);
                 } else if (optionId == MenuDialogHelper.OPTION_LOGOUT) {
                     sessionManager.logout();
-                    Toast.makeText(MainActivity.this, "Đã đăng xuất", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(MainActivity.this, R.string.main_logged_out, Toast.LENGTH_SHORT).show();
                     startActivity(new Intent(MainActivity.this, LoginActivity.class));
                     finish();
                 }
@@ -377,19 +442,19 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void updateCartBadge() {
-        long userId = sessionManager.getUserId();
-        int count = cartDAO.getCartItemCount(userId);
-        if (count > 0) {
-            tvNavCart.setText("Giỏ hàng · " + count);
-        } else {
-            tvNavCart.setText("Giỏ hàng");
-        }
+        if(bottomNav==null) return;
+        if(sessionManager.isAdmin()) { bottomNav.setCartBadgeCount(0); return; }
+        long userId=sessionManager.getUserId();
+        load("cartBadge", repo -> repo.cart.getCartItemCount(userId), count -> bottomNav.setCartBadgeCount(count));
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        updateCartBadge();
-        loadDrinks();
+        if(drinkAdapter!=null) { updateCartBadge(); loadDrinks(); setupStoreHoursBanner(); }
+    }
+    @Override protected void onDestroy() {
+        searchHandler.removeCallbacksAndMessages(null);
+        super.onDestroy();
     }
 }

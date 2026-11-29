@@ -30,7 +30,7 @@
             android:src="@drawable/ic_arrow_left"
             app:tint="#FF182F38"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
+            android:contentDescription="@string/common_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -42,7 +42,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chốt một chút ngọt"
+                android:text="@string/checkout_title"
                 android:textSize="20sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -50,7 +50,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Kiểm tra thông tin trước khi đặt nhé."
+                android:text="@string/checkout_subtitle"
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -75,22 +75,13 @@
             android:id="@+id/btn_confirm_order"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Xác nhận đặt hàng • 0 ₫"
+            android:text="@string/checkout_place_now"
             android:textSize="15sp"
             android:textColor="#FFFFFFFF"
             android:textStyle="bold"
             app:backgroundTint="#FF087F90"
             app:cornerRadius="14dp"
             app:elevation="0dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Đơn được lưu trên thiết bị. Bạn có thể hủy khi đơn còn Chờ xác nhận."
-            android:textSize="11sp"
-            android:textColor="#FF667B84"
-            android:gravity="center"
-            android:layout_marginTop="6dp" />
     </LinearLayout>
 
     <!-- Scrollable Content -->
@@ -110,11 +101,44 @@
             android:paddingHorizontal="24dp"
             android:paddingBottom="24dp">
 
+            <!-- Store Closed Banner -->
+            <LinearLayout
+                android:id="@+id/layout_checkout_closed_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/bg_store_closed_banner"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="12dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_clock_3"
+                    app:tint="#FFB84053"
+                    android:contentDescription="@string/cd_closed_hours" />
+
+                <TextView
+                    android:id="@+id/tv_checkout_closed_banner"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:text="@string/store_closed_manual_short"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFB84053"
+                    android:lineSpacingExtra="2dp" />
+            </LinearLayout>
+
             <!-- Receiver Info -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Thông tin nhận món"
+                android:text="@string/checkout_receiver_section"
                 android:textSize="16sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -123,7 +147,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Họ và tên người nhận *"
+                android:text="@string/checkout_receiver_name_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:layout_marginBottom="4dp" />
@@ -133,7 +157,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Nguyễn Khánh Linh"
+                android:hint="@string/checkout_receiver_name_hint"
                 android:paddingHorizontal="14dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -143,7 +167,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Số điện thoại liên hệ *"
+                android:text="@string/checkout_receiver_phone_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:layout_marginBottom="4dp" />
@@ -153,7 +177,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="0912345678"
+                android:hint="@string/checkout_receiver_phone_hint"
                 android:paddingHorizontal="14dp"
                 android:textSize="14sp"
                 android:textColor="#FF182F38"
@@ -163,7 +187,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Địa chỉ giao hàng *"
+                android:text="@string/checkout_receiver_address_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:layout_marginBottom="4dp" />
@@ -173,7 +197,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="72dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Địa chỉ nhận món..."
+                android:hint="@string/checkout_receiver_address_hint"
                 android:padding="12dp"
                 android:gravity="top|start"
                 android:textSize="14sp"
@@ -192,7 +216,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Hình thức nhận món"
+                    android:text="@string/checkout_delivery_section"
                     android:textSize="15sp"
                     android:textColor="#FF182F38"
                     android:textStyle="bold"
@@ -207,7 +231,7 @@
                         android:id="@+id/rb_pickup"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Đến lấy tại quán (120 Nguyễn Trãi, Q.5)"
+                        android:text="@string/checkout_delivery_pickup"
                         android:checked="true"
                         android:textSize="14sp"
                         android:textColor="#FF182F38" />
@@ -216,7 +240,7 @@
                         android:id="@+id/rb_delivery"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Giao hàng tận nơi theo địa chỉ"
+                        android:text="@string/checkout_delivery_ship"
                         android:textSize="14sp"
                         android:textColor="#FF182F38"
                         android:layout_marginTop="6dp" />
@@ -237,14 +261,14 @@
                         android:layout_height="18dp"
                         android:src="@drawable/ic_store"
                         app:tint="#FF087F90"
-                        android:contentDescription="Store" />
+                        android:contentDescription="@string/cd_store_icon" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="8dp"
-                        android:text="Trà Chưa · 120 Nguyễn Trãi, TP.HCM. Đến quầy và đọc mã đơn để nhận món."
+                        android:text="@string/checkout_pickup_store_info"
                         android:textSize="11sp"
                         android:textColor="#FF667B84" />
                 </LinearLayout>
@@ -254,25 +278,26 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Thời gian nhận món"
+                android:text="@string/checkout_pickup_time_section"
                 android:textSize="15sp"
-                android:textColor="#FF182F38"
+                android:textColor="@color/color_24_47_56"
                 android:textStyle="bold"
-                android:layout_marginBottom="6dp" />
+                android:layout_marginBottom="4dp" />
 
             <TextView
+                android:id="@+id/tv_pickup_hours_hint"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chọn ngày và giờ (tối thiểu sau 15 phút)"
+                android:text=""
                 android:textSize="11sp"
-                android:textColor="#FF667B84"
+                android:textColor="@color/color_102_123_132"
                 android:layout_marginBottom="8dp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:layout_marginBottom="20dp">
+                android:layout_marginBottom="8dp">
 
                 <RelativeLayout
                     android:layout_width="0dp"
@@ -287,7 +312,7 @@
                         android:layout_height="match_parent"
                         android:layout_toStartOf="@id/iv_calendar_icon"
                         android:background="@null"
-                        android:hint="Chọn ngày"
+                        android:hint="@string/checkout_date_hint"
                         android:paddingHorizontal="14dp"
                         android:textSize="14sp"
                         android:textColor="#FF182F38"
@@ -303,7 +328,7 @@
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_calendar_days"
                         app:tint="#FF667B84"
-                        android:contentDescription="Calendar" />
+                        android:contentDescription="@string/cd_calendar" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -318,7 +343,7 @@
                         android:layout_height="match_parent"
                         android:layout_toStartOf="@id/iv_clock_icon"
                         android:background="@null"
-                        android:hint="Chọn giờ"
+                        android:hint="@string/checkout_time_hint"
                         android:paddingHorizontal="14dp"
                         android:textSize="14sp"
                         android:textColor="#FF182F38"
@@ -334,9 +359,20 @@
                         android:layout_marginEnd="12dp"
                         android:src="@drawable/ic_clock_3"
                         app:tint="#FF667B84"
-                        android:contentDescription="Clock" />
+                        android:contentDescription="@string/cd_clock" />
                 </RelativeLayout>
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_pickup_validation_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:textColor="#FFB84053"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone" />
 
             <!-- Payment Method Box -->
             <LinearLayout
@@ -350,7 +386,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Phương thức thanh toán"
+                    android:text="@string/checkout_payment_section"
                     android:textSize="15sp"
                     android:textColor="#FF182F38"
                     android:textStyle="bold"
@@ -365,7 +401,7 @@
                         android:id="@+id/rb_cash"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Tiền mặt khi nhận hàng (COD)"
+                        android:text="@string/checkout_payment_cod"
                         android:checked="true"
                         android:textSize="14sp"
                         android:textColor="#FF182F38" />
@@ -374,7 +410,7 @@
                         android:id="@+id/rb_transfer"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Chuyển khoản ngân hàng (Giả lập)"
+                        android:text="@string/checkout_payment_transfer"
                         android:textSize="14sp"
                         android:textColor="#FF182F38"
                         android:layout_marginTop="6dp" />
@@ -383,10 +419,126 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Lựa chọn chỉ được lưu cùng đơn hàng. Ứng dụng không chuyển tiền hay kết nối ngân hàng."
+                    android:text="@string/checkout_payment_note"
                     android:textSize="11sp"
                     android:textColor="#FF667B84"
                     android:layout_marginTop="8dp" />
+            </LinearLayout>
+
+            <!-- Voucher Box -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_card"
+                android:padding="16dp"
+                android:layout_marginBottom="20dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="10dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/checkout_voucher_section"
+                        android:textSize="15sp"
+                        android:textColor="@color/color_24_47_56"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/btn_pick_voucher"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/checkout_choose_voucher"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/color_8_127_144"
+                        android:paddingVertical="4dp"
+                        android:paddingStart="8dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+
+                    <EditText
+                        android:id="@+id/et_voucher_code"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_rounded_input"
+                        android:hint="@string/checkout_voucher_hint"
+                        android:inputType="textCapCharacters"
+                        android:paddingHorizontal="14dp"
+                        android:textSize="14sp"
+                        android:textColor="@color/color_24_47_56"
+                        android:singleLine="true" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_apply_voucher"
+                        android:layout_width="wrap_content"
+                        android:layout_height="46dp"
+                        android:text="@string/checkout_apply_voucher"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFFFF"
+                        android:minWidth="0dp"
+                        android:paddingHorizontal="16dp"
+                        app:backgroundTint="#FF087F90"
+                        app:cornerRadius="12dp"
+                        app:elevation="0dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_applied_voucher"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/bg_badge_teal"
+                    android:paddingHorizontal="12dp"
+                    android:paddingVertical="8dp"
+                    android:layout_marginTop="10dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_applied_voucher_info"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text=""
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/color_8_127_144" />
+
+                    <TextView
+                        android:id="@+id/btn_remove_voucher"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/checkout_remove_voucher"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFB84053"
+                        android:paddingStart="10dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_voucher_message"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text=""
+                    android:textSize="12sp"
+                    android:textColor="#FFB84053"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <!-- Total Box -->
@@ -397,20 +549,49 @@
                 android:background="@drawable/bg_rounded_card"
                 android:padding="16dp">
 
+                <LinearLayout android:id="@+id/checkout_review_items" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/common_free" android:textColor="@color/text_secondary" android:textSize="13sp" android:paddingVertical="8dp" android:visibility="gone" />
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tiền món" android:textSize="13sp" android:textColor="#FF667B84"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/checkout_subtotal_label" android:textSize="13sp" android:textColor="#FF667B84"/>
                     <TextView android:id="@+id/tv_checkout_subtotal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 ₫" android:textSize="14sp" android:textColor="#FF182F38" android:textStyle="bold"/>
                 </LinearLayout>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Phí dịch vụ" android:textSize="13sp" android:textColor="#FF667B84"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Miễn phí" android:textSize="13sp" android:textColor="#FF2E7D32" android:textStyle="bold"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/checkout_shipping_label" android:textSize="13sp" android:textColor="#FF667B84"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/common_free" android:textSize="13sp" android:textColor="#FF2E7D32" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_checkout_discount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/tv_checkout_discount_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/checkout_discount_label"
+                        android:textSize="13sp"
+                        android:textColor="#FF0D9488" />
+
+                    <TextView
+                        android:id="@+id/tv_checkout_discount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-0 ₫"
+                        android:textSize="13sp"
+                        android:textColor="#FF0D9488"
+                        android:textStyle="bold" />
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FFE0E9ED" android:layout_marginVertical="10dp"/>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Tổng thanh toán" android:textSize="15sp" android:textColor="#FF182F38" android:textStyle="bold"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/checkout_total_label" android:textSize="15sp" android:textColor="#FF182F38" android:textStyle="bold"/>
                     <TextView android:id="@+id/tv_checkout_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 ₫" android:textSize="20sp" android:textColor="#FF087F90" android:textStyle="bold"/>
                 </LinearLayout>
             </LinearLayout>

@@ -21,11 +21,12 @@ import vhu.edu.vn.adapters.OrderItemAdapter;
 import vhu.edu.vn.dao.OrderDAO;
 import vhu.edu.vn.models.Order;
 import vhu.edu.vn.models.OrderItem;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 import vhu.edu.vn.utils.SessionManager;
 import vhu.edu.vn.utils.UIUtils;
 
-public class OrderDetailActivity extends AppCompatActivity {
+public class OrderDetailActivity extends vhu.edu.vn.ui.common.BaseActivity {
 
     private ImageView btnBack;
     private TextView tvOrderCodeDate;
@@ -52,10 +53,16 @@ public class OrderDetailActivity extends AppCompatActivity {
     private TextView tvReceiverInfo;
     private TextView tvAddressInfo;
     private TextView tvPickupTimeInfo;
-    private TextView tvPaymentInfo;
+    private TextView tvPaymentMethod;
+    private TextView tvPaymentStatusBadge;
+    private TextView tvPaymentNote;
+    private Button btnExportInvoice;
     private ListView lvDetailItems;
     private TextView tvSubtotalLabel;
     private TextView tvSubtotal;
+    private View layoutDetailDiscount;
+    private TextView tvDetailDiscountLabel;
+    private TextView tvDetailDiscount;
     private TextView tvDetailTotal;
 
     private Button btnBackToMenu;
@@ -69,9 +76,9 @@ public class OrderDetailActivity extends AppCompatActivity {
     private RadioButton rbStatusCancelled;
     private Button btnAdminUpdateStatus;
 
-    private OrderDAO orderDAO;
     private SessionManager sessionManager;
 
+    private Button btnPayment;
     private Order currentOrder;
     private long orderId = -1;
     private final List<OrderItem> orderItemList = new ArrayList<>();
@@ -80,20 +87,23 @@ public class OrderDetailActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_order_detail);
+        if(!requireLogin()) return;
+        vhu.edu.vn.databinding.ActivityOrderDetailBinding binding = vhu.edu.vn.databinding.ActivityOrderDetailBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
         sessionManager = new SessionManager(this);
         sessionManager.applyTheme();
-        orderDAO = new OrderDAO(this);
 
         orderId = getIntent().getLongExtra("order_id", -1);
 
         initViews();
         loadOrderDetail();
         setupListeners();
+        watch("orderWrite",true,(Boolean ok) -> loadOrderDetail());
     }
 
     private void initViews() {
+        btnPayment=findViewById(R.id.btn_payment_action);
         btnBack = findViewById(R.id.arrow_left);
         tvOrderCodeDate = findViewById(R.id.tv_detail_order_code_date);
         tvAdminBadge = findViewById(R.id.tv_admin_badge);
@@ -119,10 +129,16 @@ public class OrderDetailActivity extends AppCompatActivity {
         tvReceiverInfo = findViewById(R.id.tv_receiver_info);
         tvAddressInfo = findViewById(R.id.tv_address_info);
         tvPickupTimeInfo = findViewById(R.id.tv_pickup_time_info);
-        tvPaymentInfo = findViewById(R.id.tv_payment_info);
+        tvPaymentMethod = findViewById(R.id.tv_payment_method);
+        tvPaymentStatusBadge = findViewById(R.id.tv_payment_status_badge);
+        tvPaymentNote = findViewById(R.id.tv_payment_note);
+        btnExportInvoice = findViewById(R.id.btn_export_invoice);
         lvDetailItems = findViewById(R.id.lv_detail_items);
         tvSubtotalLabel = findViewById(R.id.tv_detail_subtotal_label);
         tvSubtotal = findViewById(R.id.tv_detail_subtotal);
+        layoutDetailDiscount = findViewById(R.id.layout_detail_discount);
+        tvDetailDiscountLabel = findViewById(R.id.tv_detail_discount_label);
+        tvDetailDiscount = findViewById(R.id.tv_detail_discount);
         tvDetailTotal = findViewById(R.id.tv_detail_total);
 
         btnBackToMenu = findViewById(R.id.btn_back_to_menu);
@@ -140,190 +156,116 @@ public class OrderDetailActivity extends AppCompatActivity {
         lvDetailItems.setAdapter(orderItemAdapter);
 
         btnBack.setOnClickListener(v -> finish());
+        if (btnExportInvoice != null) {
+            btnExportInvoice.setOnClickListener(v -> shareInvoice());
+        }
         if (btnBackToMenu != null) {
-            btnBackToMenu.setOnClickListener(v -> finish());
+            boolean isAdmin = sessionManager.isAdmin();
+            if (isAdmin) {
+                btnBackToMenu.setText(R.string.order_detail_back_admin);
+            }
+            btnBackToMenu.setOnClickListener(v -> {
+                Class<?> target = sessionManager.isAdmin() ? ManageDrinkActivity.class : MainActivity.class;
+                android.content.Intent intent = new android.content.Intent(this, target);
+                intent.setFlags(android.content.Intent.FLAG_ACTIVITY_CLEAR_TOP | android.content.Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            });
         }
     }
 
     private void loadOrderDetail() {
-        if (orderId <= 0) {
-            Toast.makeText(this, "Không tìm thấy thông tin đơn hàng", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
+        long id=orderId, userId=sessionManager.getUserId();
+        load("order", repo -> {
+            Order order=repo.orders.getOrderById(id);
+            vhu.edu.vn.models.User user=repo.users.getUserById(userId);
+            if(order==null || user==null || (user.getRole()!=1 && order.getUserId()!=userId)) return null;
+            return order;
+        }, this::renderOrder);
+    }
+    private void renderOrder(Order order) {
+        if(order==null) { message(getString(R.string.order_detail_not_found)); finish(); return; }
+        currentOrder=order;
+        boolean admin=sessionManager.isAdmin();
+        boolean ended=order.getStatus()==Order.STATUS_COMPLETED || order.getStatus()==Order.STATUS_CANCELLED;
+        boolean delivery=Order.DELIVERY.equals(order.getDeliveryMethod());
+        tvOrderCodeDate.setText(order.getOrderCode()+" · "+order.getCreatedAt());
+        tvAdminBadge.setVisibility(admin?View.VISIBLE:View.GONE);
+        String statusText = LocaleHelper.orderStatusText(this, order);
+        tvStatusBadge.setText(statusText); tvStatusTitle.setText(statusText);
+        tvStatusDesc.setText(ended ? LocaleHelper.paymentStatusText(this, order)
+                : getString(delivery ? R.string.order_detail_status_delivering_desc : R.string.order_detail_status_pickup_desc) + " · " + order.getPickupTime());
+        imgStatusIcon.setImageResource(order.getStatus()==Order.STATUS_CANCELLED?R.drawable.ic_circle_x:order.getStatus()==Order.STATUS_COMPLETED?R.drawable.ic_check:R.drawable.ic_clock_3);
+        ImageView[] icons={imgStep1Icon,imgStep2Icon,imgStep3Icon,imgStep4Icon};
+        TextView[] titles={tvStep1Title,tvStep2Title,tvStep3Title,tvStep4Title};
+        TextView[] times={tvStep1Time,tvStep2Time,tvStep3Time,tvStep4Time};
+        String[] labels={
+                getString(R.string.order_detail_step1_title),
+                getString(R.string.order_detail_step2_title),
+                getString(delivery ? R.string.order_detail_step3_delivering : R.string.order_detail_step3_pickup),
+                getString(R.string.order_detail_step4_title)
+        };
+        java.text.DateFormat format=new java.text.SimpleDateFormat("dd/MM HH:mm",java.util.Locale.getDefault());
+        for(int i=0;i<4;i++) {
+            titles[i].setText(labels[i]);
+            Long time=order.getStatusTimes().get(i);
+            times[i].setText(time==null?getString(R.string.order_detail_no_timestamp):format.format(new java.util.Date(time)));
+            setStepStyle(icons[i],titles[i],times[i],false,time!=null);
         }
-
-        currentOrder = orderDAO.getOrderById(orderId);
-        if (currentOrder == null) {
-            Toast.makeText(this, "Đơn hàng không tồn tại", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
+        if(order.getStatus()==Order.STATUS_CANCELLED) {
+            tvStep4Title.setText(R.string.order_detail_cancelled_title);
+            Long time=order.getStatusTimes().get(Order.STATUS_CANCELLED);
+            tvStep4Time.setText(time==null?getString(R.string.order_detail_no_timestamp):format.format(new java.util.Date(time)));
+            setStepStyle(imgStep4Icon,tvStep4Title,tvStep4Time,true,true);
         }
-
-        if (tvOrderCodeDate != null) {
-            tvOrderCodeDate.setText(currentOrder.getOrderCode() + " · " + currentOrder.getCreatedAt());
+        tvReceiverInfo.setText(order.getReceiverName()+" · "+order.getPhone());
+        tvAddressInfo.setText(order.getAddress());
+        tvPickupTimeInfo.setText(getString(delivery ? R.string.order_detail_pickup_delivery_label : R.string.order_detail_pickup_store_label)+"\n"+order.getPickupTime());
+        tvPaymentMethod.setText(LocaleHelper.paymentMethodText(this, order.getPaymentMethod()));
+        tvPaymentStatusBadge.setText(LocaleHelper.paymentStatusText(this, order));
+        boolean paid=Order.PAID.equals(order.getPaymentStatus());
+        int badgeColor,badgeBg;
+        switch(order.getPaymentStatus()) {
+            case Order.PAID: badgeColor=Color.parseColor("#FF0D9488"); badgeBg=Color.parseColor("#FFE1F5F2"); break;
+            case Order.REPORTED: badgeColor=Color.parseColor("#FFB8860B"); badgeBg=Color.parseColor("#FFFBF0DD"); break;
+            case Order.REFUNDED: badgeColor=Color.parseColor("#FFB84053"); badgeBg=Color.parseColor("#FFFFF0F2"); break;
+            default: badgeColor=Color.parseColor("#FF667B84"); badgeBg=Color.parseColor("#FFF2F3F5");
         }
-
-        if (tvAdminBadge != null) {
-            tvAdminBadge.setVisibility(sessionManager.isAdmin() ? View.VISIBLE : View.GONE);
-        }
-
-        tvStatusBadge.setText(currentOrder.getStatusText());
-
-        // Status banner & Stepper timeline matching Image 12 (activity_order_detail · Quản trị.png)
-        switch (currentOrder.getStatus()) {
-            case Order.STATUS_PENDING:
-                tvStatusBadge.setTextColor(Color.parseColor("#FF087F90"));
-                if (tvStatusTitle != null) tvStatusTitle.setText("Đơn của bạn đã được lưu");
-                tvStatusDesc.setText("Nhận tại quán lúc " + currentOrder.getPickupTime() + ". Thanh toán tiền mặt khi nhận món.");
-                if (imgStatusIcon != null) {
-                    imgStatusIcon.setImageResource(R.drawable.ic_clock_3);
-                    imgStatusIcon.setColorFilter(Color.parseColor("#FF087F90"));
-                }
-
-                // Stepper states: Step 1 Active, Steps 2,3,4 Inactive
-                setStepStyle(imgStep1Icon, tvStep1Title, tvStep1Time, false, true);
-                setStepStyle(imgStep2Icon, tvStep2Title, tvStep2Time, false, false);
-                setStepStyle(imgStep3Icon, tvStep3Title, tvStep3Time, false, false);
-                setStepStyle(imgStep4Icon, tvStep4Title, tvStep4Time, false, false);
-                break;
-
-            case Order.STATUS_PREPARING:
-                tvStatusBadge.setTextColor(Color.parseColor("#FFE65100"));
-                if (tvStatusTitle != null) tvStatusTitle.setText("Quán đang chuẩn bị món");
-                tvStatusDesc.setText("Barista đang pha chế những ly trà thơm ngon cho bạn.");
-                if (imgStatusIcon != null) {
-                    imgStatusIcon.setImageResource(R.drawable.ic_coffee);
-                    imgStatusIcon.setColorFilter(Color.parseColor("#FFE65100"));
-                }
-
-                setStepStyle(imgStep1Icon, tvStep1Title, tvStep1Time, false, true);
-                setStepStyle(imgStep2Icon, tvStep2Title, tvStep2Time, false, true);
-                setStepStyle(imgStep3Icon, tvStep3Title, tvStep3Time, false, false);
-                setStepStyle(imgStep4Icon, tvStep4Title, tvStep4Time, false, false);
-                break;
-
-            case Order.STATUS_DELIVERING:
-                tvStatusBadge.setTextColor(Color.parseColor("#FF5E35B1"));
-                if (tvStatusTitle != null) tvStatusTitle.setText("Đơn hàng sẵn sàng");
-                tvStatusDesc.setText("Đơn hàng đã chuẩn bị xong, sẵn sàng nhận món tại quầy.");
-                if (imgStatusIcon != null) {
-                    imgStatusIcon.setImageResource(R.drawable.ic_check);
-                    imgStatusIcon.setColorFilter(Color.parseColor("#FF5E35B1"));
-                }
-
-                setStepStyle(imgStep1Icon, tvStep1Title, tvStep1Time, false, true);
-                setStepStyle(imgStep2Icon, tvStep2Title, tvStep2Time, false, true);
-                setStepStyle(imgStep3Icon, tvStep3Title, tvStep3Time, false, true);
-                setStepStyle(imgStep4Icon, tvStep4Title, tvStep4Time, false, false);
-                break;
-
-            case Order.STATUS_COMPLETED:
-                tvStatusBadge.setTextColor(Color.parseColor("#FF2E7D32"));
-                if (tvStatusTitle != null) tvStatusTitle.setText("Đơn hàng đã hoàn thành");
-                tvStatusDesc.setText("Đã nhận món & thanh toán. Cảm ơn bạn đã lựa chọn Trà Chưa!");
-                if (imgStatusIcon != null) {
-                    imgStatusIcon.setImageResource(R.drawable.ic_check);
-                    imgStatusIcon.setColorFilter(Color.parseColor("#FF2E7D32"));
-                }
-
-                setStepStyle(imgStep1Icon, tvStep1Title, tvStep1Time, false, true);
-                setStepStyle(imgStep2Icon, tvStep2Title, tvStep2Time, false, true);
-                setStepStyle(imgStep3Icon, tvStep3Title, tvStep3Time, false, true);
-                setStepStyle(imgStep4Icon, tvStep4Title, tvStep4Time, false, true);
-                break;
-
-            case Order.STATUS_CANCELLED:
-                tvStatusBadge.setTextColor(Color.parseColor("#FFB84053"));
-                if (tvStatusTitle != null) tvStatusTitle.setText("Hẹn bạn một ly lần sau");
-                tvStatusDesc.setText("Bạn đã hủy lúc " + extractTimeOnly(currentOrder.getCreatedAt()) + ", trước khi quán xác nhận. Chưa phát sinh thanh toán.");
-                if (imgStatusIcon != null) {
-                    imgStatusIcon.setImageResource(R.drawable.ic_circle_x);
-                    imgStatusIcon.setColorFilter(Color.parseColor("#FFB84053"));
-                }
-
-                setStepStyle(imgStep1Icon, tvStep1Title, tvStep1Time, false, true);
-                setStepStyle(imgStep2Icon, tvStep2Title, tvStep2Time, true, true);
-                if (tvStep2Title != null) tvStep2Title.setText("Đã hủy");
-                if (tvStep2Time != null) tvStep2Time.setText(extractTimeOnly(currentOrder.getCreatedAt()) + " · Khách hàng yêu cầu");
-                setStepStyle(imgStep3Icon, tvStep3Title, tvStep3Time, false, false);
-                setStepStyle(imgStep4Icon, tvStep4Title, tvStep4Time, false, false);
-                break;
-        }
-
-        if (tvStep1Time != null && currentOrder.getStatus() != Order.STATUS_CANCELLED) {
-            tvStep1Time.setText(extractTimeOnly(currentOrder.getCreatedAt()) + " · Đơn đã được ghi nhận");
-        }
-
-        tvReceiverInfo.setText(currentOrder.getReceiverName() + " · " + currentOrder.getPhone());
-        tvAddressInfo.setText("Địa chỉ liên hệ: " + currentOrder.getAddress());
-        tvPickupTimeInfo.setText("Nhận tại Trà Chưa · 120 Nguyễn Trãi\n" + currentOrder.getPickupTime());
-        tvPaymentInfo.setText(currentOrder.getPaymentMethod());
-
-        // Bind items
-        orderItemList.clear();
-        int totalCups = 0;
-        int calculatedItemsTotal = 0;
-        if (currentOrder.getOrderItems() != null) {
-            orderItemList.addAll(currentOrder.getOrderItems());
-            for (OrderItem item : currentOrder.getOrderItems()) {
-                totalCups += item.getQuantity();
-                calculatedItemsTotal += item.getLineTotal();
+        tvPaymentStatusBadge.setTextColor(badgeColor);
+        tvPaymentStatusBadge.getBackground().setTint(badgeBg);
+        tvPaymentNote.setVisibility(View.GONE);
+        btnExportInvoice.setVisibility(paid?View.VISIBLE:View.GONE);
+        orderItemList.clear(); orderItemList.addAll(order.getOrderItems());
+        orderItemAdapter.notifyDataSetChanged(); UIUtils.setListViewHeightBasedOnChildren(lvDetailItems);
+        int count=0; for(OrderItem item:orderItemList) count+=item.getQuantity();
+        int subtotalAmount = order.getTotalAmount() + order.getDiscountAmount();
+        tvDetailItemCount.setText(getString(R.string.order_detail_items_count_fmt, count));
+        tvSubtotalLabel.setText(getString(R.string.order_detail_subtotal_fmt, count));
+        tvSubtotal.setText(MoneyFormatter.format(subtotalAmount));
+        if (layoutDetailDiscount != null) {
+            if (order.getDiscountAmount() > 0) {
+                layoutDetailDiscount.setVisibility(View.VISIBLE);
+                String codeSuffix = order.getVoucherCode().isEmpty() ? "" : " (" + order.getVoucherCode() + ")";
+                tvDetailDiscountLabel.setText(getString(R.string.order_detail_discount_fmt, codeSuffix));
+                tvDetailDiscount.setText("-" + MoneyFormatter.format(order.getDiscountAmount()));
+            } else {
+                layoutDetailDiscount.setVisibility(View.GONE);
             }
         }
-        orderItemAdapter.notifyDataSetChanged();
-        UIUtils.setListViewHeightBasedOnChildren(lvDetailItems);
-
-        int finalOrderTotal = (calculatedItemsTotal > 0) ? calculatedItemsTotal : currentOrder.getTotalAmount();
-
-        tvDetailTotal.setText(MoneyFormatter.format(finalOrderTotal));
-
-        if (tvDetailItemCount != null) {
-            tvDetailItemCount.setText(totalCups + " ly");
-        }
-
-        if (tvSubtotalLabel != null) {
-            tvSubtotalLabel.setText("Tiền món · " + totalCups + " ly");
-        }
-        if (tvSubtotal != null) {
-            tvSubtotal.setText(MoneyFormatter.format(finalOrderTotal));
-        }
-
-        // Cancel order button visibility: only for customer when status is PENDING
-        if (!sessionManager.isAdmin() && currentOrder.getStatus() == Order.STATUS_PENDING) {
-            btnCancelOrder.setVisibility(View.VISIBLE);
-        } else {
-            btnCancelOrder.setVisibility(View.GONE);
-        }
-
-        // Admin panel visibility & radio state setup
-        if (sessionManager.isAdmin()) {
-            layoutAdminPanel.setVisibility(View.VISIBLE);
-            if (tvAdminStatusDesc != null) {
-                tvAdminStatusDesc.setText("Hiện tại: " + currentOrder.getStatusText() + ". Chọn bước tiếp theo cho đơn.");
-            }
-
-            if (rgAdminStatus != null) {
-                switch (currentOrder.getStatus()) {
-                    case Order.STATUS_PENDING:
-                        if (rbStatusPreparing != null) rbStatusPreparing.setChecked(true);
-                        break;
-                    case Order.STATUS_PREPARING:
-                        if (rbStatusDelivering != null) rbStatusDelivering.setChecked(true);
-                        break;
-                    case Order.STATUS_DELIVERING:
-                        if (rbStatusCompleted != null) rbStatusCompleted.setChecked(true);
-                        break;
-                    case Order.STATUS_COMPLETED:
-                        if (rbStatusCompleted != null) rbStatusCompleted.setChecked(true);
-                        break;
-                    case Order.STATUS_CANCELLED:
-                        if (rbStatusCancelled != null) rbStatusCancelled.setChecked(true);
-                        break;
-                }
-            }
-        } else {
-            layoutAdminPanel.setVisibility(View.GONE);
-        }
+        tvDetailTotal.setText(MoneyFormatter.format(order.getTotalAmount()));
+        btnCancelOrder.setVisibility(!admin && order.getStatus()==Order.STATUS_PENDING?View.VISIBLE:View.GONE);
+        layoutAdminPanel.setVisibility(admin && !ended?View.VISIBLE:View.GONE);
+        tvAdminStatusDesc.setText(R.string.order_detail_admin_status_desc);
+        rbStatusPreparing.setEnabled(order.getStatus()==0);
+        rbStatusDelivering.setEnabled(order.getStatus()==1);
+        rbStatusDelivering.setText(delivery ? R.string.order_status_delivering : R.string.order_status_ready_pickup);
+        rbStatusCompleted.setEnabled(order.getStatus()==2);
+        rbStatusCancelled.setEnabled(!ended);
+        rgAdminStatus.check(order.getStatus()==0?R.id.rb_status_preparing:order.getStatus()==1?R.id.rb_status_delivering:R.id.rb_status_completed);
+        boolean canPay=!ended && Order.TRANSFER.equals(order.getPaymentMethod()) &&
+            (admin?Order.REPORTED.equals(order.getPaymentStatus()):Order.UNPAID.equals(order.getPaymentStatus()));
+        btnPayment.setVisibility(canPay?View.VISIBLE:View.GONE);
+        btnPayment.setText(admin ? R.string.order_detail_btn_confirm_paid : R.string.order_detail_btn_i_transferred);
     }
 
     private void setStepStyle(ImageView icon, TextView title, TextView time, boolean isCancelled, boolean isActive) {
@@ -355,49 +297,89 @@ public class OrderDetailActivity extends AppCompatActivity {
         return fullDateTime;
     }
 
+    private void shareInvoice() {
+        if (currentOrder == null) return;
+        java.io.File pdfFile;
+        try {
+            pdfFile = vhu.edu.vn.utils.InvoicePdfGenerator.generate(this, currentOrder, orderItemList);
+        } catch (java.io.IOException e) {
+            message(getString(R.string.order_detail_pdf_err));
+            return;
+        }
+        printPdf(pdfFile, getString(R.string.order_detail_invoice_job_fmt, currentOrder.getOrderCode()));
+    }
+
+    private void printPdf(java.io.File pdfFile, String jobName) {
+        android.print.PrintManager printManager =
+                (android.print.PrintManager) getSystemService(android.content.Context.PRINT_SERVICE);
+        android.print.PrintDocumentAdapter adapter = new android.print.PrintDocumentAdapter() {
+            @Override
+            public void onLayout(android.print.PrintAttributes oldAttrs, android.print.PrintAttributes newAttrs,
+                                  android.os.CancellationSignal cancellationSignal,
+                                  LayoutResultCallback callback, android.os.Bundle extras) {
+                if (cancellationSignal.isCanceled()) { callback.onLayoutCancelled(); return; }
+                callback.onLayoutFinished(
+                        new android.print.PrintDocumentInfo.Builder(jobName)
+                                .setContentType(android.print.PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
+                                .build(),
+                        true);
+            }
+
+            @Override
+            public void onWrite(android.print.PageRange[] pages, android.os.ParcelFileDescriptor destination,
+                                 android.os.CancellationSignal cancellationSignal, WriteResultCallback callback) {
+                try (java.io.InputStream in = new java.io.FileInputStream(pdfFile);
+                     java.io.OutputStream out = new java.io.FileOutputStream(destination.getFileDescriptor())) {
+                    byte[] buf = new byte[4096];
+                    int len;
+                    while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
+                    callback.onWriteFinished(new android.print.PageRange[]{android.print.PageRange.ALL_PAGES});
+                } catch (java.io.IOException e) {
+                    callback.onWriteFailed(e.getMessage());
+                }
+            }
+        };
+        printManager.print(jobName, adapter, null);
+    }
+
     private void setupListeners() {
         btnCancelOrder.setOnClickListener(v -> {
-            vhu.edu.vn.utils.DialogHelper.showConfirmDialog(
-                    this,
-                    R.drawable.ic_circle_x,
-                    "Xác nhận hủy đơn?",
-                    "Bạn có chắc chắn muốn hủy đơn hàng " + currentOrder.getOrderCode() + "?",
-                    "Hủy đơn",
-                    "Giữ lại",
-                    true,
-                    () -> {
-                        boolean cancelled = orderDAO.cancelOrder(currentOrder.getId(), sessionManager.getUserId());
-                        if (cancelled) {
-                            Toast.makeText(this, "Đã hủy đơn hàng thành công", Toast.LENGTH_SHORT).show();
-                            loadOrderDetail();
-                        } else {
-                            Toast.makeText(this, "Không thể hủy đơn hàng này!", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-            );
+            if(currentOrder==null) return;
+            vhu.edu.vn.utils.DialogHelper.showConfirmDialog(this,R.drawable.ic_circle_x,
+                getString(R.string.order_detail_cancel_title),
+                getString(R.string.order_detail_cancel_msg),
+                getString(R.string.order_detail_cancel_yes),
+                getString(R.string.cart_keep_btn),true,
+                () -> updateStatus(Order.STATUS_CANCELLED));
         });
-
         btnAdminUpdateStatus.setOnClickListener(v -> {
-            int newStatus = currentOrder.getStatus();
-            int checkedId = rgAdminStatus.getCheckedRadioButtonId();
-
-            if (checkedId == R.id.rb_status_preparing) {
-                newStatus = Order.STATUS_PREPARING;
-            } else if (checkedId == R.id.rb_status_delivering) {
-                newStatus = Order.STATUS_DELIVERING;
-            } else if (checkedId == R.id.rb_status_completed) {
-                newStatus = Order.STATUS_COMPLETED;
-            } else if (checkedId == R.id.rb_status_cancelled) {
-                newStatus = Order.STATUS_CANCELLED;
-            }
-
-            boolean updated = orderDAO.updateOrderStatus(currentOrder.getId(), newStatus);
-            if (updated) {
-                Toast.makeText(this, "Đã cập nhật trạng thái đơn thành công!", Toast.LENGTH_SHORT).show();
-                loadOrderDetail();
-            } else {
-                Toast.makeText(this, "Cập nhật thất bại, vui lòng thử lại!", Toast.LENGTH_SHORT).show();
-            }
+            int selected=rgAdminStatus.getCheckedRadioButtonId();
+            int next=selected==R.id.rb_status_preparing?1:selected==R.id.rb_status_delivering?2:selected==R.id.rb_status_completed?3:4;
+            if(next==4) {
+                vhu.edu.vn.utils.DialogHelper.showConfirmDialog(this,R.drawable.ic_circle_x,
+                    getString(R.string.order_detail_cancel_title),
+                    getString(R.string.order_detail_cancel_msg),
+                    getString(R.string.order_detail_cancel_yes),
+                    getString(R.string.common_back),true,()->updateStatus(next));
+            } else updateStatus(next);
+        });
+        btnPayment.setOnClickListener(v -> {
+            if(currentOrder==null) return;
+            long id=orderId, actor=sessionManager.getUserId(); boolean confirm=sessionManager.isAdmin();
+            vhu.edu.vn.utils.DialogHelper.showConfirmDialog(this,R.drawable.ic_check,
+                getString(confirm ? R.string.order_detail_confirm_paid_title : R.string.order_detail_report_transfer_title),
+                getString(confirm ? R.string.order_detail_confirm_paid_msg : R.string.order_detail_report_transfer_msg),
+                getString(R.string.common_confirm),
+                getString(R.string.common_back),false,
+                () -> action("orderWrite",btnPayment,repo -> repo.orders.updatePayment(id,actor,confirm),ok -> {
+                    if(!ok) message(getString(R.string.order_detail_status_changed_err)); loadOrderDetail();
+                }));
+        });
+    }
+    private void updateStatus(int next) {
+        long id=orderId, actor=sessionManager.getUserId();
+        action("orderWrite",btnAdminUpdateStatus,repo -> repo.orders.updateOrderStatus(id,next,actor),ok -> {
+            if(!ok) message(getString(R.string.order_detail_transition_err)); loadOrderDetail();
         });
     }
 }

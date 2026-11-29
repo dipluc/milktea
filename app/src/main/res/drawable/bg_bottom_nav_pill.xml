@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Lớp viền kính khúc xạ ánh sáng 135 độ ở góc trên-trái và dưới-phải -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#948C919B"
+                android:centerColor="#66FFFFFF"
+                android:endColor="#85828894" />
+        </shape>
+    </item>
+
+    <!-- Ánh sáng phản xạ trắng bên trong cạnh trên và cạnh dưới -->
+    <item
+        android:top="1.25dp"
+        android:bottom="1.25dp"
+        android:left="1.25dp"
+        android:right="1.25dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#F2FFFFFF"
+                android:centerColor="#E6F5F7F9"
+                android:endColor="#B8FFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Nền kính mờ xám trắng mịn -->
+    <item
+        android:top="2.5dp"
+        android:bottom="2.5dp"
+        android:left="1.8dp"
+        android:right="1.8dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#FFF8F9FA"
+                android:endColor="#FFF2F3F5" />
+        </shape>
+    </item>
+</layer-list>

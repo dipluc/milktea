@@ -18,7 +18,7 @@ import vhu.edu.vn.dao.UserDAO;
 import vhu.edu.vn.models.User;
 import vhu.edu.vn.utils.SessionManager;
 
-public class LoginActivity extends AppCompatActivity {
+public class LoginActivity extends vhu.edu.vn.ui.common.BaseActivity {
 
     private EditText etUsername;
     private EditText etPassword;
@@ -30,7 +30,6 @@ public class LoginActivity extends AppCompatActivity {
     private Button btnLogin;
     private TextView tvRegister;
 
-    private UserDAO userDAO;
     private SessionManager sessionManager;
     private boolean isPasswordVisible = false;
     private boolean isRememberChecked = true;
@@ -42,16 +41,16 @@ public class LoginActivity extends AppCompatActivity {
         sessionManager = new SessionManager(this);
         sessionManager.applyTheme();
 
-        // Nếu đã đăng nhập trước đó và được ghi nhớ, chuyển thẳng vào MainActivity
+        // Nếu đã đăng nhập trước đó và được ghi nhớ, chuyển thẳng vào màn hình chính theo vai trò
         if (sessionManager.isLoggedIn()) {
-            startActivity(new Intent(LoginActivity.this, MainActivity.class));
+            startActivity(new Intent(LoginActivity.this, getHomeActivityClass(sessionManager.isAdmin())));
             finish();
             return;
         }
 
-        setContentView(R.layout.activity_login);
+        vhu.edu.vn.databinding.ActivityLoginBinding binding = vhu.edu.vn.databinding.ActivityLoginBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        userDAO = new UserDAO(this);
 
         etUsername = findViewById(R.id.et_username);
         etPassword = findViewById(R.id.et_password);
@@ -83,10 +82,11 @@ public class LoginActivity extends AppCompatActivity {
         }
 
         if (ivMenu != null) {
-            ivMenu.setOnClickListener(v -> showAboutDialog());
+            ivMenu.setOnClickListener(v -> vhu.edu.vn.utils.LocaleHelper.showLanguageDialog(this));
         }
 
         btnLogin.setOnClickListener(v -> handleLogin());
+        watch("login",true,(User user) -> completeLogin(user));
 
         tvRegister.setOnClickListener(v -> {
             startActivity(new Intent(LoginActivity.this, RegisterActivity.class));
@@ -106,33 +106,21 @@ public class LoginActivity extends AppCompatActivity {
         etPassword.setSelection(etPassword.getText().length());
     }
 
-    private void showAboutDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle("Trà Chưa")
-                .setMessage("Trà Chưa - Một chút ngọt. Một chút mơ.\nPhiên bản 1.0\nCửa hàng: 24 Nguyễn Trãi, P. Bến Thành, TP.HCM\nGiờ mở cửa: 08:00 - 22:00")
-                .setPositiveButton("Đóng", null)
-                .show();
+    private void handleLogin() {
+        String username=etUsername.getText().toString().trim(), password=etPassword.getText().toString();
+        if(username.isEmpty() || password.isEmpty()) { message(getString(R.string.login_error_empty)); return; }
+        action("login",btnLogin,repo -> repo.users.loginIgnoringActiveState(username,password),this::completeLogin);
+    }
+    private void completeLogin(User user) {
+        if(user==null) { etPassword.setError(getString(R.string.login_error_invalid)); return; }
+        if(!user.isActive()) { message(getString(R.string.login_error_locked)); return; }
+        sessionManager.saveUser(user,isRememberChecked);
+        Intent intent=new Intent(this,getHomeActivityClass(user.getRole() == 1));
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent); finish();
     }
 
-    private void handleLogin() {
-        String username = etUsername.getText().toString().trim();
-        String password = etPassword.getText().toString();
-
-        if (username.isEmpty() || password.isEmpty()) {
-            Toast.makeText(this, "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        User user = userDAO.login(username, password);
-        if (user != null) {
-            if (cbRemember == null || cbRemember.isChecked()) {
-                sessionManager.saveUser(user);
-            }
-            Toast.makeText(this, "Đăng nhập thành công! Chào " + user.getFullName(), Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(LoginActivity.this, MainActivity.class));
-            finish();
-        } else {
-            Toast.makeText(this, "Tên đăng nhập hoặc mật khẩu không chính xác", Toast.LENGTH_LONG).show();
-        }
+    private Class<?> getHomeActivityClass(boolean isAdmin) {
+        return isAdmin ? ManageDrinkActivity.class : MainActivity.class;
     }
 }

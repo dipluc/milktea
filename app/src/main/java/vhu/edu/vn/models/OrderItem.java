@@ -13,6 +13,12 @@ public class OrderItem implements Serializable {
     private String toppingSummary;
     private int unitPrice;
     private int quantity;
+    private String note = "";
+    private String imageUri = "";
+    public String getImageUri() { return imageUri; }
+    public void setImageUri(String value) { imageUri = value; }
+    public String getNote() { return note; }
+    public void setNote(String note) { this.note = note == null ? "" : note; }
 
     public OrderItem() {}
 
@@ -60,7 +66,7 @@ public class OrderItem implements Serializable {
     public void setQuantity(int quantity) { this.quantity = quantity; }
 
     public int getLineTotal() {
-        return unitPrice * quantity;
+        return Math.multiplyExact(unitPrice, quantity);
     }
 
     public String getOptionsSummary() {
@@ -70,6 +76,20 @@ public class OrderItem implements Serializable {
           .append(" · ").append(ice).append("% đá");
         if (toppingSummary != null && !toppingSummary.trim().isEmpty()) {
             sb.append("\n+ ").append(toppingSummary);
+        }
+        if (!note.isEmpty()) sb.append("\nGhi chú: ").append(note);
+        return sb.toString();
+    }
+
+    public String getOptionsSummary(android.content.Context context) {
+        if (context == null) return getOptionsSummary();
+        StringBuilder sb = new StringBuilder();
+        sb.append(context.getString(vhu.edu.vn.R.string.fmt_options_summary, size, sugar, ice));
+        if (toppingSummary != null && !toppingSummary.trim().isEmpty()) {
+            sb.append("\n+ ").append(vhu.edu.vn.utils.LocaleHelper.translateToppingSummary(context, toppingSummary));
+        }
+        if (!note.isEmpty()) {
+            sb.append(context.getString(vhu.edu.vn.R.string.fmt_options_note, note));
         }
         return sb.toString();
     }

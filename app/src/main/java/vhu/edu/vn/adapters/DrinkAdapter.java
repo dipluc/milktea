@@ -2,6 +2,7 @@ package vhu.edu.vn.adapters;
 
 import android.content.Context;
 import android.graphics.Color;
+import android.graphics.Paint;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,6 +16,7 @@ import java.util.List;
 
 import vhu.edu.vn.R;
 import vhu.edu.vn.models.Drink;
+import vhu.edu.vn.utils.LocaleHelper;
 import vhu.edu.vn.utils.MoneyFormatter;
 
 public class DrinkAdapter extends BaseAdapter {
@@ -55,9 +57,11 @@ public class DrinkAdapter extends BaseAdapter {
         View root;
         ImageView imgDrink;
         TextView tvOutOfStock;
+        TextView tvDealHot;
         TextView tvName;
         TextView tvDesc;
         TextView tvPrice;
+        TextView tvOriginalPrice;
         ImageView btnFavorite;
         ImageView btnQuickAdd;
     }
@@ -71,9 +75,11 @@ public class DrinkAdapter extends BaseAdapter {
             holder.root = convertView.findViewById(R.id.drink_root);
             holder.imgDrink = convertView.findViewById(R.id.img_drink);
             holder.tvOutOfStock = convertView.findViewById(R.id.tv_out_of_stock);
+            holder.tvDealHot = convertView.findViewById(R.id.tv_drink_deal_hot);
             holder.tvName = convertView.findViewById(R.id.tv_drink_name);
             holder.tvDesc = convertView.findViewById(R.id.tv_drink_desc);
             holder.tvPrice = convertView.findViewById(R.id.tv_drink_price);
+            holder.tvOriginalPrice = convertView.findViewById(R.id.tv_drink_original_price);
             holder.btnFavorite = convertView.findViewById(R.id.btn_favorite);
             holder.btnQuickAdd = convertView.findViewById(R.id.btn_quick_add);
             convertView.setTag(holder);
@@ -82,9 +88,31 @@ public class DrinkAdapter extends BaseAdapter {
         }
 
         Drink drink = getItem(position);
-        holder.tvName.setText(drink.getName());
-        holder.tvDesc.setText(drink.getDescription());
-        holder.tvPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+        holder.tvName.setText(LocaleHelper.translateDrinkName(context, drink.getName()));
+        holder.tvDesc.setText(LocaleHelper.translateDrinkDesc(context, drink.getDescription()));
+        if (drink.hasDiscount()) {
+            if (holder.tvDealHot != null) {
+                holder.tvDealHot.setText(context.getString(R.string.drink_deal_badge_fmt, drink.getDiscountPercent()));
+                holder.tvDealHot.setVisibility(View.VISIBLE);
+            }
+            holder.tvPrice.setText(MoneyFormatter.format(drink.getDiscountedBasePrice()));
+            holder.tvPrice.setTextColor(Color.parseColor("#FFB84053"));
+            if (holder.tvOriginalPrice != null) {
+                holder.tvOriginalPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+                holder.tvOriginalPrice.setPaintFlags(holder.tvOriginalPrice.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
+                holder.tvOriginalPrice.setVisibility(View.VISIBLE);
+            }
+        } else {
+            if (holder.tvDealHot != null) {
+                holder.tvDealHot.setVisibility(View.GONE);
+            }
+            holder.tvPrice.setText(MoneyFormatter.format(drink.getBasePrice()));
+            holder.tvPrice.setTextColor(Color.parseColor("#FF087F90"));
+            if (holder.tvOriginalPrice != null) {
+                holder.tvOriginalPrice.setPaintFlags(holder.tvOriginalPrice.getPaintFlags() & ~Paint.STRIKE_THRU_TEXT_FLAG);
+                holder.tvOriginalPrice.setVisibility(View.GONE);
+            }
+        }
 
         // Bind Image
         bindDrinkImage(drink.getImageUri(), holder.imgDrink);

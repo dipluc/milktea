@@ -31,7 +31,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà Chưa"
+                android:text="@string/brand_name"
                 android:textSize="28sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -39,7 +39,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Một chút ngọt. Một chút mơ."
+                android:text="@string/brand_tagline"
                 android:textSize="13sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -47,13 +47,12 @@
 
         <ImageView
             android:id="@+id/iv_menu"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:padding="3dp"
-            android:src="@drawable/ic_ellipsis_vertical"
-            app:tint="#FF182F38"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="6dp"
+            android:src="@drawable/ic_language"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Menu" />
+            android:contentDescription="@string/cd_language" />
     </LinearLayout>
 
     <!-- Content ScrollView -->
@@ -90,7 +89,7 @@
                         android:layout_height="match_parent"
                         android:src="@drawable/img_banner_drink"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Welcome Drink Artwork" />
+                        android:contentDescription="@string/cd_welcome_drink" />
 
                     <!-- Top Left Brand Badge: Milk tea -->
                     <androidx.cardview.widget.CardView
@@ -106,7 +105,7 @@
                             android:layout_height="match_parent"
                             android:src="@drawable/ic_app_logo"
                             android:scaleType="fitCenter"
-                            android:contentDescription="Milk Tea Brand Logo" />
+                            android:contentDescription="@string/cd_brand_logo" />
                     </androidx.cardview.widget.CardView>
 
                     <!-- Bottom Left White Pill Badge -->
@@ -123,7 +122,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="PHA CHÚT ÊM DỊU CHO NGÀY"
+                            android:text="@string/login_badge"
                             android:textSize="11sp"
                             android:textColor="#FF087F90"
                             android:textStyle="bold" />
@@ -135,7 +134,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chào bạn trở lại."
+                android:text="@string/login_welcome_title"
                 android:textSize="26sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -143,7 +142,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ly yêu thích đang chờ. Đăng nhập để đặt món tại Trà Chưa."
+                android:text="@string/login_welcome_subtitle"
                 android:textSize="13sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="4dp"
@@ -154,7 +153,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Tên đăng nhập"
+                android:text="@string/login_username_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -172,7 +171,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/iv_user_icon"
                     android:background="@null"
-                    android:hint="linhnguyen"
+                    android:hint="@string/login_username_hint"
                     android:paddingHorizontal="16dp"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
@@ -194,7 +193,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mật khẩu"
+                android:text="@string/login_password_label"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -212,7 +211,7 @@
                     android:layout_height="match_parent"
                     android:layout_toStartOf="@id/iv_toggle_password"
                     android:background="@null"
-                    android:hint="••••••••"
+                    android:hint="@string/login_password_hint"
                     android:paddingHorizontal="16dp"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
@@ -229,7 +228,7 @@
                     android:src="@drawable/ic_eye_off"
                     app:tint="#FF667B84"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Toggle Password" />
+                    android:contentDescription="@string/cd_toggle_password" />
             </RelativeLayout>
 
             <!-- Remember Login & Forgot Password Row -->
@@ -254,12 +253,12 @@
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:src="@drawable/ic_checkbox_checked"
-                        android:contentDescription="Remember login" />
+                        android:contentDescription="@string/cd_remember_login" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Ghi nhớ đăng nhập"
+                        android:text="@string/login_remember"
                         android:textSize="13sp"
                         android:textColor="#FF182F38"
                         android:layout_marginStart="8dp" />
@@ -271,7 +270,7 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
-                    android:text="Quên mật khẩu?"
+                    android:text="@string/login_forgot_password"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:textColor="#FF0D8B95"
@@ -291,7 +290,7 @@
                 android:id="@+id/btn_login"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:text="Đăng nhập"
+                android:text="@string/login_submit"
                 android:textSize="15sp"
                 android:textColor="#FFFFFFFF"
                 android:textStyle="bold"
@@ -311,7 +310,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chưa có tài khoản? "
+                    android:text="@string/login_no_account"
                     android:textSize="13sp"
                     android:textColor="#FF667B84" />
 
@@ -319,21 +318,11 @@
                     android:id="@+id/tv_register"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Đăng ký ngay"
+                    android:text="@string/login_register_now"
                     android:textSize="13sp"
                     android:textColor="#FF087F90"
                     android:textStyle="bold" />
             </LinearLayout>
-
-            <!-- Footer note -->
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Khách hàng &amp; quản trị viên dùng chung đăng nhập. Dữ liệu được lưu trên thiết bị này."
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:gravity="center"
-                android:lineSpacingExtra="2dp" />
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

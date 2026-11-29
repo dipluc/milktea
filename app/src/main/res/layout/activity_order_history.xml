@@ -22,27 +22,17 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <ImageView
-            android:id="@+id/arrow_left"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:padding="2dp"
-            android:src="@drawable/ic_arrow_left"
-            app:tint="#FF182F38"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
-
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="16dp">
+            android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tv_orders_header"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nhật ký những ly trà"
+                android:text="@string/orders_title_customer"
                 android:textSize="20sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -51,124 +41,8 @@
                 android:id="@+id/tv_order_count_subtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Lịch sử đặt món của bạn"
+                android:text="@string/orders_subtitle_customer"
                 android:textSize="12sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Bottom Navigation Bar -->
-    <LinearLayout
-        android:id="@+id/bottom_navigation"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:orientation="horizontal"
-        android:background="#FFFFFFFF"
-        android:elevation="8dp"
-        android:gravity="center"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <LinearLayout
-            android:id="@+id/nav_menu"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_coffee"
-                app:tint="#FF667B84" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Thực đơn"
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_cart"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_shopping_bag"
-                app:tint="#FF667B84" />
-
-            <TextView
-                android:id="@+id/tv_nav_cart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Giỏ hàng"
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_orders"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_receipt_text"
-                app:tint="#FF087F90" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Đơn hàng"
-                android:textSize="11sp"
-                android:textColor="#FF087F90"
-                android:textStyle="bold"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_account"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:src="@drawable/ic_user_round"
-                app:tint="#FF667B84" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tài khoản"
-                android:textSize="11sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
         </LinearLayout>
@@ -180,7 +54,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/app_bar"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -189,7 +63,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="104dp">
 
             <!-- Total Spending Summary Card (Rubric requirement) -->
             <LinearLayout
@@ -201,9 +75,10 @@
                 android:layout_marginBottom="16dp">
 
                 <TextView
+                    android:id="@+id/tv_summary_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="TỔNG CHI TIÊU CỦA BẠN"
+                    android:text="@string/orders_summary_customer"
                     android:textSize="11sp"
                     android:textColor="#FF087F90"
                     android:textStyle="bold" />
@@ -222,7 +97,7 @@
                     android:id="@+id/tv_spent_subtext"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Đã tính từ tất cả đơn đặt thành công"
+                    android:text="@string/orders_summary_sub_customer"
                     android:textSize="12sp"
                     android:textColor="#FF667B84"
                     android:layout_marginTop="2dp" />
@@ -241,7 +116,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Lọc theo:"
+                    android:text="@string/orders_filter_label"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:textColor="#FF182F38"
@@ -269,21 +144,22 @@
                     android:layout_height="56dp"
                     android:src="@drawable/ic_receipt_text"
                     app:tint="#FFACC0CA"
-                    android:contentDescription="Empty orders" />
+                    android:contentDescription="@string/orders_empty_title" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chưa có đơn hàng nào"
+                    android:text="@string/orders_empty_title"
                     android:textSize="16sp"
                     android:textColor="#FF182F38"
                     android:textStyle="bold"
                     android:layout_marginTop="12dp" />
 
                 <TextView
+                    android:id="@+id/tv_empty_orders_desc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Các đơn bạn đặt sẽ hiển thị đầy đủ tại đây."
+                    android:text="@string/orders_empty_desc_customer"
                     android:textSize="12sp"
                     android:textColor="#FF667B84"
                     android:layout_marginTop="4dp" />
@@ -300,5 +176,18 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottom_navigation"
+        layout="@layout/layout_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintWidth_max="400dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>

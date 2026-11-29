@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/category_root"
     android:layout_width="match_parent"
     android:layout_height="90dp"
@@ -16,13 +17,14 @@
         android:layout_height="38dp"
         android:src="@drawable/ic_3d_cat_tra_sua"
         android:scaleType="fitCenter"
-        android:contentDescription="Category Icon" />
+        android:contentDescription="@null"
+        android:importantForAccessibility="no" />
 
     <TextView
         android:id="@+id/tv_category_name"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Trà sữa"
+        tools:text="Trà sữa"
         android:textSize="12sp"
         android:textStyle="bold"
         android:textColor="#FF182F38"

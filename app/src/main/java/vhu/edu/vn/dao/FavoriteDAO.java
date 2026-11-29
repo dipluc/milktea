@@ -13,8 +13,9 @@ import vhu.edu.vn.database.DatabaseHelper;
 public class FavoriteDAO {
     private final DatabaseHelper dbHelper;
 
-    public FavoriteDAO(Context context) {
-        this.dbHelper = DatabaseHelper.getInstance(context);
+    public FavoriteDAO(Context context) { this(DatabaseHelper.getInstance(context)); }
+    public FavoriteDAO(DatabaseHelper helper) {
+        this.dbHelper = helper;
     }
 
     public boolean isFavorite(long userId, long drinkId) {

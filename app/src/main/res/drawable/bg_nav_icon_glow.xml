@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Hào quang xanh ngọc lan nhẹ bên ngoài bong bóng kính -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="56%p"
+                android:centerX="0.5"
+                android:centerY="0.54"
+                android:startColor="#5C52D8EC"
+                android:centerColor="#3670E4F2"
+                android:endColor="#0070E4F2" />
+        </shape>
+    </item>
+
+    <!-- Viền kính Liquid Glass mảnh sắc nét (trắng ở trên/dưới, cyan ở hai bên) -->
+    <item
+        android:top="3dp"
+        android:bottom="3dp"
+        android:left="3dp"
+        android:right="3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#FAFFFFFF"
+                android:centerColor="#A678E2F0"
+                android:endColor="#FAFFFFFF" />
+        </shape>
+    </item>
+
+    <!-- Lớp nền kính mờ bên trong để che phần tâm của viền, giữ độ dày viền mảnh 1.3dp -->
+    <item
+        android:top="4.3dp"
+        android:bottom="4.3dp"
+        android:left="4.3dp"
+        android:right="4.3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#FFF6F9FA"
+                android:endColor="#FFEFF5F8" />
+        </shape>
+    </item>
+
+    <!-- Tầng phát sáng xanh ngọc (cyan) dịu ở tâm, tỏa dần ra trong suốt -->
+    <item
+        android:top="4.3dp"
+        android:bottom="4.3dp"
+        android:left="4.3dp"
+        android:right="4.3dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:type="radial"
+                android:gradientRadius="58%p"
+                android:centerX="0.5"
+                android:centerY="0.52"
+                android:startColor="#B84EE0EE"
+                android:centerColor="#7580EBF5"
+                android:endColor="#24EBFAFE" />
+        </shape>
+    </item>
+
+    <!-- Điểm sáng phản chiếu mềm ở đỉnh trên của bong bóng kính -->
+    <item
+        android:top="5.5dp"
+        android:bottom="38dp"
+        android:left="18dp"
+        android:right="18dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#B8FFFFFF"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+</layer-list>

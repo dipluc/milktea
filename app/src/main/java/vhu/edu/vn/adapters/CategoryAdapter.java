@@ -13,6 +13,7 @@ import java.util.List;
 
 import vhu.edu.vn.R;
 import vhu.edu.vn.models.Category;
+import vhu.edu.vn.utils.LocaleHelper;
 
 public class CategoryAdapter extends BaseAdapter {
     private final Context context;
@@ -69,7 +70,7 @@ public class CategoryAdapter extends BaseAdapter {
         }
 
         Category cat = getItem(position);
-        holder.tvName.setText(cat.getName());
+        holder.tvName.setText(LocaleHelper.translateCategory(context, cat.getName()));
 
         int iconRes = getIconDrawable(cat.getIcon());
         holder.imgIcon.setImageResource(iconRes);

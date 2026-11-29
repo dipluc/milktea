@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:paddingVertical="6dp">
@@ -42,7 +43,7 @@
                     android:id="@+id/tv_order_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chờ xác nhận"
+                    tools:text="Chờ xác nhận"
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:textColor="#FF087F90"
@@ -56,7 +57,7 @@
                 android:id="@+id/tv_order_date"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Đặt lúc: 08/11/2026 09:30 • Nhận lúc: 10:15"
+                tools:text="Đặt lúc: 08/11/2026 09:30 • Nhận lúc: 10:15"
                 android:textSize="11sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="6dp" />
@@ -66,7 +67,7 @@
                 android:id="@+id/tv_order_items_summary"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="2 món • Trà sữa trân châu, Matcha sữa kem béo"
+                tools:text="2 món • Trà sữa trân châu, Matcha sữa kem béo"
                 android:textSize="13sp"
                 android:textColor="#FF182F38"
                 android:maxLines="2"
@@ -90,7 +91,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Tổng thanh toán"
+                    android:text="@string/order_card_total_label"
                     android:textSize="12sp"
                     android:textColor="#FF667B84" />
 
@@ -98,7 +99,7 @@
                     android:id="@+id/tv_order_total"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="92.000 ₫"
+                    tools:text="92.000 ₫"
                     android:textSize="16sp"
                     android:textStyle="bold"
                     android:textColor="#FF087F90" />
@@ -109,7 +110,8 @@
                     android:src="@drawable/ic_chevron_right"
                     app:tint="#FF667B84"
                     android:layout_marginStart="8dp"
-                    android:contentDescription="Detail arrow" />
+                    android:contentDescription="@null"
+                    android:importantForAccessibility="no" />
             </LinearLayout>
         </LinearLayout>
     </androidx.cardview.widget.CardView>

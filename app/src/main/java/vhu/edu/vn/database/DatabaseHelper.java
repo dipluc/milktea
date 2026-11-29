@@ -10,9 +10,10 @@ import vhu.edu.vn.utils.PasswordHasher;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DATABASE_NAME = "MilkTeaDB.db";
-    private static final int DATABASE_VERSION = 4;
+    private static final int DATABASE_VERSION = 8;
 
     private static DatabaseHelper instance;
+    private final boolean seed;
 
     public static synchronized DatabaseHelper getInstance(Context context) {
         if (instance == null) {
@@ -22,7 +23,13 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     public DatabaseHelper(Context context) {
-        super(context, DATABASE_NAME, null, DATABASE_VERSION);
+        this(context, DATABASE_NAME, true);
+    }
+
+    /** A null name creates an isolated in-memory database for integration tests. */
+    public DatabaseHelper(Context context, String name, boolean seed) {
+        super(context, name, null, DATABASE_VERSION);
+        this.seed = seed;
     }
 
     @Override
@@ -43,7 +50,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "phone TEXT NOT NULL, " +
                 "address TEXT, " +
                 "email TEXT, " +
-                "role INTEGER NOT NULL DEFAULT 0)");
+                "role INTEGER NOT NULL DEFAULT 0, " +
+                "is_active INTEGER NOT NULL DEFAULT 1)");
 
         // 2. Categories
         db.execSQL("CREATE TABLE Categories (" +
@@ -58,6 +66,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "name TEXT NOT NULL, " +
                 "description TEXT, " +
                 "base_price INTEGER NOT NULL, " +
+                "discount_percent INTEGER NOT NULL DEFAULT 0, " +
                 "image_uri TEXT, " +
                 "is_available INTEGER NOT NULL DEFAULT 1, " +
                 "FOREIGN KEY(category_id) REFERENCES Categories(id) ON DELETE RESTRICT)");
@@ -119,7 +128,10 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 "FOREIGN KEY(order_id) REFERENCES Orders(id) ON DELETE CASCADE, " +
                 "FOREIGN KEY(drink_id) REFERENCES Drinks(id))");
 
-        seedData(db);
+        migrateToV5(db);
+        migrateToV7(db);
+        migrateToV8(db);
+        if (seed) seedData(db);
     }
 
     private void seedData(SQLiteDatabase db) {
@@ -260,28 +272,38 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         orderCv.put("receiver_name", "Khánh Linh");
         orderCv.put("phone", "0912345678");
         orderCv.put("address", "123 Nguyễn Trãi, Phường 2, Quận 5, TP.HCM");
-        orderCv.put("payment_method", "Tiền mặt khi nhận hàng (COD)");
+        orderCv.put("payment_method", "CASH");
+        orderCv.put("delivery_method", "DELIVERY");
         orderCv.put("status", 0); // 0 = Chờ xác nhận
-        orderCv.put("total_amount", 92000);
+        orderCv.put("total_amount", 115000);
         long orderId = db.insert("Orders", null, orderCv);
+
+        ContentValues eventCv = new ContentValues();
+        eventCv.put("order_id", orderId);
+        eventCv.put("status", 0);
+        eventCv.put("payment_status", "UNPAID");
+        eventCv.put("happened_at", System.currentTimeMillis());
+        db.insert("OrderEvents", null, eventCv);
 
         // Seed OrderItems
         ContentValues oiCv1 = new ContentValues();
         oiCv1.put("order_id", orderId);
         oiCv1.put("drink_id", 1);
         oiCv1.put("drink_name", "Trà sữa trân châu");
+        oiCv1.put("image_uri", "img_tra_sua_tran_chau");
         oiCv1.put("size", "L");
         oiCv1.put("sugar", 70);
         oiCv1.put("ice", 50);
         oiCv1.put("topping_summary", "Trân châu đen (+5.000 ₫), Kem cheese (+10.000 ₫)");
-        oiCv1.put("unit_price", 50000); // 35000 + 10000 (size L) + 5000
+        oiCv1.put("unit_price", 60000); // 35000 + 10000 (size L) + 5000 + 10000
         oiCv1.put("quantity", 1);
         db.insert("OrderItems", null, oiCv1);
 
         ContentValues oiCv2 = new ContentValues();
         oiCv2.put("order_id", orderId);
-        oiCv2.put("drink_id", 2);
+        oiCv2.put("drink_id", 10);
         oiCv2.put("drink_name", "Matcha sữa kem béo");
+        oiCv2.put("image_uri", "img_matcha_sua");
         oiCv2.put("size", "M");
         oiCv2.put("sugar", 50);
         oiCv2.put("ice", 70);
@@ -289,15 +311,100 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         oiCv2.put("unit_price", 55000); // 42000 + 6000 + 7000
         oiCv2.put("quantity", 1);
         db.insert("OrderItems", null, oiCv2);
+
+        // Seed 3 sample Vouchers
+        Object[][] vouchers = {
+                {"TRACHUA10", "Giảm 10.000 ₫", "Áp dụng cho đơn hàng từ 50.000 ₫", "FIXED", 10000, 0, 50000, 100, 0, 1},
+                {"MOIBAN15", "Giảm 15% tối đa 20.000 ₫", "Ưu đãi dành cho đơn từ 60.000 ₫", "PERCENT", 15, 20000, 60000, 50, 0, 1},
+                {"NGOTNGAO5K", "Giảm 5.000 ₫ mọi đơn từ 30.000 ₫", "Thưởng thức vị trà êm dịu mỗi ngày", "FIXED", 5000, 0, 30000, 0, 0, 1}
+        };
+        for (Object[] v : vouchers) {
+            ContentValues vCv = new ContentValues();
+            vCv.put("code", (String) v[0]);
+            vCv.put("title", (String) v[1]);
+            vCv.put("description", (String) v[2]);
+            vCv.put("discount_type", (String) v[3]);
+            vCv.put("discount_value", (Integer) v[4]);
+            vCv.put("max_discount", (Integer) v[5]);
+            vCv.put("min_order_amount", (Integer) v[6]);
+            vCv.put("usage_limit", (Integer) v[7]);
+            vCv.put("used_count", (Integer) v[8]);
+            vCv.put("is_active", (Integer) v[9]);
+            db.insert("Vouchers", null, vCv);
+        }
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        if (oldVersion < 4) {
-            try {
-                db.execSQL("ALTER TABLE Users ADD COLUMN email TEXT;");
-            } catch (Exception ignored) {
+        if (oldVersion < 4 && tableExists(db, "Users")) db.execSQL("ALTER TABLE Users ADD COLUMN email TEXT");
+        if (oldVersion < 5) migrateToV5(db);
+        if (oldVersion < 6 && tableExists(db, "Users")) db.execSQL("ALTER TABLE Users ADD COLUMN is_active INTEGER NOT NULL DEFAULT 1");
+        if (oldVersion < 7) migrateToV7(db);
+        if (oldVersion < 8) migrateToV8(db);
+    }
+
+    private boolean tableExists(SQLiteDatabase db, String tableName) {
+        try (android.database.Cursor c = db.rawQuery(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", new String[]{tableName})) {
+            return c.moveToFirst();
+        }
+    }
+
+    private boolean columnExists(SQLiteDatabase db, String tableName, String columnName) {
+        try (android.database.Cursor c = db.rawQuery("PRAGMA table_info(" + tableName + ")", null)) {
+            int nameIdx = c.getColumnIndex("name");
+            while (c.moveToNext()) {
+                if (nameIdx >= 0 && columnName.equalsIgnoreCase(c.getString(nameIdx))) {
+                    return true;
+                }
             }
+            return false;
+        }
+    }
+
+    private void migrateToV5(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE Drinks ADD COLUMN is_archived INTEGER NOT NULL DEFAULT 0");
+        db.execSQL("ALTER TABLE OrderItems ADD COLUMN note TEXT NOT NULL DEFAULT ''");
+        db.execSQL("ALTER TABLE OrderItems ADD COLUMN image_uri TEXT");
+        db.execSQL("UPDATE OrderItems SET image_uri = (SELECT image_uri FROM Drinks WHERE id = OrderItems.drink_id)");
+        db.execSQL("ALTER TABLE Orders ADD COLUMN delivery_method TEXT NOT NULL DEFAULT 'PICKUP'");
+        db.execSQL("ALTER TABLE Orders ADD COLUMN payment_status TEXT NOT NULL DEFAULT 'UNPAID'");
+        db.execSQL("ALTER TABLE Orders ADD COLUMN request_key TEXT");
+        db.execSQL("CREATE UNIQUE INDEX order_request_key ON Orders(user_id, request_key)");
+        db.execSQL("CREATE TABLE OrderEvents (id INTEGER PRIMARY KEY AUTOINCREMENT, order_id INTEGER NOT NULL, status INTEGER NOT NULL, payment_status TEXT NOT NULL, happened_at INTEGER NOT NULL, FOREIGN KEY(order_id) REFERENCES Orders(id) ON DELETE CASCADE)");
+        db.execSQL("UPDATE Orders SET delivery_method = CASE WHEN address LIKE 'Lấy tại quầy%' THEN 'PICKUP' ELSE 'DELIVERY' END");
+        db.execSQL("UPDATE Orders SET payment_method = CASE WHEN payment_method LIKE '%Chuyển khoản%' THEN 'TRANSFER' ELSE 'CASH' END");
+        // Legacy orders do not have trustworthy payment timestamps; no fabricated events.
+        db.execSQL("UPDATE Orders SET payment_status = 'PAID' WHERE status = 3");
+        db.execSQL("UPDATE Orders SET total_amount = (SELECT SUM(unit_price * quantity) FROM OrderItems WHERE order_id = Orders.id) WHERE EXISTS (SELECT 1 FROM OrderItems WHERE order_id = Orders.id)");
+    }
+
+    private void migrateToV7(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE IF NOT EXISTS Vouchers (" +
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                "code TEXT UNIQUE NOT NULL, " +
+                "title TEXT NOT NULL, " +
+                "description TEXT NOT NULL DEFAULT '', " +
+                "discount_type TEXT NOT NULL, " +
+                "discount_value INTEGER NOT NULL, " +
+                "max_discount INTEGER NOT NULL DEFAULT 0, " +
+                "min_order_amount INTEGER NOT NULL DEFAULT 0, " +
+                "usage_limit INTEGER NOT NULL DEFAULT 0, " +
+                "used_count INTEGER NOT NULL DEFAULT 0, " +
+                "is_active INTEGER NOT NULL DEFAULT 1)");
+        if (tableExists(db, "Orders")) {
+            if (!columnExists(db, "Orders", "voucher_code")) {
+                db.execSQL("ALTER TABLE Orders ADD COLUMN voucher_code TEXT NOT NULL DEFAULT ''");
+            }
+            if (!columnExists(db, "Orders", "discount_amount")) {
+                db.execSQL("ALTER TABLE Orders ADD COLUMN discount_amount INTEGER NOT NULL DEFAULT 0");
+            }
+        }
+    }
+
+    private void migrateToV8(SQLiteDatabase db) {
+        if (tableExists(db, "Drinks") && !columnExists(db, "Drinks", "discount_percent")) {
+            db.execSQL("ALTER TABLE Drinks ADD COLUMN discount_percent INTEGER NOT NULL DEFAULT 0");
         }
     }
 }

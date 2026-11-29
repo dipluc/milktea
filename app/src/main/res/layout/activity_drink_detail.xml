@@ -30,7 +30,7 @@
             android:src="@drawable/ic_arrow_left"
             app:tint="#FF182F38"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Back" />
+            android:contentDescription="@string/common_back" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -43,7 +43,7 @@
                 android:id="@+id/tv_top_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Một ly theo ý bạn"
+                android:text="@string/detail_title"
                 android:textSize="20sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -52,7 +52,7 @@
                 android:id="@+id/tv_top_category"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà sữa • Signature của Trà Chưa"
+                android:text=""
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -77,15 +77,12 @@
             android:id="@+id/btn_add_to_cart"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="Thêm vào giỏ • 35.000 ₫"
+            android:text="@string/detail_title"
             android:textSize="15sp"
             android:textColor="#FFFFFFFF"
             android:textStyle="bold"
             app:backgroundTint="#FF087F90"
             app:cornerRadius="14dp"
-            app:icon="@drawable/ic_shopping_bag"
-            app:iconTint="#FFFFFFFF"
-            app:iconGravity="textStart"
             app:elevation="0dp" />
     </LinearLayout>
 
@@ -124,7 +121,7 @@
                         android:layout_height="match_parent"
                         android:src="@drawable/img_tra_sua_tran_chau"
                         android:scaleType="centerCrop"
-                        android:contentDescription="Drink Image" />
+                        android:contentDescription="@string/cd_drink_image" />
 
                     <ImageView
                         android:id="@+id/btn_favorite_detail"
@@ -137,13 +134,13 @@
                         android:padding="9dp"
                         android:src="@drawable/ic_heart"
                         app:tint="#FF087F90"
-                        android:contentDescription="Favorite" />
+                        android:contentDescription="@string/cd_favorite" />
 
                     <TextView
                         android:id="@+id/tv_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="BÁN CHẠY NHẤT"
+                        android:text="@string/detail_bestseller_badge"
                         android:textSize="10sp"
                         android:textColor="#FF087F90"
                         android:textStyle="bold"
@@ -160,7 +157,7 @@
                 android:id="@+id/tv_drink_name"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà sữa trân châu"
+                tools:text="Trà sữa trân châu"
                 android:textSize="22sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -169,7 +166,7 @@
                 android:id="@+id/tv_drink_desc"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà đen ủ thơm, sữa béo dịu và chút đường nâu."
+                tools:text="Trà đen ủ thơm, sữa béo dịu và chút đường nâu."
                 android:textSize="13sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="4dp" />
@@ -192,9 +189,20 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/tv_original_price_detail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="  Giá gốc • size S • chưa topping"
+                    android:layout_marginStart="8dp"
+                    android:text="35.000 ₫"
+                    android:textSize="14sp"
+                    android:textColor="#FF667B84"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tv_base_price_suffix"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detail_base_suffix"
                     android:textSize="12sp"
                     android:textColor="#FF667B84" />
             </LinearLayout>
@@ -211,7 +219,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Chọn kích cỡ"
+                    android:text="@string/detail_size_title"
                     android:textSize="15sp"
                     android:textColor="#FF182F38"
                     android:textStyle="bold" />
@@ -219,7 +227,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chọn 1"
+                    android:text="@string/detail_choose_one"
                     android:textSize="12sp"
                     android:textColor="#FF087F90"
                     android:textStyle="bold" />
@@ -328,7 +336,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mức đường"
+                android:text="@string/detail_sugar_title"
                 android:textSize="15sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -410,7 +418,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Mức đá"
+                android:text="@string/detail_ice_title"
                 android:textSize="15sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -508,7 +516,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Thêm chút vui"
+                        android:text="@string/detail_topping_title"
                         android:textSize="15sp"
                         android:textColor="#FF182F38"
                         android:textStyle="bold" />
@@ -516,7 +524,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Chọn nhiều"
+                        android:text="@string/detail_choose_many"
                         android:textSize="12sp"
                         android:textColor="#FF087F90"
                         android:textStyle="bold" />
@@ -546,7 +554,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Số lượng ly"
+                        android:text="@string/detail_qty_title"
                         android:textSize="15sp"
                         android:textColor="#FF182F38"
                         android:textStyle="bold" />
@@ -554,7 +562,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Từ 1 đến 20 ly mỗi món"
+                        android:text="@string/detail_qty_hint"
                         android:textSize="11sp"
                         android:textColor="#FF667B84"
                         android:layout_marginTop="2dp" />
@@ -578,7 +586,7 @@
                         android:src="@drawable/ic_minus"
                         app:tint="#FF182F38"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Minus" />
+                        android:contentDescription="@string/cd_minus" />
 
                     <TextView
                         android:id="@+id/tv_detail_quantity"
@@ -601,7 +609,7 @@
                         android:src="@drawable/ic_plus"
                         app:tint="#FF182F38"
                         android:background="?attr/selectableItemBackgroundBorderless"
-                        android:contentDescription="Plus" />
+                        android:contentDescription="@string/cd_plus" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -609,7 +617,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Ghi chú cho quán"
+                android:text="@string/detail_note_title"
                 android:textSize="15sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -620,7 +628,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="80dp"
                 android:background="@drawable/bg_rounded_input"
-                android:hint="Ví dụ: Để riêng đá giúp mình..."
+                android:hint="@string/detail_note_hint"
                 android:padding="12dp"
                 android:gravity="top|start"
                 android:textSize="14sp"
@@ -638,8 +646,34 @@
                 android:layout_marginBottom="20dp">
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Giá gốc" android:textColor="#FF667B84" android:textSize="13sp"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/detail_calc_base_label" android:textColor="#FF667B84" android:textSize="13sp"/>
                     <TextView android:id="@+id/tv_calc_base" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_calc_deal_discount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="6dp"
+                    android:visibility="gone">
+                    <TextView
+                        android:id="@+id/tv_calc_deal_label"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/add_drink_discount_badge"
+                        android:textColor="#FFB84053"
+                        android:textSize="13sp"
+                        android:textStyle="bold"/>
+                    <TextView
+                        android:id="@+id/tv_calc_deal_amount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="-17.500 ₫"
+                        android:textColor="#FFB84053"
+                        android:textSize="13sp"
+                        android:textStyle="bold"/>
                 </LinearLayout>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
@@ -648,19 +682,19 @@
                 </LinearLayout>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
-                    <TextView android:id="@+id/tv_calc_topping_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Topping thêm" android:textColor="#FF667B84" android:textSize="13sp"/>
+                    <TextView android:id="@+id/tv_calc_topping_label" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/detail_calc_topping_label" android:textColor="#FF667B84" android:textSize="13sp"/>
                     <TextView android:id="@+id/tv_calc_topping_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="+0 ₫" android:textColor="#FF182F38" android:textSize="13sp"/>
                 </LinearLayout>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="6dp">
-                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Đơn giá đã tùy chỉnh" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/detail_calc_unit_label" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
                     <TextView android:id="@+id/tv_calc_unit_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF182F38" android:textSize="13sp" android:textStyle="bold"/>
                 </LinearLayout>
 
                 <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#FFE0E9ED" android:layout_marginVertical="10dp"/>
 
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:id="@+id/tv_calc_formula" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="1 ly × 35.000 ₫" android:textColor="#FF182F38" android:textSize="14sp" android:textStyle="bold"/>
+                    <TextView android:id="@+id/tv_calc_formula" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" tools:text="1 ly × 35.000 ₫" android:textColor="#FF182F38" android:textSize="14sp" android:textStyle="bold"/>
                     <TextView android:id="@+id/tv_calc_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="35.000 ₫" android:textColor="#FF087F90" android:textSize="22sp" android:textStyle="bold"/>
                 </LinearLayout>
 

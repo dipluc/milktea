@@ -15,7 +15,9 @@ public class SessionManager {
     private static final String KEY_ADDRESS = "address";
     private static final String KEY_ROLE = "role";
     private static final String KEY_DARK_MODE = "dark_mode";
+    private static final String KEY_SELECTED_VOUCHER = "selected_voucher_code";
 
+    private static User transientUser;
     private final SharedPreferences pref;
     private final SharedPreferences.Editor editor;
 
@@ -24,7 +26,14 @@ public class SessionManager {
         editor = pref.edit();
     }
 
+    public void saveUser(User user, boolean remember) {
+        logout();
+        if(remember) saveUser(user);
+        else transientUser=user;
+    }
+
     public void saveUser(User user) {
+        transientUser=null;
         editor.putLong(KEY_USER_ID, user.getId());
         editor.putString(KEY_USERNAME, user.getUsername());
         editor.putString(KEY_FULL_NAME, user.getFullName());
@@ -35,6 +44,9 @@ public class SessionManager {
     }
 
     public void updateUserProfile(String fullName, String phone, String address) {
+        if(transientUser!=null) {
+            transientUser.setFullName(fullName); transientUser.setPhone(phone); transientUser.setAddress(address); return;
+        }
         editor.putString(KEY_FULL_NAME, fullName);
         editor.putString(KEY_PHONE, phone);
         editor.putString(KEY_ADDRESS, address);
@@ -42,26 +54,32 @@ public class SessionManager {
     }
 
     public long getUserId() {
+        if(transientUser!=null) return transientUser.getId();
         return pref.getLong(KEY_USER_ID, -1);
     }
 
     public String getUsername() {
+        if(transientUser!=null) return transientUser.getUsername();
         return pref.getString(KEY_USERNAME, "");
     }
 
     public String getFullName() {
+        if(transientUser!=null) return transientUser.getFullName();
         return pref.getString(KEY_FULL_NAME, "Khách hàng");
     }
 
     public String getPhone() {
+        if(transientUser!=null) return transientUser.getPhone();
         return pref.getString(KEY_PHONE, "");
     }
 
     public String getAddress() {
+        if(transientUser!=null) return transientUser.getAddress();
         return pref.getString(KEY_ADDRESS, "");
     }
 
     public int getRole() {
+        if(transientUser!=null) return transientUser.getRole();
         return pref.getInt(KEY_ROLE, 0);
     }
 
@@ -74,6 +92,7 @@ public class SessionManager {
     }
 
     public void logout() {
+        transientUser=null;
         boolean darkMode = isDarkMode();
         editor.clear();
         editor.putBoolean(KEY_DARK_MODE, darkMode);
@@ -100,5 +119,21 @@ public class SessionManager {
         } else {
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
         }
+    }
+
+    public void setSelectedVoucherCode(String code) {
+        if (code == null || code.trim().isEmpty()) {
+            editor.remove(KEY_SELECTED_VOUCHER).apply();
+        } else {
+            editor.putString(KEY_SELECTED_VOUCHER, vhu.edu.vn.domain.VoucherRules.normalizeCode(code)).apply();
+        }
+    }
+
+    public String getSelectedVoucherCode() {
+        return pref.getString(KEY_SELECTED_VOUCHER, "");
+    }
+
+    public void clearSelectedVoucherCode() {
+        editor.remove(KEY_SELECTED_VOUCHER).apply();
     }
 }

@@ -33,7 +33,7 @@
                 android:id="@+id/tv_app_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Trà Chưa? Trà ngay."
+                android:text="@string/main_header_title"
                 android:textSize="22sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold" />
@@ -42,7 +42,7 @@
                 android:id="@+id/tv_greeting"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chào bạn, hôm nay mình uống gì?"
+                android:text="@string/main_greeting_default"
                 android:textSize="12sp"
                 android:textColor="#FF667B84"
                 android:layout_marginTop="2dp" />
@@ -56,119 +56,7 @@
             android:src="@drawable/ic_ellipsis_vertical"
             app:tint="#FF182F38"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Menu" />
-    </LinearLayout>
-
-    <!-- Bottom Navigation Bar -->
-    <LinearLayout
-        android:id="@+id/bottom_navigation"
-        android:layout_width="0dp"
-        android:layout_height="64dp"
-        android:orientation="horizontal"
-        android:background="#FFFFFFFF"
-        android:elevation="8dp"
-        android:gravity="center"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
-
-        <LinearLayout
-            android:id="@+id/nav_menu"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_3d_nav_menu" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Thực đơn"
-                android:textSize="11sp"
-                android:textColor="#FF087F90"
-                android:textStyle="bold"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_cart"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_3d_nav_cart" />
-
-            <TextView
-                android:id="@+id/tv_nav_cart"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Giỏ hàng"
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_orders"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_3d_nav_orders" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Đơn hàng"
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/nav_account"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/ic_3d_nav_account" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tài khoản"
-                android:textSize="11sp"
-                android:textColor="#FF667B84"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
+            android:contentDescription="@string/cd_options" />
     </LinearLayout>
 
     <!-- Scrollable Content -->
@@ -177,7 +65,7 @@
         android:layout_height="0dp"
         android:fillViewport="true"
         app:layout_constraintTop_toBottomOf="@id/app_bar"
-        app:layout_constraintBottom_toTopOf="@id/bottom_navigation"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -186,7 +74,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="104dp">
 
             <!-- Store Identity Card -->
             <LinearLayout
@@ -203,7 +91,7 @@
                     android:layout_height="48dp"
                     android:src="@drawable/ic_app_logo"
                     android:scaleType="fitCenter"
-                    android:contentDescription="Brand Logo" />
+                    android:contentDescription="@string/cd_brand_logo" />
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -215,15 +103,16 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Trà Chưa · Nguyễn Trãi"
+                        android:text="@string/main_store_name"
                         android:textSize="14sp"
                         android:textColor="#FF182F38"
                         android:textStyle="bold" />
 
                     <TextView
+                        android:id="@+id/tv_store_hours_subtitle"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Mở cửa 08:00–22:00 · Mang đi tại quầy"
+                        android:text="@string/main_store_hours_default"
                         android:textSize="11sp"
                         android:textColor="#FF667B84"
                         android:layout_marginTop="2dp" />
@@ -233,7 +122,7 @@
                     android:layout_width="28dp"
                     android:layout_height="28dp"
                     android:src="@drawable/ic_3d_storefront"
-                    android:contentDescription="Store Icon" />
+                    android:contentDescription="@string/cd_store_icon" />
             </LinearLayout>
 
             <!-- Search Bar -->
@@ -251,14 +140,14 @@
                     android:layout_height="20dp"
                     android:src="@drawable/ic_search"
                     app:tint="#FF667B84"
-                    android:contentDescription="Search Icon" />
+                    android:contentDescription="@string/common_search" />
 
                 <EditText
                     android:id="@+id/et_search"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:hint="Tìm một chút ngọt ngào..."
+                    android:hint="@string/main_search_hint"
                     android:textSize="14sp"
                     android:textColor="#FF182F38"
                     android:background="@null"
@@ -274,7 +163,7 @@
                     android:src="@drawable/ic_circle_x"
                     app:tint="#FFACC0CA"
                     android:visibility="gone"
-                    android:contentDescription="Clear search" />
+                    android:contentDescription="@string/common_clear_search" />
             </LinearLayout>
 
             <!-- Signature Feature Banner -->
@@ -299,7 +188,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="MỘT NGỤM ÊM MÂY"
+                        android:text="@string/main_banner_kicker"
                         android:textSize="10sp"
                         android:textColor="#FF087F90"
                         android:textStyle="bold" />
@@ -307,7 +196,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Ngọt vừa đủ, mơ một chút."
+                        android:text="@string/main_banner_title"
                         android:textSize="18sp"
                         android:textColor="#FF182F38"
                         android:textStyle="bold"
@@ -316,7 +205,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Thử vị signature →"
+                        android:text="@string/main_banner_cta"
                         android:textSize="12sp"
                         android:textColor="#FF087F90"
                         android:textStyle="bold"
@@ -330,14 +219,14 @@
                     android:scaleType="centerCrop"
                     android:background="@drawable/bg_rounded"
                     android:clipToOutline="true"
-                    android:contentDescription="Banner Drink" />
+                    android:contentDescription="@string/cd_welcome_drink" />
             </LinearLayout>
 
             <!-- Category Section -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Bạn chọn vị nào?"
+                android:text="@string/main_categories_title"
                 android:textSize="17sp"
                 android:textColor="#FF182F38"
                 android:textStyle="bold"
@@ -373,7 +262,7 @@
                         android:id="@+id/tv_drinks_header"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Được yêu thích nhất"
+                        android:text="@string/main_section_popular"
                         android:textSize="17sp"
                         android:textColor="#FF182F38"
                         android:textStyle="bold" />
@@ -382,11 +271,34 @@
                         android:id="@+id/tv_drinks_subheader"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="BÁN CHẠY · CHỌN MÓN ĐỂ TÙY CHỈNH"
+                        android:text="@string/main_section_popular_sub"
                         android:textSize="10sp"
                         android:textColor="#FF667B84"
                         android:textStyle="bold"
                         android:layout_marginTop="2dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/btn_filter_deal_hot"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:background="@drawable/bg_rounded_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:layout_marginEnd="6dp"
+                    android:gravity="center_vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <TextView
+                        android:id="@+id/tv_filter_deal_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/main_chip_deal_hot"
+                        android:textStyle="bold"
+                        android:textSize="11sp"
+                        android:textColor="#FFB84053" />
                 </LinearLayout>
 
                 <LinearLayout
@@ -407,19 +319,20 @@
                         android:layout_height="14dp"
                         android:src="@drawable/ic_heart"
                         app:tint="#FFACC0CA"
-                        android:contentDescription="Filter heart" />
+                        android:contentDescription="@string/cd_favorite" />
 
                     <TextView
                         android:id="@+id/tv_filter_label"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=" Chỉ yêu thích"
+                        android:layout_marginStart="4dp"
+                        android:text="@string/main_chip_favorites"
                         android:textSize="11sp"
                         android:textColor="#FF667B84" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Empty State for Drinks (Matches activity_main · Không có kết quả.png) -->
+            <!-- Empty State for Drinks -->
             <LinearLayout
                 android:id="@+id/layout_empty_drinks"
                 android:layout_width="match_parent"
@@ -440,13 +353,13 @@
                         android:layout_height="36dp"
                         android:src="@drawable/ic_circle_x"
                         app:tint="#FF087F90"
-                        android:contentDescription="Empty search icon" />
+                        android:contentDescription="@string/common_clear_search" />
                 </LinearLayout>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Chưa tìm thấy vị này"
+                    android:text="@string/main_empty_title"
                     android:textSize="21sp"
                     android:textColor="#FF182F38"
                     android:textStyle="bold"
@@ -456,7 +369,7 @@
                     android:id="@+id/tv_empty_search_desc"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Không có món khớp với tìm kiếm. Thử tìm món khác hoặc xóa tìm kiếm để xem thực đơn."
+                    android:text="@string/main_empty_desc"
                     android:textSize="14sp"
                     android:textColor="#FF667B84"
                     android:gravity="center"
@@ -468,7 +381,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
                     android:paddingHorizontal="24dp"
-                    android:text="Xóa tìm kiếm"
+                    android:text="@string/common_clear_search"
                     android:textSize="14sp"
                     android:textColor="#FFFFFFFF"
                     android:textStyle="bold"
@@ -487,5 +400,18 @@
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <include
+        android:id="@+id/bottom_navigation"
+        layout="@layout/layout_bottom_nav"
+        android:layout_width="0dp"
+        android:layout_height="76dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="12dp"
+        app:layout_constraintWidth_max="400dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 
 </androidx.constraintlayout.widget.ConstraintLayout>
